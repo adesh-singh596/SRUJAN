@@ -1,40 +1,23 @@
 from datetime import datetime, timezone
 import io
 
-from dateutil import parser as date_parser
 from fastapi import APIRouter, Depends, File, HTTPException, UploadFile
 import pandas as pd
 from sqlalchemy.orm import Session
 
 if __package__ and __package__.startswith("backend."):
     from ..database import get_db
-    from ..pipeline.process import process_and_save_feedback
+    from ..pipeline.process import parse_created_at, process_and_save_feedback
     from ..schemas import CsvImportError, CsvImportResponse
 else:
     from database import get_db
-    from pipeline.process import process_and_save_feedback
+    from pipeline.process import parse_created_at, process_and_save_feedback
     from schemas import CsvImportError, CsvImportResponse
 
 router = APIRouter()
 
 MAX_FILE_BYTES = 5 * 1024 * 1024  # 5 MB
 MAX_ROWS = 5000
-
-
-def _parse_created_at(raw_value: str, default_dt: datetime) -> datetime:
-    """Parse a date string into UTC datetime, or return default_dt if blank."""
-    cleaned = raw_value.strip()
-    if not cleaned:
-        return default_dt
-
-    try:
-        parsed = date_parser.parse(cleaned)
-    except (ValueError, OverflowError) as exc:
-        raise ValueError(f"Invalid created_at date: {cleaned}") from exc
-
-    if parsed.tzinfo is None:
-        return parsed.replace(tzinfo=timezone.utc)
-    return parsed.astimezone(timezone.utc)
 
 
 @router.post("/import/csv", response_model=CsvImportResponse)
@@ -94,7 +77,7 @@ async def import_csv(
 
             raw_source = str(row.get("source", "")).strip()
             source = raw_source if raw_source else "csv_upload"
-            created_at = _parse_created_at(str(row.get("created_at", "")), import_time)
+            created_at = parse_created_at(str(row.get("created_at", "")), import_time)
 
             _, is_duplicate = process_and_save_feedback(
                 db=db,

@@ -60,6 +60,16 @@ DEDUPE RULE
 dedupe_key = hash of (source + source_record_id) if present, otherwise hash of
 (lowercased trimmed text + created_at date + source).
  
+for v2 
+DEDUPE RULE
+Informal notes: dedupe_key = hash of (source + reporter_id (empty if null)
++ lowercased trimmed text + created_at date). The same person repeating the
+same note on the same day is a duplicate; different people are not.
+Other sources: hash of (source + source_record_id) if present, otherwise
+hash of (lowercased trimmed text + created_at date + source).
+
+
+
 NON-NEGOTIABLE RULES
 1. Never invent customer quotes; summaries only use linked records.
 2. Informal feedback is always labelled employee_reported, never mixed in as

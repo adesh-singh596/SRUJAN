@@ -88,7 +88,7 @@ def create_informal_feedback(
 ):
     """Save one employee-reported informal feedback note and return it as JSON."""
     created_at = payload.created_at or datetime.now(timezone.utc)
-    reporter_id = "anonymous" if payload.anonymous else None
+    reporter_id = "anonymous" if payload.anonymous else payload.reporter
 
     record, is_duplicate = process_and_save_feedback(
         db=db,

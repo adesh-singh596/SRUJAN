@@ -11,6 +11,7 @@ class InformalFeedbackRequest(BaseModel):
     product_area: str | None = None
     customer: str | None = None
     anonymous: bool = False
+    reporter: str | None = None
 
     @field_validator("text")
     @classmethod
@@ -41,6 +42,19 @@ class InformalFeedbackRequest(BaseModel):
             return None
         cleaned = value.strip()
         return cleaned if cleaned else None
+
+    @field_validator("reporter")
+    @classmethod
+    def validate_reporter(cls, value: str | None) -> str | None:
+        """Trim reporter name, turn blanks into None, and enforce max 100 chars."""
+        if value is None:
+            return None
+        cleaned = value.strip()
+        if not cleaned:
+            return None
+        if len(cleaned) > 100:
+            raise ValueError("reporter must be at most 100 characters")
+        return cleaned
 
 
 class FeedbackResponse(BaseModel):
@@ -87,4 +101,37 @@ class FeedbackListResponse(BaseModel):
 
     total: int
     items: list[FeedbackResponse]
+
+
+class ThemeTrendPoint(BaseModel):
+    """Daily count entry inside GET /themes trend."""
+
+    date: str
+    count: int
+
+
+class ThemeStatsResponse(BaseModel):
+    """Aggregated stats for one theme returned by GET /themes (Contract 3)."""
+
+    theme: str
+    count: int
+    official_count: int
+    informal_count: int
+    independent_reporters: int
+    trend: list[ThemeTrendPoint]
+    summary: str | None = None
+
+
+class ThemeRecordsResponse(BaseModel):
+    """Theme records returned by GET /themes/{theme}/records (Contract 3)."""
+
+    theme: str
+    items: list[FeedbackResponse]
+
+
+class DemoResetResponse(BaseModel):
+    """Response returned by POST /demo/reset (Contract 3)."""
+
+    status: str
+    loaded: int
 

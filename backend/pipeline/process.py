@@ -4,6 +4,7 @@ import math
 from pathlib import Path
 import sys
 
+from dateutil import parser as date_parser
 from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Session
 
@@ -125,6 +126,20 @@ def _to_utc(dt: datetime) -> datetime:
     return dt.astimezone(timezone.utc)
 
 
+def parse_created_at(raw_value: str, default_dt: datetime) -> datetime:
+    """Parse a date string into UTC datetime, or return default_dt if blank."""
+    cleaned = raw_value.strip()
+    if not cleaned:
+        return default_dt
+
+    try:
+        parsed = date_parser.parse(cleaned)
+    except (ValueError, OverflowError) as exc:
+        raise ValueError(f"Invalid created_at date: {cleaned}") from exc
+
+    return _to_utc(parsed)
+
+
 def process_and_save_feedback(
     db: Session,
     text: str,
@@ -135,6 +150,7 @@ def process_and_save_feedback(
     reporter_id: str | None = None,
     product_area: str | None = None,
     customer: str | None = None,
+    commit: bool = True,
 ) -> tuple[Feedback | None, bool]:
     """Shared pipeline: clean, dedupe check, analyze(), and save one Feedback row.
 
@@ -146,6 +162,7 @@ def process_and_save_feedback(
         raise ValueError("text is empty")
 
     clean_source = source.strip()
+    clean_trust_level = trust_level.strip()
     clean_record_id = _clean_optional(source_record_id)
     clean_reporter_id = _clean_optional(reporter_id)
     clean_product_area = _clean_optional(product_area)
@@ -158,6 +175,7 @@ def process_and_save_feedback(
         created_at=utc_created_at,
         source=clean_source,
         source_record_id=clean_record_id,
+        reporter_id=clean_reporter_id,
     )
     existing = (
         db.query(Feedback.feedback_id)
@@ -172,7 +190,7 @@ def process_and_save_feedback(
 
     record = Feedback(
         source=clean_source,
-        trust_level=trust_level,
+        trust_level=clean_trust_level,
         source_record_id=clean_record_id,
         reporter_id=clean_reporter_id,
         created_at=utc_created_at,
@@ -188,11 +206,14 @@ def process_and_save_feedback(
     )
 
     db.add(record)
-    try:
-        db.commit()
-    except IntegrityError:
-        db.rollback()
-        return None, True
+    if commit:
+        try:
+            db.commit()
+        except IntegrityError:
+            db.rollback()
+            return None, True
+        db.refresh(record)
+    else:
+        db.flush()
 
-    db.refresh(record)
     return record, False
