@@ -1,0 +1,66 @@
+from datetime import datetime, timezone
+
+from pydantic import BaseModel, ConfigDict, field_validator
+
+
+class InformalFeedbackRequest(BaseModel):
+    """Request body for POST /feedback/informal (Contract 3)."""
+
+    text: str
+    created_at: datetime | None = None
+    product_area: str | None = None
+    customer: str | None = None
+    anonymous: bool = False
+
+    @field_validator("text")
+    @classmethod
+    def validate_text(cls, value: str) -> str:
+        """Ensure feedback text is non-empty and under 2000 characters."""
+        cleaned = value.strip()
+        if not cleaned:
+            raise ValueError("text must not be empty")
+        if len(cleaned) >= 2000:
+            raise ValueError("text must be under 2000 characters")
+        return cleaned
+
+    @field_validator("created_at")
+    @classmethod
+    def normalize_created_at(cls, value: datetime | None) -> datetime | None:
+        """Convert provided timestamps to UTC (naive timestamps are treated as UTC)."""
+        if value is None:
+            return None
+        if value.tzinfo is None:
+            return value.replace(tzinfo=timezone.utc)
+        return value.astimezone(timezone.utc)
+
+    @field_validator("product_area", "customer")
+    @classmethod
+    def strip_optional_text(cls, value: str | None) -> str | None:
+        """Trim whitespace from optional strings and turn blanks into None."""
+        if value is None:
+            return None
+        cleaned = value.strip()
+        return cleaned if cleaned else None
+
+
+class FeedbackResponse(BaseModel):
+    """Full feedback record returned as JSON (Contract 1)."""
+
+    model_config = ConfigDict(from_attributes=True)
+
+    feedback_id: int
+    source: str
+    trust_level: str
+    source_record_id: str | None
+    reporter_id: str | None
+    created_at: datetime
+    text: str
+    product_area: str | None
+    customer: str | None
+    category: str
+    sentiment: str
+    confidence: float
+    theme: str
+    analysis_version: str
+    dedupe_key: str
+

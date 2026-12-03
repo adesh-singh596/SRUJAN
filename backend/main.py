@@ -1,11 +1,16 @@
 from contextlib import asynccontextmanager
 
-from fastapi import FastAPI
+from fastapi import FastAPI, Request
+from fastapi.exceptions import RequestValidationError
+from fastapi.responses import JSONResponse
+from starlette.exceptions import HTTPException as StarletteHTTPException
 
 if __package__:
     from .database import init_db
+    from .routers import feedback
 else:
     from database import init_db
+    from routers import feedback
 
 
 @asynccontextmanager
@@ -17,6 +22,34 @@ async def lifespan(app: FastAPI):
 
 
 app = FastAPI(title="Srujan", lifespan=lifespan)
+
+
+@app.exception_handler(RequestValidationError)
+async def validation_exception_handler(request: Request, exc: RequestValidationError):
+    """Format request validation errors using Contract 3's error shape."""
+    details = [
+        {
+            "field": ".".join(str(part) for part in err.get("loc", [])),
+            "message": err.get("msg", "Invalid value"),
+        }
+        for err in exc.errors()
+    ]
+    return JSONResponse(
+        status_code=422,
+        content={"error": "Validation error", "details": details},
+    )
+
+
+@app.exception_handler(StarletteHTTPException)
+async def http_exception_handler(request: Request, exc: StarletteHTTPException):
+    """Format HTTP errors using Contract 3's error shape."""
+    return JSONResponse(
+        status_code=exc.status_code,
+        content={"error": str(exc.detail), "details": []},
+    )
+
+
+app.include_router(feedback.router)
 
 
 @app.get("/")
