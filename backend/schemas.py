@@ -81,3 +81,10 @@ class CsvImportResponse(BaseModel):
     failed: int
     errors: list[CsvImportError]
 
+
+class FeedbackListResponse(BaseModel):
+    """Paginated list of feedback records returned by GET /feedback (Contract 3)."""
+
+    total: int
+    items: list[FeedbackResponse]
+
