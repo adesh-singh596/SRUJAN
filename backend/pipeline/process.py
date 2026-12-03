@@ -1,16 +1,113 @@
 from datetime import datetime, timezone
+import logging
+import math
+from pathlib import Path
+import sys
 
 from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Session
 
 if __package__ and __package__.startswith("backend."):
     from ..models import Feedback
-    from .analyze_stub import run_analysis
     from .dedupe import make_dedupe_key
 else:
     from models import Feedback
-    from pipeline.analyze_stub import run_analysis
     from pipeline.dedupe import make_dedupe_key
+
+# Ensure the project root is on sys.path so intelligence.analyze can be imported
+# even when uvicorn is started from inside backend/.
+_PROJECT_ROOT = str(Path(__file__).resolve().parent.parent.parent)
+if _PROJECT_ROOT not in sys.path:
+    sys.path.insert(0, _PROJECT_ROOT)
+
+from intelligence.analyze import analyze  # noqa: E402
+
+logger = logging.getLogger(__name__)
+
+# Single source of truth for the analysis version stored in the database.
+ANALYSIS_VERSION = "rules-v1"
+
+ALLOWED_CATEGORIES = {
+    "bug",
+    "feature_request",
+    "complaint",
+    "suggestion",
+    "praise",
+    "question",
+    "uncertain",
+}
+
+ALLOWED_SENTIMENTS = {
+    "positive",
+    "neutral",
+    "negative",
+    "uncertain",
+}
+
+_FALLBACK_ANALYSIS = {
+    "category": "uncertain",
+    "sentiment": "uncertain",
+    "confidence": 0.0,
+    "theme": "uncertain",
+}
+
+
+def _safe_analyze(text: str) -> dict:
+    """Call intelligence.analyze.analyze() safely with Contract 1 validation.
+
+    On any error, missing key, or invalid value, logs a warning and returns
+    the 'uncertain' fallback so one bad analysis never crashes an import.
+    """
+    try:
+        raw = analyze(text)
+    except Exception as exc:
+        logger.warning("analyze() raised an error; using fallback: %s", exc)
+        return dict(_FALLBACK_ANALYSIS)
+
+    if not isinstance(raw, dict):
+        logger.warning("analyze() returned non-dict (%s); using fallback", type(raw).__name__)
+        return dict(_FALLBACK_ANALYSIS)
+
+    category = raw.get("category")
+    sentiment = raw.get("sentiment")
+    theme = raw.get("theme")
+    raw_confidence = raw.get("confidence")
+
+    if category not in ALLOWED_CATEGORIES:
+        logger.warning("analyze() returned invalid category %r; using fallback", category)
+        return dict(_FALLBACK_ANALYSIS)
+
+    if sentiment not in ALLOWED_SENTIMENTS:
+        logger.warning("analyze() returned invalid sentiment %r; using fallback", sentiment)
+        return dict(_FALLBACK_ANALYSIS)
+
+    if not isinstance(theme, str) or not theme.strip():
+        logger.warning("analyze() returned invalid theme %r; using fallback", theme)
+        return dict(_FALLBACK_ANALYSIS)
+
+    if isinstance(raw_confidence, bool) or raw_confidence is None:
+        logger.warning("analyze() returned invalid confidence %r; using fallback", raw_confidence)
+        return dict(_FALLBACK_ANALYSIS)
+
+    try:
+        confidence = float(raw_confidence)
+    except (TypeError, ValueError):
+        logger.warning("analyze() returned non-numeric confidence %r; using fallback", raw_confidence)
+        return dict(_FALLBACK_ANALYSIS)
+
+    if not math.isfinite(confidence):
+        logger.warning("analyze() returned non-finite confidence %r; using fallback", raw_confidence)
+        return dict(_FALLBACK_ANALYSIS)
+
+    # Clamp confidence to [0.0, 1.0].
+    clamped_confidence = max(0.0, min(1.0, confidence))
+
+    return {
+        "category": category,
+        "sentiment": sentiment,
+        "confidence": clamped_confidence,
+        "theme": theme.strip(),
+    }
 
 
 def _clean_optional(value: str | None) -> str | None:
@@ -70,8 +167,8 @@ def process_and_save_feedback(
     if existing is not None:
         return None, True
 
-    # Classify text via intelligence/analyze.py (or temporary stub).
-    analysis, analysis_version = run_analysis(clean_text)
+    # Classify text via intelligence/analyze.py with defensive validation.
+    analysis = _safe_analyze(clean_text)
 
     record = Feedback(
         source=clean_source,
@@ -86,7 +183,7 @@ def process_and_save_feedback(
         sentiment=analysis["sentiment"],
         confidence=analysis["confidence"],
         theme=analysis["theme"],
-        analysis_version=analysis_version,
+        analysis_version=ANALYSIS_VERSION,
         dedupe_key=dedupe_key,
     )
 
@@ -99,4 +196,3 @@ def process_and_save_feedback(
 
     db.refresh(record)
     return record, False
-
