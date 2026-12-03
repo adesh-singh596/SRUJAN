@@ -10,12 +10,12 @@ from sqlalchemy.orm import Session
 if __package__ and __package__.startswith("backend."):
     from ..database import get_db
     from ..models import Feedback
-    from ..pipeline.process import parse_created_at, process_and_save_feedback
+    from ..pipeline.process import process_csv_row
     from ..schemas import DemoResetResponse
 else:
     from database import get_db
     from models import Feedback
-    from pipeline.process import parse_created_at, process_and_save_feedback
+    from pipeline.process import process_csv_row
     from schemas import DemoResetResponse
 
 router = APIRouter()
@@ -89,37 +89,20 @@ def reset_demo(db: Session = Depends(get_db)):
         db.flush()
 
         for row_num, row in enumerate(rows, start=2):
-            raw_text = str(row.get("text", "")).strip()
-            if not raw_text:
-                failed += 1
-                logger.warning("Demo CSV row %d skipped: text is empty", row_num)
-                continue
-
-            raw_source = str(row.get("source", "")).strip()
-            source = raw_source if raw_source else "csv_upload"
-
             try:
-                created_at = parse_created_at(str(row.get("created_at", "")), import_time)
+                _, is_duplicate = process_csv_row(
+                    db=db,
+                    row=row,
+                    import_time=import_time,
+                    commit=False,
+                )
+                if is_duplicate:
+                    duplicates += 1
+                else:
+                    saved += 1
             except ValueError as exc:
                 failed += 1
                 logger.warning("Demo CSV row %d skipped: %s", row_num, exc)
-                continue
-
-            _, is_duplicate = process_and_save_feedback(
-                db=db,
-                text=raw_text,
-                source=source,
-                trust_level="official",
-                created_at=created_at,
-                source_record_id=str(row.get("source_record_id", "")),
-                product_area=str(row.get("product_area", "")),
-                customer=str(row.get("customer", "")),
-                commit=False,
-            )
-            if is_duplicate:
-                duplicates += 1
-            else:
-                saved += 1
 
         db.commit()
     except Exception as exc:

@@ -45,6 +45,11 @@ ALLOWED_SENTIMENTS = {
     "uncertain",
 }
 
+ALLOWED_TRUST_LEVELS = {
+    "official",
+    "employee_reported",
+}
+
 _FALLBACK_ANALYSIS = {
     "category": "uncertain",
     "sentiment": "uncertain",
@@ -217,3 +222,43 @@ def process_and_save_feedback(
         db.flush()
 
     return record, False
+
+
+def process_csv_row(
+    db: Session,
+    row: dict,
+    import_time: datetime,
+    commit: bool = True,
+) -> tuple[Feedback | None, bool]:
+    """Validate, clean, analyze, and save one CSV row via process_and_save_feedback."""
+    raw_text = str(row.get("text", "")).strip()
+    if not raw_text:
+        raise ValueError("text is empty")
+
+    raw_source = str(row.get("source", "")).strip()
+    source = raw_source if raw_source else "csv_upload"
+
+    raw_trust_level = str(row.get("trust_level", "")).strip()
+    trust_level = raw_trust_level if raw_trust_level else "official"
+    if trust_level not in ALLOWED_TRUST_LEVELS:
+        raise ValueError("invalid trust_level")
+
+    raw_reporter = str(row.get("reporter", "")).strip()
+    reporter_id = raw_reporter if raw_reporter else None
+    if reporter_id is not None and len(reporter_id) > 100:
+        raise ValueError("reporter must be at most 100 characters")
+
+    created_at = parse_created_at(str(row.get("created_at", "")), import_time)
+
+    return process_and_save_feedback(
+        db=db,
+        text=raw_text,
+        source=source,
+        trust_level=trust_level,
+        created_at=created_at,
+        source_record_id=str(row.get("source_record_id", "")),
+        reporter_id=reporter_id,
+        product_area=str(row.get("product_area", "")),
+        customer=str(row.get("customer", "")),
+        commit=commit,
+    )
