@@ -64,3 +64,20 @@ class FeedbackResponse(BaseModel):
     analysis_version: str
     dedupe_key: str
 
+
+class CsvImportError(BaseModel):
+    """One failed row reported by POST /import/csv."""
+
+    row: int
+    reason: str
+
+
+class CsvImportResponse(BaseModel):
+    """Summary returned by POST /import/csv (Contract 3)."""
+
+    total: int
+    saved: int
+    duplicates: int
+    failed: int
+    errors: list[CsvImportError]
+
