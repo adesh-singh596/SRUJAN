@@ -1,50 +1,44 @@
-"""Dummy feedback analyzer implementing the Task B1 contract."""
+"""Feedback analyzer combining category rules, VADER sentiment, and taxonomy themes."""
 
 from typing import Any
 
-# Three distinct valid combinations rotated by len(text) % 3.
-_DUMMY_COMBINATIONS: tuple[dict[str, Any], ...] = (
-    {
-        "category": "bug",
-        "sentiment": "negative",
-        "confidence": 0.85,
-        "theme": "uncertain",
-    },
-    {
-        "category": "feature_request",
-        "sentiment": "neutral",
-        "confidence": 0.72,
-        "theme": "uncertain",
-    },
-    {
-        "category": "praise",
-        "sentiment": "positive",
-        "confidence": 0.91,
-        "theme": "uncertain",
-    },
-)
+from intelligence.category_rules import classify_category
+from intelligence.sentiment import get_sentiment
+from intelligence.themes import get_theme
 
 _CONTRACT_KEYS: tuple[str, ...] = ("category", "sentiment", "confidence", "theme")
 
 
 def analyze_explained(text: str | None) -> dict[str, Any]:
-    """Return dummy category, sentiment, confidence, theme, and explanation."""
+    """Return category, sentiment, confidence, theme, and explanation details."""
     if not isinstance(text, str) or not text.strip():
+        _, sentiment_reason = get_sentiment(text)
         return {
             "category": "uncertain",
             "sentiment": "uncertain",
             "confidence": 0.0,
             "theme": "uncertain",
-            "explanation": {"note": "dummy output"},
+            "explanation": {
+                "category_rule": [],
+                "sentiment_reason": sentiment_reason,
+                "theme_keywords": [],
+            },
         }
 
-    selected = _DUMMY_COMBINATIONS[len(text) % 3]
+    category, confidence, matched_keywords = classify_category(text)
+    sentiment, sentiment_reason = get_sentiment(text)
+    theme, theme_keywords = get_theme(text)
+
     return {
-        "category": selected["category"],
-        "sentiment": selected["sentiment"],
-        "confidence": selected["confidence"],
-        "theme": selected["theme"],
-        "explanation": {"note": "dummy output"},
+        "category": category,
+        "sentiment": sentiment,
+        "confidence": confidence,
+        "theme": theme,
+        "explanation": {
+            "category_rule": matched_keywords,
+            "sentiment_reason": sentiment_reason,
+            "theme_keywords": theme_keywords,
+        },
     }
 
 
