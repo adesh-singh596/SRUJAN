@@ -1,0 +1,12 @@
+﻿text,created_at,source,customer,product_area,source_record_id
+"Payment failed on UPI again, order was not placed",2026-12-02,support_ticket,C-2001,payments,T-9001
+Delivery arrived 50 minutes late during the rain,2026-12-02,support_ticket,C-2002,delivery,T-9002
+Coupon FEAST50 not applying on orders above 500,2026-12-01,app_review,,offers,AR-9003
+ऐप क्रैश हो रहा है जब मैं कार्ट खोलता हूं,2026-12-01,app_review,,app,AR-9004
+"Refund abhi tak nahi aaya, 12 din ho gaye",2026-12-01,support_ticket,C-2005,refunds,T-9005
+"Payment failed on UPI again, order was not placed",2026-12-02,support_ticket,C-2001,payments,T-9001
+,2026-12-02,survey,C-2007,,SV-9007
+Food was cold and the packaging leaked,not-a-date,survey,C-2008,restaurants,SV-9008
+Support chatbot keeps repeating the same options,yesterday,app_review,,support,AR-9009
+   Rider was rude and refused to come to the door   ,2026-12-01,support_ticket,C-2010,delivery,T-9010
+"Wrong order delivered, mine had no onion",2026-12-02,support_ticket,C-2011,orders,T-9011

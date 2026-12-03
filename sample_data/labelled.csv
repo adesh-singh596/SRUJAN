@@ -1,0 +1,101 @@
+﻿text,true_category,true_sentiment,true_theme,language
+App bahut hang karta hai checkout par please dekho,bug,negative,app_performance,hi_en
+"Hello team, search bar resets filters on refresh",bug,negative,app_features,en
+FYI: Can we save multiple delivery addresses? Please look into this.,question,neutral,app_features,en
+Why is delivery time increasing every weekend?,question,negative,late_delivery,en
+App keeps logging me out every time I close it,bug,negative,app_performance,en
+ऐप बार बार क्रैश हो रहा है कृपया देखें,bug,negative,app_performance,hi
+Food arrived cold and the packaging was leaking This happened today.,complaint,negative,food_quality,en
+Please add a checklist so the delivery team verifies the items This happened today.,suggestion,neutral,order_accuracy,en
+"Khana bahut tasty tha, fresh aur garam",praise,positive,food_quality,hi_en
+"Hi, received the wrong order, it was someone else's Second time this week.",complaint,negative,order_accuracy,en
+डार्क मोड चाहिए कृपया देखें,feature_request,neutral,app_features,hi
+App bahut hang karta hai checkout par yaar,bug,negative,app_performance,hi_en
+FYI: App is very slow after the new update Please look into this.,complaint,negative,app_performance,en
+FYI: Support chat took 40 minutes to reply and the answer did not help,complaint,negative,customer_support,en
+Refund for my cancelled order still has not arrived after 10 days This happened today.,complaint,negative,refund_delay,en
+"Hi, the delivery partner was very polite and helpful Keep it up!",praise,positive,delivery_partner,en
+Order mein ek item missing tha yaar,complaint,negative,order_accuracy,hi_en
+"Delivery took almost an hour, estimated time said 30 minutes",complaint,negative,late_delivery,en
+Veg filter add kar do please yaar,feature_request,neutral,app_features,hi_en
+"Support agent solved my problem in five minutes, excellent",praise,positive,customer_support,en
+"Hi, how do I reach a human agent from the help page? Second time this week.",question,neutral,customer_support,en
+UPI se payment fail ho gaya lekin paise kat gaye,bug,negative,payment_failure,hi_en
+"Found a hair in my food, very disappointed This happened today.",complaint,negative,food_quality,en
+"Hi, the offer banner says 50% off but the cart shows full price This happened today.",complaint,negative,coupon_offers,en
+Ordered no onion but the dish came with onion Please look into this.,complaint,negative,order_accuracy,en
+डिलीवरी बहुत देर से आई 🙏,complaint,negative,late_delivery,hi
+"Rider called three times to confirm the address, it was confusing",complaint,negative,delivery_partner,en
+FYI: Delivery partner asked for extra cash tip Please look into this.,complaint,negative,delivery_partner,en
+"Hello team, support agent solved my problem in five minutes, excellent",praise,positive,customer_support,en
+Please add a reorder button for my previous orders,feature_request,neutral,app_features,en
+"Coupon apply nahi ho raha, code valid hai",bug,negative,coupon_offers,hi_en
+Portion size has become smaller than before Please look into this.,complaint,negative,food_quality,en
+"Hi, payment went through smoothly, really fast checkout",praise,positive,payment_failure,en
+"Hello team, delivery time shown in the app is never accurate Second time this week.",complaint,negative,late_delivery,en
+Portion size has become smaller than before,complaint,negative,food_quality,en
+Veg filter add kar do please 😡,feature_request,neutral,app_features,hi_en
+"Hi, please add a phone number for urgent order problems Please look into this.",feature_request,neutral,customer_support,en
+पेमेंट पेज बहुत धीमा है कृपया देखें,complaint,negative,payment_failure,hi
+FYI: Order tracking showed the same spot for 20 minutes with no updates This happened today.,complaint,negative,late_delivery,en
+डिलिव्हरी खूप उशिरा आली,complaint,negative,late_delivery,mr
+"Hi, ordered no onion but the dish came with onion",complaint,negative,order_accuracy,en
+Search bar resets filters on refresh Please look into this.,bug,negative,app_features,en
+"Khana bahut tasty tha, fresh aur garam 🙏",praise,positive,food_quality,hi_en
+Card payment declined even though my bank says there is no issue Second time this week.,complaint,negative,payment_failure,en
+"Hi, please fix the crash when I open the order status screen This happened today.",bug,neutral,app_performance,en
+FYI: Card payment declined even though my bank says there is no issue Second time this week.,complaint,negative,payment_failure,en
+Please let us add delivery instructions for the rider Please look into this.,feature_request,neutral,delivery_partner,en
+"Hello team, can the coupon be combined with other offers? This happened today.",question,neutral,coupon_offers,en
+"FYI: Rider called three times to confirm the address, it was confusing This happened today.",complaint,negative,delivery_partner,en
+पेमेंट फेल हो गया लेकिन पैसे कट गए कृपया देखें,bug,negative,payment_failure,hi
+Delivery boy bahut rude tha please dekho,complaint,negative,delivery_partner,hi_en
+Please fix the crash when I open the order status screen,bug,neutral,app_performance,en
+रिफंड अभी तक नहीं मिला 🙏,complaint,negative,refund_delay,hi
+"Hi, the offer banner says 50% off but the cart shows full price Please look into this.",complaint,negative,coupon_offers,en
+Discount disappears when I reach the last step,bug,negative,coupon_offers,en
+"Order was delivered earlier than promised, great service",praise,positive,late_delivery,en
+Card decline ho raha hai jabki bank mein sab theek hai,complaint,negative,payment_failure,hi_en
+Refund for my cancelled order still has not arrived after 10 days Please look into this.,complaint,negative,refund_delay,en
+"Coupon apply nahi ho raha, code valid hai yaar",bug,negative,coupon_offers,hi_en
+"Hi, how long does a refund take to reach the bank account?",question,neutral,refund_delay,en
+Cancel kiye order ka refund kab milega? yaar,question,neutral,refund_delay,hi_en
+One item was missing from my order again,complaint,negative,order_accuracy,en
+Card payment declined even though my bank says there is no issue This happened today.,complaint,negative,payment_failure,en
+कूपन लागू नहीं हो रहा,bug,negative,coupon_offers,hi
+Naya design bahut accha laga,praise,positive,app_features,hi_en
+How do I reach a human agent from the help page?,question,neutral,customer_support,en
+"Coupon apply nahi ho raha, code valid hai please dekho",bug,negative,coupon_offers,hi_en
+डिलिव्हरी बॉय खूप चांगला होता 🙏,praise,positive,delivery_partner,mr
+"Refund abhi tak nahi aaya, 8 din ho gaye yaar",complaint,negative,refund_delay,hi_en
+"Waiting for my refund for a week, the team keeps saying it is in process Please look into this.",complaint,negative,refund_delay,en
+SEARCH RESULTS TAKE FOREVER TO LOAD SECOND TIME THIS WEEK.,complaint,negative,app_performance,en
+Naya design bahut accha laga please dekho,praise,positive,app_features,hi_en
+Khana thanda aaya aur packing kharab thi please dekho,complaint,negative,food_quality,hi_en
+Please let us add delivery instructions for the rider This happened today.,feature_request,neutral,delivery_partner,en
+Would love a dark mode option Please look into this.,feature_request,neutral,app_features,en
+Please add a checklist so the delivery team verifies the items,suggestion,neutral,order_accuracy,en
+"Hello team, please add a checklist so the delivery team verifies the items Second time this week.",suggestion,neutral,order_accuracy,en
+"Hello team, support chat took 40 minutes to reply and the answer did not help Second time this week.",complaint,negative,customer_support,en
+Refund for my cancelled order still has not arrived after 10 days,complaint,negative,refund_delay,en
+"Refund came within a day, very happy",praise,positive,refund_delay,en
+"Hi, search results take forever to load This happened today.",complaint,negative,app_performance,en
+Delivery partner ne bahut accha behave kiya 🙏,praise,positive,delivery_partner,hi_en
+डिलीवरी बहुत देर से आई,complaint,negative,late_delivery,hi
+"Support se jawab hi nahi mila, bahut time laga please dekho",complaint,negative,customer_support,hi_en
+FYI: Coupon code not applying at checkout even though it is valid Second time this week.,bug,negative,coupon_offers,en
+"Hi, app crashes when I open the cart after the new update This happened today.",bug,negative,app_performance,en
+"Hi, refund came within a day, very happy Keep it up!",praise,positive,refund_delay,en
+FYI: Portion size has become smaller than before,complaint,negative,food_quality,en
+Khana thanda aaya aur packing kharab thi,complaint,negative,food_quality,hi_en
+"Delivery bahut late aayi, 1 ghanta lag gaya",complaint,negative,late_delivery,hi_en
+"HELLO TEAM, RECEIVED THE WRONG ORDER, IT WAS SOMEONE ELSE'S PLEASE LOOK INTO THIS.",complaint,negative,order_accuracy,en
+Why does UPI payment time out only on your app? Please look into this.,question,negative,payment_failure,en
+"Hello team, the offer banner says 50% off but the cart shows full price Second time this week.",complaint,negative,coupon_offers,en
+Delivery partner ne bahut accha behave kiya,praise,positive,delivery_partner,hi_en
+Khana thanda aaya aur packing kharab thi 🙏,complaint,negative,food_quality,hi_en
+FYI: Ordered no onion but the dish came with onion,complaint,negative,order_accuracy,en
+Please show the live location on the map during delivery,feature_request,neutral,late_delivery,en
+"FYI: Payment failed 3 times in a row, had to order from another app",complaint,negative,payment_failure,en
+कस्टमर केयर से कोई जवाब नहीं मिला कृपया देखें,complaint,negative,customer_support,hi
+"Hello team, how do I reach a human agent from the help page?",question,neutral,customer_support,en

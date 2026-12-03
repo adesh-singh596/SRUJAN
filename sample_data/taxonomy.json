@@ -1,0 +1,206 @@
+{
+  "version": 1,
+  "company": "QuickBite (fictional food-delivery app)",
+  "fallback": "uncertain",
+  "match_rule": "lowercase the text; a keyword matches as a whole word (Devanagari keywords match as substrings); score = number of words in each matched keyword; highest score wins; ties or no match = fallback",
+  "themes": [
+    {
+      "id": "payment_failure",
+      "label": "Payment failures",
+      "product_area": "payments",
+      "keywords": [
+        "payment",
+        "payments",
+        "upi",
+        "card",
+        "declined",
+        "charged",
+        "deducted",
+        "wallet",
+        "paise",
+        "पेमेंट",
+        "पैसे"
+      ]
+    },
+    {
+      "id": "late_delivery",
+      "label": "Late deliveries",
+      "product_area": "delivery",
+      "keywords": [
+        "late",
+        "delay",
+        "delayed",
+        "delays",
+        "delivery time",
+        "estimated time",
+        "an hour",
+        "ghanta",
+        "देर",
+        "उशिरा",
+        "tracking",
+        "on time",
+        "time pe",
+        "delivered earlier",
+        "live location",
+        "minute mein"
+      ]
+    },
+    {
+      "id": "app_performance",
+      "label": "App crashes and slowness",
+      "product_area": "app",
+      "keywords": [
+        "crash",
+        "crashes",
+        "crashing",
+        "freezes",
+        "freeze",
+        "hang",
+        "hangs",
+        "very slow",
+        "app is slow",
+        "logging me out",
+        "forever to load",
+        "baar baar",
+        "क्रैश",
+        "update ke baad",
+        "app is smooth"
+      ]
+    },
+    {
+      "id": "refund_delay",
+      "label": "Refund delays",
+      "product_area": "refunds",
+      "keywords": [
+        "refund",
+        "refunds",
+        "रिफंड",
+        "cancelled order",
+        "cancel kiye",
+        "bank account",
+        "money back"
+      ]
+    },
+    {
+      "id": "coupon_offers",
+      "label": "Coupons and offers",
+      "product_area": "offers",
+      "keywords": [
+        "coupon",
+        "coupons",
+        "discount",
+        "discounts",
+        "offer",
+        "offers",
+        "cashback",
+        "promo",
+        "code",
+        "कूपन",
+        "ऑफर",
+        "bachat",
+        "% off"
+      ]
+    },
+    {
+      "id": "food_quality",
+      "label": "Food quality",
+      "product_area": "restaurants",
+      "keywords": [
+        "food",
+        "cold",
+        "stale",
+        "taste",
+        "tasty",
+        "tasteless",
+        "packaging",
+        "packing",
+        "portion",
+        "hair",
+        "fresh",
+        "biryani",
+        "khana",
+        "thanda",
+        "जेवण",
+        "खाना",
+        "थंड",
+        "restaurant"
+      ]
+    },
+    {
+      "id": "order_accuracy",
+      "label": "Wrong or missing items",
+      "product_area": "orders",
+      "keywords": [
+        "missing",
+        "wrong order",
+        "wrong item",
+        "wrong",
+        "incomplete",
+        "someone else's",
+        "no onion",
+        "galat",
+        "checklist",
+        "verifies the items",
+        "exactly as requested",
+        "order was complete",
+        "आइटम",
+        "कम था"
+      ]
+    },
+    {
+      "id": "delivery_partner",
+      "label": "Delivery partner behaviour",
+      "product_area": "delivery",
+      "keywords": [
+        "rider",
+        "riders",
+        "delivery partner",
+        "delivery boy",
+        "delivery person",
+        "rude",
+        "polite",
+        "tip",
+        "behave",
+        "behaviour",
+        "बॉय"
+      ]
+    },
+    {
+      "id": "app_features",
+      "label": "App features and design",
+      "product_area": "app",
+      "keywords": [
+        "reorder",
+        "filter",
+        "filters",
+        "dark mode",
+        "design",
+        "home screen",
+        "delivery addresses",
+        "favourites",
+        "veg filter",
+        "डार्क मोड"
+      ]
+    },
+    {
+      "id": "customer_support",
+      "label": "Customer support",
+      "product_area": "support",
+      "keywords": [
+        "support",
+        "chat",
+        "chatbot",
+        "human agent",
+        "agent",
+        "ticket",
+        "customer care",
+        "help page",
+        "call back",
+        "called back",
+        "phone number",
+        "कस्टमर केयर",
+        "jawab"
+      ]
+    }
+  ]
+}
