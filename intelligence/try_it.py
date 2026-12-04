@@ -1,17 +1,21 @@
-"""Manual smoke script to map 10 sample sentences to taxonomy themes."""
+"""Manual smoke script to evaluate theme matching on sample_data/labelled.csv."""
 
+import csv
 from pathlib import Path
 import sys
+import time
 
 # Ensure project root (built from __file__) is importable when run directly.
-_PROJECT_ROOT = str(Path(__file__).resolve().parent.parent)
-if _PROJECT_ROOT not in sys.path:
-    sys.path.insert(0, _PROJECT_ROOT)
+_PROJECT_ROOT = Path(__file__).resolve().parent.parent
+if str(_PROJECT_ROOT) not in sys.path:
+    sys.path.insert(0, str(_PROJECT_ROOT))
 
 from intelligence.analyze import analyze_explained
 
+_LABELLED_CSV_PATH = _PROJECT_ROOT / "sample_data" / "labelled.csv"
 
-def _shorten(value: str, max_len: int = 58) -> str:
+
+def _shorten(value: str, max_len: int = 55) -> str:
     """Return a compact single-line preview of the input string."""
     single_line = " ".join(value.split())
     if len(single_line) <= max_len:
@@ -19,33 +23,68 @@ def _shorten(value: str, max_len: int = 58) -> str:
     return repr(single_line[: max_len - 3] + "...")
 
 
+def _load_ten_samples(csv_path: Path) -> list[dict[str, str]]:
+    """Read labelled.csv (read-only) and pick 10 varied rows across themes."""
+    with csv_path.open(mode="r", encoding="utf-8-sig", newline="") as handle:
+        rows = list(csv.DictReader(handle))
+
+    # Pick one row per theme, preferring Devanagari/Hinglish for a few themes.
+    preferred_langs: dict[str, str] = {
+        "app_performance": "hi",
+        "app_features": "hi",
+        "payment_failure": "hi_en",
+        "food_quality": "hi_en",
+    }
+    selected_by_theme: dict[str, dict[str, str]] = {}
+
+    for row in rows:
+        theme = row["true_theme"]
+        lang = row["language"]
+        if theme in preferred_langs and lang == preferred_langs[theme]:
+            selected_by_theme.setdefault(theme, row)
+
+    for row in rows:
+        theme = row["true_theme"]
+        if theme not in selected_by_theme:
+            selected_by_theme[theme] = row
+        if len(selected_by_theme) == 10:
+            break
+
+    return list(selected_by_theme.values())[:10]
+
+
 def main() -> None:
-    """Run analyze_explained on 10 sample sentences and print theme mappings."""
+    """Run theme evaluation on 10 labelled CSV rows and benchmark 100 calls."""
     if hasattr(sys.stdout, "reconfigure"):
         sys.stdout.reconfigure(encoding="utf-8", errors="replace")
 
-    samples: list[str] = [
-        "My payment failed twice and the billing invoice is wrong.",
-        "The dashboard is very slow to load and freezes during search.",
-        "I cannot log in because password reset gives an error.",
-        "Love the clean layout and easy navigation in the new UI.",
-        "Customer support responded quickly and resolved my issue.",
-        "Please add dark mode and push notification reminders.",
-        "How do I export the monthly report to CSV or PDF?",
-        "The mobile app crashes on Android right after login.",
-        "Two-factor security authentication would make accounts safer.",
-        "The weather outside is sunny and pleasant today.",
-    ]
+    samples = _load_ten_samples(_LABELLED_CSV_PATH)
+    matches = 0
 
-    for idx, text in enumerate(samples, start=1):
+    for idx, row in enumerate(samples, start=1):
+        text = row["text"]
+        expected = row["true_theme"]
         result = analyze_explained(text)
-        theme_kws = result["explanation"]["theme_keywords"]
-        print(f"{idx:2d}. input={_shorten(text)}")
+        predicted = result["theme"]
+        matched_kws = result["explanation"]["theme_keywords"]
+        status = "OK" if predicted == expected else "MISMATCH"
+        if status == "OK":
+            matches += 1
+
+        print(f"{idx:2d}. [{row['language']}] text={_shorten(text)}")
         print(
-            f"    theme={result['theme']} theme_keywords={theme_kws} | "
-            f"category={result['category']} sentiment={result['sentiment']} "
-            f"conf={result['confidence']}"
+            f"    expected={expected} predicted={predicted} "
+            f"keywords={matched_kws} -> {status}"
         )
+
+    print(f"\nTotal matches: {matches}/{len(samples)}")
+
+    total_calls = 100
+    bench_start = time.perf_counter()
+    for i in range(total_calls):
+        analyze_explained(samples[i % len(samples)]["text"])
+    avg_ms = ((time.perf_counter() - bench_start) * 1000) / total_calls
+    print(f"Average over {total_calls} calls: {avg_ms:.4f} ms/call")
 
 
 if __name__ == "__main__":
