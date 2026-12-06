@@ -20,7 +20,8 @@
         "paise",
         "पेमेंट",
         "पैसे"
-      ]
+      ],
+      "name": "payment_failure"
     },
     {
       "id": "late_delivery",
@@ -43,7 +44,8 @@
         "delivered earlier",
         "live location",
         "minute mein"
-      ]
+      ],
+      "name": "late_delivery"
     },
     {
       "id": "app_performance",
@@ -65,7 +67,8 @@
         "क्रैश",
         "update ke baad",
         "app is smooth"
-      ]
+      ],
+      "name": "app_performance"
     },
     {
       "id": "refund_delay",
@@ -79,7 +82,8 @@
         "cancel kiye",
         "bank account",
         "money back"
-      ]
+      ],
+      "name": "refund_delay"
     },
     {
       "id": "coupon_offers",
@@ -99,7 +103,8 @@
         "ऑफर",
         "bachat",
         "% off"
-      ]
+      ],
+      "name": "coupon_offers"
     },
     {
       "id": "food_quality",
@@ -124,7 +129,8 @@
         "खाना",
         "थंड",
         "restaurant"
-      ]
+      ],
+      "name": "food_quality"
     },
     {
       "id": "order_accuracy",
@@ -145,7 +151,8 @@
         "order was complete",
         "आइटम",
         "कम था"
-      ]
+      ],
+      "name": "order_accuracy"
     },
     {
       "id": "delivery_partner",
@@ -163,7 +170,8 @@
         "behave",
         "behaviour",
         "बॉय"
-      ]
+      ],
+      "name": "delivery_partner"
     },
     {
       "id": "app_features",
@@ -180,7 +188,8 @@
         "favourites",
         "veg filter",
         "डार्क मोड"
-      ]
+      ],
+      "name": "app_features"
     },
     {
       "id": "customer_support",
@@ -200,7 +209,8 @@
         "phone number",
         "कस्टमर केयर",
         "jawab"
-      ]
+      ],
+      "name": "customer_support"
     }
   ]
 }
