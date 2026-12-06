@@ -1,0 +1,6 @@
+﻿text,created_at,source,product_area,customer,source_record_id,extra_col
+"App crashes on checkout",2026-12-01,support_ticket,checkout,Acme,T-101,ignore_me
+"पेमेंट पेज बहुत धीमा है",,,,cust2,
+"",2026-12-01,support_ticket,checkout,Acme,T-102,
+"Bad date row",not-a-date,support_ticket,checkout,Acme,T-103,
+"App crashes on checkout",2026-12-01,support_ticket,checkout,Acme,T-101,

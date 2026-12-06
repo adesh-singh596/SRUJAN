@@ -1,0 +1,94 @@
+from datetime import datetime, timezone
+import io
+
+from fastapi import APIRouter, Depends, File, HTTPException, UploadFile
+import pandas as pd
+from sqlalchemy.orm import Session
+
+if __package__ and __package__.startswith("backend."):
+    from ..database import get_db
+    from ..pipeline.process import process_csv_row
+    from ..schemas import CsvImportError, CsvImportResponse
+else:
+    from database import get_db
+    from pipeline.process import process_csv_row
+    from schemas import CsvImportError, CsvImportResponse
+
+router = APIRouter()
+
+MAX_FILE_BYTES = 5 * 1024 * 1024  # 5 MB
+MAX_ROWS = 5000
+
+
+@router.post("/import/csv", response_model=CsvImportResponse)
+async def import_csv(
+    file: UploadFile = File(...),
+    db: Session = Depends(get_db),
+):
+    """Import feedback rows from an uploaded UTF-8 CSV file."""
+    filename = (file.filename or "").strip()
+    if not filename.lower().endswith(".csv"):
+        raise HTTPException(status_code=400, detail="Only .csv files are allowed")
+
+    raw_bytes = await file.read()
+    if len(raw_bytes) > MAX_FILE_BYTES:
+        raise HTTPException(status_code=400, detail="File exceeds 5 MB limit")
+    if len(raw_bytes) == 0:
+        raise HTTPException(status_code=400, detail="CSV file is empty")
+
+    # Decode UTF-8 (utf-8-sig also strips Excel's BOM) so Hindi/Marathi text stays intact.
+    try:
+        decoded_text = raw_bytes.decode("utf-8-sig")
+    except UnicodeDecodeError:
+        raise HTTPException(status_code=400, detail="File must be UTF-8 encoded")
+
+    # Read every column as text so IDs, dates, and blanks are not auto-converted.
+    try:
+        df = pd.read_csv(io.StringIO(decoded_text), dtype=str, keep_default_na=False)
+    except Exception:
+        raise HTTPException(status_code=400, detail="Could not parse CSV file")
+
+    df.columns = [str(col).strip() for col in df.columns]
+    if "text" not in df.columns:
+        raise HTTPException(status_code=400, detail="Missing required column: text")
+
+    if len(df) > MAX_ROWS:
+        raise HTTPException(
+            status_code=400,
+            detail=f"CSV exceeds maximum of {MAX_ROWS} rows",
+        )
+
+    import_time = datetime.now(timezone.utc)
+    rows = df.to_dict(orient="records")
+    total = len(rows)
+    saved = 0
+    duplicates = 0
+    failed = 0
+    errors: list[CsvImportError] = []
+
+    # Header is spreadsheet row 1, so the first data row is row 2.
+    for row_num, row in enumerate(rows, start=2):
+        try:
+            _, is_duplicate = process_csv_row(
+                db=db,
+                row=row,
+                import_time=import_time,
+                commit=True,
+            )
+            if is_duplicate:
+                duplicates += 1
+            else:
+                saved += 1
+        except Exception as exc:
+            db.rollback()
+            failed += 1
+            errors.append(CsvImportError(row=row_num, reason=str(exc)))
+
+    return CsvImportResponse(
+        total=total,
+        saved=saved,
+        duplicates=duplicates,
+        failed=failed,
+        errors=errors,
+    )
+
