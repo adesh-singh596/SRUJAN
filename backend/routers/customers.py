@@ -1,3 +1,5 @@
+from collections import Counter, defaultdict
+
 from fastapi import APIRouter, Depends, status
 from fastapi.responses import JSONResponse
 from sqlalchemy.orm import Session
@@ -33,6 +35,30 @@ def _row_to_record(row: Feedback) -> dict:
     }
 
 
+@router.get("/customers")
+def list_customers(db: Session = Depends(get_db)):
+    """List distinct normalized customers with their record counts, sorted descending."""
+    rows = db.query(Feedback).filter(Feedback.customer.isnot(None)).all()
+
+    spelling_counts: dict[str, Counter[str]] = defaultdict(Counter)
+    for row in rows:
+        if not row.customer:
+            continue
+        norm = _normalize_customer(row.customer)
+        if not norm:
+            continue
+        spelling_counts[norm][row.customer.strip()] += 1
+
+    results = []
+    for norm, counts in spelling_counts.items():
+        display_name = counts.most_common(1)[0][0]
+        total = sum(counts.values())
+        results.append({"customer": display_name, "record_count": total})
+
+    results.sort(key=lambda item: (-item["record_count"], item["customer"].lower()))
+    return results
+
+
 @router.get("/customers/{customer}/insights")
 def get_customer_insights(
     customer: str,
@@ -62,4 +88,3 @@ def get_customer_insights(
             status_code=status.HTTP_502_BAD_GATEWAY,
             content={"error": f"Failed to generate customer insights: {exc}", "details": []},
         )
-
