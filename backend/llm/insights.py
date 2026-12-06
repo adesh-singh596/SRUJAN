@@ -15,7 +15,8 @@ SYSTEM_PROMPT = """You are a feedback analyst. Follow every rule strictly:
 4. Records with trust_level "employee_reported" are informal and unverified; state that clearly.
 5. When there are few records, describe them as early signals only.
 6. All suggested actions are advisory.
-7. Reply with ONLY valid JSON (no markdown fences, no extra text) matching this exact shape:
+7. The "summary" must state in 1-2 sentences what the records actually say (the specific topics mentioned), not describe the analysis itself.
+8. Reply with ONLY valid JSON (no markdown fences, no extra text) matching this exact shape:
 {
   "summary": "...",
   "stated_preferences": [{"point": "...", "evidence": [1]}],
@@ -72,6 +73,15 @@ def _filter_points(items: object, valid_ids: set) -> tuple[list[dict], int]:
     return kept, rejected
 
 
+def _fallback_summary(records: list[dict]) -> str:
+    """Rules-based summary used when the LLM is unavailable. Uses only the records."""
+    negative = sum(1 for r in records if r.get("sentiment") == "negative")
+    themes = sorted({r.get("theme") for r in records
+                     if r.get("theme") and r.get("theme") != "uncertain"})
+    return (f"{len(records)} records, {negative} negative. "
+            f"Themes: {', '.join(themes) or 'none identified'}.")
+
+
 def build_insight(customer: str, records: list[dict]) -> dict:
     """Build structured customer insights from feedback records without touching the database."""
     official_count = 0
@@ -105,6 +115,11 @@ def build_insight(customer: str, records: list[dict]) -> dict:
             "message": f"At least {MIN_RECORDS} feedback records are required to generate insights.",
         }
 
+    label = (
+        f"Based on {len(records)} records ({employee_reported_count} employee-reported). "
+        "Early signal only. Suggested actions are advisory."
+    )
+
     records_json = json.dumps(records, default=str, ensure_ascii=False)
     prompt = (
         f"Customer: {customer}\n"
@@ -117,11 +132,18 @@ def build_insight(customer: str, records: list[dict]) -> dict:
         if not isinstance(parsed, dict):
             raise ValueError("LLM response JSON is not an object.")
     except (LLMUnavailable, json.JSONDecodeError, ValueError) as exc:
+        # Never crash the demo: show a rules-based summary instead.
         return {
             **metadata,
-            "status": "unavailable",
-            "mode": "none",
-            "message": str(exc),
+            "status": "ok",
+            "mode": "fallback",
+            "label": label,
+            "note": f"LLM unavailable, showing rules-based summary ({str(exc)[:200]})",
+            "summary": _fallback_summary(records),
+            "stated_preferences": [],
+            "recurring_issues": [],
+            "suggested_actions": [],
+            "rejected_points": 0,
         }
 
     valid_ids = set(record_ids)
@@ -132,11 +154,6 @@ def build_insight(customer: str, records: list[dict]) -> dict:
 
     summary = parsed.get("summary")
     summary_text = summary.strip() if isinstance(summary, str) else ""
-
-    label = (
-        f"Based on {len(records)} records ({employee_reported_count} employee-reported). "
-        "Early signal only. Suggested actions are advisory."
-    )
 
     return {
         **metadata,
@@ -150,3 +167,15 @@ def build_insight(customer: str, records: list[dict]) -> dict:
         "rejected_points": rejected_points,
     }
 
+
+if __name__ == "__main__":
+    # Quick manual test: python -m backend.llm.insights
+    demo = [
+        {"feedback_id": 1, "text": "The UI should be dark theme", "trust_level": "employee_reported",
+         "category": "suggestion", "sentiment": "neutral", "theme": "app_features"},
+        {"feedback_id": 2, "text": "Delivery was late again, very annoyed", "trust_level": "employee_reported",
+         "category": "complaint", "sentiment": "negative", "theme": "delivery_partner"},
+        {"feedback_id": 3, "text": "Refund came within a day, very happy", "trust_level": "employee_reported",
+         "category": "praise", "sentiment": "positive", "theme": "refund_delay"},
+    ]
+    print(json.dumps(build_insight("Mr. Smith", demo), indent=2, ensure_ascii=False))
