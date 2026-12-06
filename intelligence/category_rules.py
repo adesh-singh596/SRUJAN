@@ -8,50 +8,199 @@ CONFIDENCE_THRESHOLD = 0.4
 
 CATEGORY_KEYWORDS: dict[str, tuple[str, ...]] = {
     "bug": (
-        "crash",
-        "crashes",
-        "error",
-        "errors",
-        "not working",
+        # English
         "bug",
-        "freezes",
-        "fails",
-        "kaam nahi kar raha",
+        "crash",
+        "error",
+        "fail",
+        "freeze",
+        "hang",
+        "stuck",
+        "glitch",
+        "reset",
+        "disappear",
+        "blank screen",
+        "force close",
+        "not working",
+        "not loading",
+        "not applying",
+        "won't open",
+        "logged out",
+        "logging out",
+        "logging me out",
+        "keeps logging",
+        # Hinglish
+        "hang karta",
         "band ho jata",
+        "chal nahi raha",
+        "kaam nahi kar raha",
+        "nahi ho raha",
+        "paise kat gaye",
+        # Devanagari
+        "क्रैश",
+        "हैंग",
+        "काम नहीं",
+        "बंद हो जाता",
+        "फेल हो गया",
+        "पैसे कट गए",
+        "नहीं हो रहा",
     ),
     "feature_request": (
+        # English
         "please add",
+        "option to",
+        "dark mode",
+        "can we have",
+        "want to be able",
+        "support for",
+        "wish there was",
         "would be great if",
         "need a feature",
-        "support for",
-        "feature chahiye",
+        "would love",
+        "please let us",
+        "please show",
+        "allow us to",
+        # Hinglish
+        "chahiye",
         "add karo",
+        "add kar do",
+        # Devanagari
+        "चाहिए",
+        "जोड़ें",
+        "विकल्प",
     ),
     "complaint": (
+        # English - food quality & order accuracy
+        "cold",
+        "stale",
+        "leak",
+        "spilled",
+        "damaged",
+        "soggy",
+        "spoiled",
+        "wrong order",
+        "wrong item",
+        "missing",
+        "smaller than",
+        "small portion",
+        # English - delivery, support, payment & refund
+        "late",
+        "delay",
+        "rude",
+        "never arrived",
+        "not arrived",
+        "not delivered",
+        "not received",
+        "inaccurate",
+        "no update",
+        "overcharged",
+        "charged twice",
+        "extra charge",
+        "decline",
+        "refund delay",
+        "no refund",
+        "still waiting",
+        "waiting for",
+        "takes forever",
+        "take forever",
+        "did not help",
+        "didn't help",
+        "unhelpful",
+        "no reply",
+        "no response",
+        "confusing",
+        # English - general dissatisfaction
         "disappointed",
         "terrible",
         "unacceptable",
+        "worst",
+        "poor",
+        "horrible",
         "slow",
         "waited",
+        # Hinglish
+        "kharab",
+        "ganda",
+        "thanda",
+        "galat",
+        "der se",
+        "nahi mila",
+        "nahi aaya",
         "bahut slow",
         "bekar",
+        "jawab nahi",
+        "jawab hi nahi",
+        "bahut time",
+        # Devanagari
+        "खराब",
+        "गलत",
+        "देर",
+        "ठंडा",
+        "नहीं मिला",
+        "नहीं आया",
+        "धीमा",
+        "जवाब नहीं",
+        "उशिरा",
     ),
     "suggestion": (
+        # English
         "suggest",
-        "you should",
-        "it would help",
+        "should",
+        "maybe",
+        "idea",
+        "would help",
+        "better if",
         "consider",
+        "it would be nice",
+        "recommend",
+        # Hinglish
+        "sujhav",
         "behtar ho sakta",
         "improve karo",
+        # Devanagari
+        "सुझाव",
+        "बेहतर होगा",
+        "सुधार",
     ),
     "praise": (
+        # English
+        "tasty",
+        "fresh",
+        "delicious",
+        "amazing",
+        "excellent",
         "love",
         "great service",
-        "excellent",
-        "thank you",
+        "great food",
+        "great app",
+        "thank",
+        "on time",
+        "quick",
+        "super",
+        "polite",
+        "helpful",
+        "smooth",
+        "awesome",
+        "wonderful",
+        "very happy",
         "happy with",
-        "bahut accha",
-        "bahut badhiya",
+        "keep it up",
+        "fast delivery",
+        # Hinglish
+        "accha",
+        "acha",
+        "mast",
+        "zabardast",
+        "badhiya",
+        "garam",
+        "shandar",
+        # Devanagari
+        "बढ़िया",
+        "शानदार",
+        "स्वादिष्ट",
+        "अच्छा",
+        "ताजा",
+        "चांगला",
     ),
     "question": (
         "?",
@@ -65,16 +214,24 @@ CATEGORY_KEYWORDS: dict[str, tuple[str, ...]] = {
 }
 
 
+def _has_devanagari(text: str) -> bool:
+    """Return True if text contains any Devanagari character."""
+    return any("\u0900" <= ch <= "\u097f" for ch in text)
+
+
 def _compile_patterns() -> dict[str, list[tuple[str, re.Pattern[str] | None]]]:
-    """Compile word-boundary regexes once at import time for fast matching."""
+    """Compile stem-matching regexes for Latin keywords once at import time."""
     compiled: dict[str, list[tuple[str, re.Pattern[str] | None]]] = {}
     for category, keywords in CATEGORY_KEYWORDS.items():
         entries: list[tuple[str, re.Pattern[str] | None]] = []
         for kw in keywords:
-            if kw == "?":
+            # Devanagari word boundaries are unreliable, and "?" is punctuation;
+            # match both as plain substrings (pattern=None).
+            if kw == "?" or _has_devanagari(kw):
                 entries.append((kw, None))
             else:
-                pattern = re.compile(rf"\b{re.escape(kw)}\b")
+                # Match at a word start and allow common suffixes (e.g. crash/crashes/crashing).
+                pattern = re.compile(rf"\b{re.escape(kw)}\w*")
                 entries.append((kw, pattern))
         compiled[category] = entries
     return compiled
