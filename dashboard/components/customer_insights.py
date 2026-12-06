@@ -7,7 +7,19 @@ import pandas as pd
 import streamlit as st
 
 import api_client
-from theme import badge_html, evidence_tags_html
+from theme import (
+    badge_html,
+    callout_row,
+    evidence_tags_html,
+    format_sentiment_cell,
+    format_timestamp,
+    format_trust_cell,
+    html_block,
+    humanize,
+    records_column_config,
+    style_records_dataframe,
+    trust_badge_html,
+)
 
 
 def _friendly_trust(trust_level: str) -> str:
@@ -22,9 +34,8 @@ def _friendly_trust(trust_level: str) -> str:
 def _render_point_section(title: str, points: list[dict[str, Any]], advisory: bool = False) -> None:
     """Render one insight section with bullet points and inline evidence ID tags."""
     if advisory:
-        st.markdown(
-            f"#### {escape(title)} {badge_html('Advisory, needs human review', kind='advisory')}",
-            unsafe_allow_html=True,
+        html_block(
+            f"<h4>{escape(title)} {badge_html('Advisory, needs human review', kind='advisory')}</h4>"
         )
     else:
         st.markdown(f"#### {escape(title)}")
@@ -36,7 +47,7 @@ def _render_point_section(title: str, points: list[dict[str, Any]], advisory: bo
     for item in points:
         text = escape(str(item.get("point", "")))
         tags = evidence_tags_html(item.get("evidence", []))
-        st.markdown(f"- {text} {tags}", unsafe_allow_html=True)
+        html_block(f"<p style='margin: 0.25rem 0;'>• {text} {tags}</p>")
 
 
 def _render_supporting_records(record_ids: list[int]) -> None:
@@ -57,18 +68,23 @@ def _render_supporting_records(record_ids: list[int]) -> None:
 
         rows = [
             {
-                "feedback_id": r.get("feedback_id"),
-                "created_at": r.get("created_at"),
-                "source": r.get("source"),
-                "trust_level": _friendly_trust(str(r.get("trust_level", ""))),
-                "category": r.get("category"),
-                "sentiment": r.get("sentiment"),
-                "theme": r.get("theme"),
                 "text": r.get("text"),
+                "feedback_id": r.get("feedback_id"),
+                "created_at": format_timestamp(r.get("created_at")),
+                "trust_level": format_trust_cell(r.get("trust_level")),
+                "sentiment": format_sentiment_cell(r.get("sentiment")),
+                "theme": humanize(r.get("theme")),
+                "category": humanize(r.get("category")),
+                "source": humanize(r.get("source")),
             }
             for r in records
         ]
-        st.dataframe(pd.DataFrame(rows), use_container_width=True)
+        st.dataframe(
+            style_records_dataframe(pd.DataFrame(rows)),
+            column_config=records_column_config(),
+            hide_index=True,
+            use_container_width=True,
+        )
 
 
 def render_customer_insights() -> None:
@@ -111,13 +127,29 @@ def render_customer_insights() -> None:
         st.caption("Click 'Generate insight' to analyse this customer's feedback.")
         return
 
-    c1, c2, c3 = st.columns(3)
-    c1.metric("Total records", insight.get("record_count", 0))
-    c2.metric("Official", insight.get("official_count", 0))
-    c3.metric("Employee-reported", insight.get("employee_reported_count", 0))
-
     status = insight.get("status")
     mode = insight.get("mode")
+
+    evidence_points = (
+        len(insight.get("stated_preferences", []))
+        + len(insight.get("recurring_issues", []))
+        + len(insight.get("suggested_actions", []))
+    )
+    answer_source = "Rules-based" if mode == "fallback" else "AI"
+    callout_row(
+        [
+            ("Records analysed", str(insight.get("record_count", 0))),
+            ("Evidence-linked points", str(evidence_points)),
+            ("Answer source", answer_source),
+        ]
+    )
+
+    html_block(
+        f'<div class="srujan-card-header" style="margin-top: 0.25rem;">'
+        f'{trust_badge_html("official")} {escape(str(insight.get("official_count", 0)))}'
+        f'{trust_badge_html("employee_reported")} {escape(str(insight.get("employee_reported_count", 0)))}'
+        f"</div>"
+    )
 
     if status == "insufficient_data":
         st.info(insight.get("message", "Not enough records to generate insights yet."))
