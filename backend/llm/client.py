@@ -3,8 +3,8 @@ import os
 from urllib.error import HTTPError, URLError
 from urllib.request import Request, urlopen
 
-ANTHROPIC_MESSAGES_URL = "https://api.anthropic.com/v1/messages"
-ANTHROPIC_VERSION = "2023-06-01"
+GEMINI_BASE_URL = "https://generativelanguage.googleapis.com/v1beta/models"
+DEFAULT_MODEL = "gemini-3.5-flash-lite" # check AI Studio if you get a 404
 
 
 class LLMUnavailable(Exception):
@@ -18,43 +18,45 @@ def _is_llm_enabled() -> bool:
 
 
 def _get_timeout() -> float:
-    """Read LLM_TIMEOUT from the environment, defaulting to 15 seconds."""
-    raw = os.getenv("LLM_TIMEOUT", "15").strip()
+    """Read LLM_TIMEOUT from the environment, defaulting to 30 seconds."""
+    raw = os.getenv("LLM_TIMEOUT", "30").strip()
     try:
         timeout = float(raw)
-        return timeout if timeout > 0 else 15.0
+        return timeout if timeout > 0 else 30.0
     except ValueError:
-        return 15.0
+        return 30.0
 
 
-def generate(system: str, prompt: str, max_tokens: int = 900) -> str:
-    """Send a prompt to Anthropic Messages API and return concatenated text blocks."""
+def generate(system: str, prompt: str, max_tokens: int = 2048) -> str:
+    """Send a prompt to the Gemini API and return the concatenated reply text."""
     if not _is_llm_enabled():
         raise LLMUnavailable("LLM is disabled via LLM_ENABLED.")
 
-    api_key = os.getenv("ANTHROPIC_API_KEY", "").strip()
+    api_key = os.getenv("GEMINI_API_KEY", "").strip()
     if not api_key:
-        raise LLMUnavailable("ANTHROPIC_API_KEY is not set.")
+        raise LLMUnavailable("GEMINI_API_KEY is not set.")
 
-    model = os.getenv("LLM_MODEL", "claude-haiku-5-5").strip() or "claude-haiku-5-5"
+    model = os.getenv("LLM_MODEL", DEFAULT_MODEL).strip() or DEFAULT_MODEL
     timeout = _get_timeout()
 
     payload = {
-        "model": model,
-        "max_tokens": max_tokens,
-        "system": system,
-        "messages": [{"role": "user", "content": prompt}],
+        "systemInstruction": {"parts": [{"text": system}]},
+        "contents": [{"role": "user", "parts": [{"text": prompt}]}],
+        "generationConfig": {
+            "maxOutputTokens": max_tokens,
+            "temperature": 0.2,
+            "responseMimeType": "application/json",  # ask for JSON-only output
+        },
     }
     body = json.dumps(payload).encode("utf-8")
 
     request = Request(
-        ANTHROPIC_MESSAGES_URL,
+        f"{GEMINI_BASE_URL}/{model}:generateContent",
         data=body,
         method="POST",
         headers={
-            "content-type": "application/json",
-            "x-api-key": api_key,
-            "anthropic-version": ANTHROPIC_VERSION,
+            "Content-Type": "application/json",
+            "x-goog-api-key": api_key,
         },
     )
 
@@ -62,7 +64,9 @@ def generate(system: str, prompt: str, max_tokens: int = 900) -> str:
         with urlopen(request, timeout=timeout) as response:
             raw_body = response.read().decode("utf-8")
     except HTTPError as exc:
-        raise LLMUnavailable(f"LLM HTTP error: {exc.code} {exc.reason}") from exc
+        # Google puts a helpful message in the error body; include a short piece of it.
+        detail = exc.read().decode("utf-8", errors="ignore")[:300]
+        raise LLMUnavailable(f"LLM HTTP error: {exc.code} {exc.reason} {detail}") from exc
     except URLError as exc:
         raise LLMUnavailable(f"LLM network error: {exc.reason}") from exc
     except TimeoutError as exc:
@@ -73,18 +77,19 @@ def generate(system: str, prompt: str, max_tokens: int = 900) -> str:
     except json.JSONDecodeError as exc:
         raise LLMUnavailable(f"LLM returned invalid JSON: {exc}") from exc
 
-    content_blocks = data.get("content")
-    if not isinstance(content_blocks, list):
-        raise LLMUnavailable("LLM response missing 'content' list.")
+    candidates = data.get("candidates")
+    if not isinstance(candidates, list) or not candidates:
+        # Usually means the request was blocked by a safety filter.
+        raise LLMUnavailable("LLM response contained no candidates.")
 
-    texts = [
-        block.get("text", "")
-        for block in content_blocks
-        if isinstance(block, dict) and block.get("type") == "text"
-    ]
+    content = candidates[0].get("content") if isinstance(candidates[0], dict) else None
+    parts = content.get("parts") if isinstance(content, dict) else None
+    if not isinstance(parts, list):
+        raise LLMUnavailable("LLM response missing 'parts' list.")
+
+    texts = [p.get("text", "") for p in parts if isinstance(p, dict)]
     result = "".join(texts).strip()
     if not result:
-        raise LLMUnavailable("LLM response contained no text blocks.")
+        raise LLMUnavailable("LLM response contained no text.")
 
     return result
-
