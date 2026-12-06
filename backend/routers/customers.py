@@ -1,0 +1,65 @@
+from fastapi import APIRouter, Depends, status
+from fastapi.responses import JSONResponse
+from sqlalchemy.orm import Session
+
+if __package__ and __package__.startswith("backend."):
+    from ..database import get_db
+    from ..llm.insights import build_insight
+    from ..models import Feedback
+else:
+    from database import get_db
+    from llm.insights import build_insight
+    from models import Feedback
+
+router = APIRouter()
+
+
+def _normalize_customer(name: str) -> str:
+    """Normalize a customer name: strip, lowercase, and remove spaces and dots."""
+    return name.strip().lower().replace(" ", "").replace(".", "")
+
+
+def _row_to_record(row: Feedback) -> dict:
+    """Convert a Feedback ORM row to the dict shape expected by build_insight()."""
+    created_at = row.created_at.isoformat() if row.created_at is not None else ""
+    return {
+        "feedback_id": row.feedback_id,
+        "text": row.text,
+        "trust_level": row.trust_level,
+        "category": row.category,
+        "sentiment": row.sentiment,
+        "theme": row.theme,
+        "created_at": created_at,
+    }
+
+
+@router.get("/customers/{customer}/insights")
+def get_customer_insights(
+    customer: str,
+    db: Session = Depends(get_db),
+):
+    """Return structured insights for a customer across matching feedback records."""
+    target = _normalize_customer(customer)
+    if not target:
+        records = []
+    else:
+        rows = (
+            db.query(Feedback)
+            .filter(Feedback.customer.isnot(None))
+            .order_by(Feedback.created_at.desc(), Feedback.feedback_id.desc())
+            .all()
+        )
+        records = [
+            _row_to_record(row)
+            for row in rows
+            if row.customer and _normalize_customer(row.customer) == target
+        ]
+
+    try:
+        return build_insight(customer, records)
+    except Exception as exc:
+        return JSONResponse(
+            status_code=status.HTTP_502_BAD_GATEWAY,
+            content={"error": f"Failed to generate customer insights: {exc}", "details": []},
+        )
+
