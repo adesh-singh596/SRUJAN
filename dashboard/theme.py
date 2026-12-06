@@ -12,6 +12,10 @@ COLORS = {
     "informal_fg": "#92400E",
     "signal_bg": "#DCFCE7",
     "signal_fg": "#166534",
+    "advisory_bg": "#EDE9FE",
+    "advisory_fg": "#5B21B6",
+    "tag_bg": "#E2E8F0",
+    "tag_fg": "#334155",
     "card_bg": "#F8FAFC",
     "card_border": "#E2E8F0",
     "muted": "#475569",
@@ -59,6 +63,20 @@ def apply_page_style() -> None:
             background-color: {COLORS["signal_bg"]};
             color: {COLORS["signal_fg"]};
         }}
+        .badge-advisory {{
+            background-color: {COLORS["advisory_bg"]};
+            color: {COLORS["advisory_fg"]};
+        }}
+        .srujan-evidence-tag {{
+            display: inline-block;
+            background-color: {COLORS["tag_bg"]};
+            color: {COLORS["tag_fg"]};
+            border-radius: 6px;
+            padding: 0.1rem 0.45rem;
+            font-size: 0.78rem;
+            font-weight: 600;
+            margin-left: 0.3rem;
+        }}
         .status-row {{
             display: flex;
             align-items: center;
@@ -102,11 +120,20 @@ def status_indicator_html(connected: bool) -> str:
 
 
 def badge_html(label: str, kind: str = "official") -> str:
-    """Return HTML for a pill badge ('official', 'informal', or 'signal')."""
+    """Return HTML for a pill badge ('official', 'informal', 'signal', or 'advisory')."""
     css_class = {
         "official": "badge-official",
         "informal": "badge-informal",
         "signal": "badge-signal",
+        "advisory": "badge-advisory",
     }.get(kind, "badge-official")
     return f'<span class="srujan-badge {css_class}">{escape(label)}</span>'
+
+
+def evidence_tags_html(evidence_ids: list[int]) -> str:
+    """Return HTML for inline evidence ID tags like #12."""
+    return "".join(
+        f'<span class="srujan-evidence-tag">#{escape(str(eid))}</span>'
+        for eid in evidence_ids
+    )
 

@@ -9,6 +9,7 @@ import pandas as pd
 import streamlit as st
 
 import api_client
+from components.customer_insights import render_customer_insights
 from theme import apply_page_style, badge_html, status_indicator_html
 
 SCREENS = [
@@ -17,6 +18,7 @@ SCREENS = [
     "Upload CSV",
     "Themes and evidence",
     "Records",
+    "Customer insights",
 ]
 
 SOURCE_OPTIONS = [
@@ -427,6 +429,8 @@ def main() -> None:
         render_themes_and_evidence()
     elif screen == "Records":
         render_records()
+    elif screen == "Customer insights":
+        render_customer_insights()
 
 
 if __name__ == "__main__":
