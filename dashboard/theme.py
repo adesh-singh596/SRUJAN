@@ -18,22 +18,22 @@ FONT_STACK = (
 
 COLORS = {
     # Surfaces & borders
-    "bg_app": "#0B1120",
-    "bg_sidebar": "#0F172A",
-    "bg_card": "#111827",
-    "bg_card_hover": "#162033",
-    "bg_input": "#1E293B",
-    "border": "#1F2937",
-    "border_subtle": "rgba(148, 163, 184, 0.16)",
+    "bg_app": "#0B1220",
+    "bg_sidebar": "#0E1728",
+    "bg_card": "#111B2D",
+    "bg_card_hover": "#162238",
+    "bg_input": "#132035",
+    "border": "#1E2D45",
+    "border_subtle": "rgba(148, 163, 184, 0.18)",
     # Text
-    "text_primary": "#F1F5F9",
-    "text_secondary": "#CBD5E1",
-    "text_muted": "#94A3B8",
+    "text_primary": "#DCE5F1",
+    "text_secondary": "#B4C2D4",
+    "text_muted": "#8B9BB2",
     # Single accent colour (teal)
-    "accent": "#14B8A6",
+    "accent": "#19B9A8",
     "accent_bright": "#2DD4BF",
-    "accent_hover": "#0D9488",
-    "accent_soft": "rgba(20, 184, 166, 0.18)",
+    "accent_hover": "#149D8E",
+    "accent_soft": "rgba(25, 185, 168, 0.16)",
     "accent_text": "#042F2E",
     "bar_muted": "#334155",
     # Trust badges (Official = green-ish, Employee-reported = amber)
@@ -169,6 +169,8 @@ def apply_theme() -> None:
             background-color: {COLORS["bg_app"]};
             color: {COLORS["text_primary"]};
             font-family: {FONT_STACK};
+            font-size: 15px;
+            line-height: 1.55;
         }}
         [data-testid="stHeader"] {{
             background-color: transparent;
@@ -176,7 +178,34 @@ def apply_theme() -> None:
         .block-container {{
             padding-top: {SPACING["page_top"]};
             padding-bottom: {SPACING["page_bottom"]};
-            max-width: 1200px;
+            max-width: 1240px;
+        }}
+        h1 {{
+            font-size: 1.9rem !important;
+            font-weight: 700 !important;
+            color: {COLORS["text_primary"]};
+            letter-spacing: -0.02em;
+        }}
+        h2, h3, [data-testid="stSubheader"] {{
+            font-size: 1.38rem !important;
+            font-weight: 600 !important;
+            color: {COLORS["text_primary"]};
+            letter-spacing: -0.01em;
+        }}
+        h4 {{
+            font-size: 1.05rem !important;
+            font-weight: 600 !important;
+            color: {COLORS["text_primary"]};
+            margin-top: 0.9rem;
+            margin-bottom: 0.4rem;
+        }}
+        p, li {{
+            font-size: 0.95rem;
+            color: {COLORS["text_secondary"]};
+        }}
+        [data-testid="stCaptionContainer"] p {{
+            font-size: 0.8rem !important;
+            color: {COLORS["text_muted"]} !important;
         }}
 
         /* Page headers & footer */
@@ -347,6 +376,103 @@ def apply_theme() -> None:
             background-color: {COLORS["bg_card_hover"]};
             color: {COLORS["text_primary"]};
             border-color: {COLORS["text_muted"]};
+        }}
+        [data-testid="stSidebar"] [data-testid="stRadio"] div[role="radiogroup"] {{
+            gap: 0.25rem;
+        }}
+        [data-testid="stSidebar"] [data-testid="stRadio"] label {{
+            padding: 0.4rem 0.6rem;
+            border-radius: 8px;
+            transition: background-color 0.15s ease;
+        }}
+        [data-testid="stSidebar"] [data-testid="stRadio"] label:hover {{
+            background-color: rgba(25, 185, 168, 0.10);
+            color: {COLORS["text_primary"]};
+        }}
+
+        /* Form & filter inputs (navy surface, subtle border, teal focus) */
+        [data-testid="stTextInput"] input,
+        [data-testid="stTextArea"] textarea,
+        [data-testid="stDateInput"] input,
+        [data-testid="stNumberInput"] input {{
+            background-color: {COLORS["bg_input"]} !important;
+            color: {COLORS["text_primary"]} !important;
+            border: 1px solid {COLORS["border_subtle"]} !important;
+            border-radius: {RADII["input"]} !important;
+            font-size: 0.93rem !important;
+        }}
+        [data-testid="stTextInput"] input::placeholder,
+        [data-testid="stTextArea"] textarea::placeholder {{
+            color: {COLORS["text_muted"]} !important;
+            opacity: 0.9 !important;
+        }}
+        [data-testid="stTextInput"] input:focus,
+        [data-testid="stTextArea"] textarea:focus,
+        [data-testid="stDateInput"] input:focus,
+        [data-testid="stNumberInput"] input:focus {{
+            border-color: {COLORS["accent"]} !important;
+            box-shadow: 0 0 0 1px {COLORS["accent"]} !important;
+            outline: none !important;
+        }}
+        [data-testid="stSelectbox"] [data-baseweb="select"] > div {{
+            background-color: {COLORS["bg_input"]} !important;
+            color: {COLORS["text_primary"]} !important;
+            border: 1px solid {COLORS["border_subtle"]} !important;
+            border-radius: {RADII["input"]} !important;
+            min-height: 2.5rem;
+        }}
+        [data-testid="stSelectbox"] [data-baseweb="select"] > div:focus-within {{
+            border-color: {COLORS["accent"]} !important;
+            box-shadow: 0 0 0 1px {COLORS["accent"]} !important;
+        }}
+        [data-testid="stSelectbox"] [data-baseweb="select"] span,
+        [data-testid="stSelectbox"] [data-baseweb="select"] svg {{
+            color: {COLORS["text_primary"]} !important;
+            fill: {COLORS["text_secondary"]} !important;
+        }}
+        [data-baseweb="popover"] ul,
+        [role="listbox"] {{
+            background-color: {COLORS["bg_card"]} !important;
+            border: 1px solid {COLORS["border_subtle"]} !important;
+            color: {COLORS["text_primary"]} !important;
+        }}
+        [role="option"]:hover,
+        [role="option"][aria-selected="true"] {{
+            background-color: {COLORS["bg_card_hover"]} !important;
+            color: {COLORS["text_primary"]} !important;
+        }}
+        [data-testid="stFileUploader"] section,
+        [data-testid="stFileUploaderDropzone"] {{
+            background-color: {COLORS["bg_card"]} !important;
+            border: 1px dashed rgba(25, 185, 168, 0.45) !important;
+            border-radius: {RADII["card"]} !important;
+            color: {COLORS["text_primary"]} !important;
+        }}
+        [data-testid="stFileUploader"] section button {{
+            background-color: {COLORS["bg_input"]} !important;
+            color: {COLORS["text_primary"]} !important;
+            border: 1px solid {COLORS["border_subtle"]} !important;
+            border-radius: {RADII["button"]} !important;
+        }}
+        [data-testid="stFileUploader"] section button:hover {{
+            border-color: {COLORS["accent"]} !important;
+        }}
+        [data-testid="stChatInput"] > div {{
+            background-color: {COLORS["bg_input"]} !important;
+            border: 1px solid {COLORS["border_subtle"]} !important;
+            border-radius: {RADII["input"]} !important;
+        }}
+        [data-testid="stChatInput"] > div:focus-within {{
+            border-color: {COLORS["accent"]} !important;
+            box-shadow: 0 0 0 1px {COLORS["accent"]} !important;
+        }}
+        [data-testid="stChatInput"] textarea {{
+            color: {COLORS["text_primary"]} !important;
+        }}
+        [data-testid="stVerticalBlockBorderWrapper"] {{
+            background-color: {COLORS["bg_card"]};
+            border-color: {COLORS["border_subtle"]} !important;
+            border-radius: {RADII["card"]} !important;
         }}
 
         /* API status pill */
@@ -617,9 +743,10 @@ def apply_theme() -> None:
 
         /* Tables, expanders (single clean border), alerts, and hidden chart toolbar */
         [data-testid="stDataFrame"] {{
+            background-color: {COLORS["bg_card"]};
             border: 1px solid {COLORS["border_subtle"]};
             border-radius: {RADII["table"]};
-            overflow: hidden;
+            overflow-x: auto;
         }}
         [data-testid="stExpander"] {{
             border: none;
@@ -629,7 +756,11 @@ def apply_theme() -> None:
             background-color: {COLORS["bg_card"]};
             border: 1px solid {COLORS["border_subtle"]};
             border-radius: {RADII["card"]};
-            padding: 0.15rem 0.5rem;
+            padding: 0.25rem 0.65rem;
+        }}
+        [data-testid="stExpander"] summary {{
+            color: {COLORS["text_primary"]};
+            font-weight: 600;
         }}
         [data-testid="stAlert"] {{
             border-radius: {RADII["card"]};
@@ -638,6 +769,27 @@ def apply_theme() -> None:
         .vega-embed summary,
         .vega-embed .vega-actions {{
             display: none !important;
+        }}
+
+        /* Responsive adjustments for laptop & tablet widths */
+        @media (max-width: 900px) {{
+            .import-grid {{
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }}
+            .block-container {{
+                padding-left: 1.25rem;
+                padding-right: 1.25rem;
+            }}
+        }}
+        @media (max-width: 768px) {{
+            [data-testid="stHorizontalBlock"] {{
+                flex-wrap: wrap !important;
+                gap: 0.65rem !important;
+            }}
+            [data-testid="stHorizontalBlock"] > [data-testid="stColumn"] {{
+                flex: 1 1 220px !important;
+                min-width: 200px !important;
+            }}
         }}
         </style>
         """

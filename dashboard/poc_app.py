@@ -309,6 +309,34 @@ def render_overview() -> None:
         else:
             st.info("No daily trend data available yet.")
 
+    _render_sentiment_engine_info()
+
+
+def _render_sentiment_engine_info() -> None:
+    """Render a compact, read-only summary of SRUJAN's sentiment classification pipeline."""
+    with st.expander("How SRUJAN analyses sentiment", expanded=False):
+        c1, c2, c3 = st.columns(3)
+        with c1:
+            html_block(callout_html("Primary ML classifier", "Logistic Regression"))
+        with c2:
+            html_block(callout_html("Text feature extraction", "TF-IDF (unigrams and bigrams)"))
+        with c3:
+            html_block(callout_html("Fallback classifier", "VADER"))
+
+        c4, c5 = st.columns(2)
+        with c4:
+            html_block(callout_html("Confidence threshold", "0.55"))
+        with c5:
+            html_block(callout_html("Processing", "Offline sentiment classification"))
+
+        html_block(
+            '<p class="srujan-muted-note">'
+            "The ML model handles sufficiently confident predictions, while uncertain "
+            "or lower-confidence predictions are handled by the VADER fallback. "
+            "Existing language and sarcasm guard rules are also retained."
+            "</p>"
+        )
+
 
 def render_add_feedback() -> None:
     """Screen 2: Informal feedback capture form."""

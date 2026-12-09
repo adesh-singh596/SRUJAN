@@ -1,10 +1,19 @@
-"""Rule-guarded VADER sentiment classification."""
+"""Rule-guarded ML + VADER fallback sentiment classification."""
 
+from pathlib import Path
 import re
+from typing import Any
 
+import joblib
 from vaderSentiment.vaderSentiment import SentimentIntensityAnalyzer
 
 from intelligence.text_utils import is_mostly_devanagari, normalize
+
+_MODEL_PATH = Path(__file__).resolve().parent / "models" / "sentiment_tfidf_lr.joblib"
+_VALID_ML_LABELS = {"positive", "negative", "neutral"}
+ML_CONFIDENCE_THRESHOLD = 0.55
+_ML_MODEL: Any = None
+_ML_MODEL_LOADED = False
 
 # Load VADER once at module level and extend its lexicon with domain terms.
 _ANALYZER = SentimentIntensityAnalyzer()
@@ -150,8 +159,43 @@ def _find_negative_phrase(normalized_text: str) -> str | None:
     return None
 
 
+def _get_ml_model() -> Any:
+    """Load and cache the trained TF-IDF + Logistic Regression pipeline, or return None."""
+    global _ML_MODEL, _ML_MODEL_LOADED
+    if _ML_MODEL_LOADED:
+        return _ML_MODEL
+
+    _ML_MODEL_LOADED = True
+    try:
+        if _MODEL_PATH.exists():
+            _ML_MODEL = joblib.load(_MODEL_PATH)
+    except Exception:
+        _ML_MODEL = None
+    return _ML_MODEL
+
+
+def _predict_ml(text: str) -> tuple[str, float] | None:
+    """Return (label, confidence) from the ML pipeline, or None on failure/low confidence."""
+    model = _get_ml_model()
+    if model is None:
+        return None
+
+    try:
+        probs = model.predict_proba([text])[0]
+        classes = list(model.classes_)
+        best_idx = max(range(len(probs)), key=lambda idx: float(probs[idx]))
+        label = str(classes[best_idx]).strip().lower()
+        confidence = float(probs[best_idx])
+    except Exception:
+        return None
+
+    if label not in _VALID_ML_LABELS or confidence < ML_CONFIDENCE_THRESHOLD:
+        return None
+    return label, confidence
+
+
 def get_sentiment(text: str | None) -> tuple[str, str]:
-    """Return (sentiment, reason) using guard rules and VADER compound score."""
+    """Return (sentiment, reason) using guard rules, ML TF-IDF+LR, and VADER fallback."""
     normalized = normalize(text)
     if not normalized:
         return ("uncertain", "empty or missing text")
@@ -169,6 +213,11 @@ def get_sentiment(text: str | None) -> tuple[str, str]:
     for marker in _SARCASM_MARKERS:
         if marker in normalized:
             return ("uncertain", f"sarcasm marker detected: '{marker}'")
+
+    ml_result = _predict_ml(text.strip())
+    if ml_result is not None:
+        ml_label, ml_confidence = ml_result
+        return (ml_label, f"ML TF-IDF+LR ({ml_label}, confidence={ml_confidence:.3f})")
 
     compound = _ANALYZER.polarity_scores(text.strip())["compound"]
 
