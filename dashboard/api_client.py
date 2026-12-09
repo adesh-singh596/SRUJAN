@@ -180,6 +180,25 @@ def get_customer_insight(customer: str) -> tuple[bool, Any]:
     return _request("GET", f"/customers/{encoded_customer}/insights", timeout=40)
 
 
+def ask_customer(
+    customer: str,
+    question: str,
+    history: list[dict[str, str]],
+    insight: dict[str, Any] | None = None,
+    scope: str = "open",
+) -> tuple[bool, Any]:
+    """Send a follow-up question about one customer (40s timeout for LLM calls)."""
+    encoded_customer = quote(customer, safe="")
+    payload: dict[str, Any] = {
+        "question": question,
+        "history": history,
+        "scope": scope,
+    }
+    if insight is not None:
+        payload["insight"] = insight
+    return _request("POST", f"/customers/{encoded_customer}/chat", json=payload, timeout=40)
+
+
 def get_records_by_ids(ids: list[int]) -> tuple[bool, Any]:
     """Fetch feedback records matching the given feedback_id list via GET /feedback."""
     target_ids = set(ids)

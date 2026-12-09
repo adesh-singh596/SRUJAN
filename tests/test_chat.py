@@ -232,3 +232,329 @@ def test_chat_endpoint_customer_name_variants_reach_same_record_ids(monkeypatch)
         assert len(data1["record_ids"]) == 2
     finally:
         db.close()
+
+
+def test_truncated_invalid_json_gives_fallback_with_note(monkeypatch):
+    """(a) Truncated or invalid JSON gives mode 'fallback' with a note."""
+    monkeypatch.setattr(
+        llm_chat,
+        "generate",
+        lambda system, prompt, max_tokens=2048: '{"answer": "Partial',
+    )
+
+    result = llm_chat.answer_question("Mr. Smith", _sample_records(), [], "What did he say?")
+    assert result["status"] == "ok"
+    assert result["mode"] == "fallback"
+    assert result.get("note", "").startswith("Invalid JSON from model")
+
+
+def test_json_wrapped_in_extra_text_is_parsed(monkeypatch):
+    """(b) JSON wrapped in extra prose/text is still parsed."""
+    monkeypatch.setattr(
+        llm_chat,
+        "generate",
+        lambda system, prompt, max_tokens=2048: (
+            'Here is the JSON response:\n'
+            '{"answer": "He complained about late deliveries.", "evidence": [1], "answerable": true}\n'
+            'Hope that helps!'
+        ),
+    )
+
+    result = llm_chat.answer_question("Mr. Smith", _sample_records(), [], "What did he complain about?")
+    assert result["status"] == "ok"
+    assert result["mode"] == "llm"
+    assert result["answer"] == "He complained about late deliveries."
+    assert result["evidence"] == [1]
+
+
+def test_answerable_false_with_empty_evidence_is_accepted(monkeypatch):
+    """(c) answerable false with empty evidence is accepted in mode 'llm'."""
+    monkeypatch.setattr(
+        llm_chat,
+        "generate",
+        lambda system, prompt, max_tokens=2048: json.dumps(
+            {
+                "answer": "I can only answer from this customer's feedback, and the records do not contain that.",
+                "evidence": [],
+                "answerable": False,
+            }
+        ),
+    )
+
+    result = llm_chat.answer_question("Mr. Smith", _sample_records(), [], "What is the capital of France?")
+    assert result["status"] == "ok"
+    assert result["mode"] == "llm"
+    assert result["evidence"] == []
+    assert "only answer from this customer's feedback" in result["answer"]
+
+
+def test_answerable_true_with_no_valid_evidence_is_replaced(monkeypatch):
+    """(d) answerable true with no valid evidence is replaced by the safe message."""
+    monkeypatch.setattr(
+        llm_chat,
+        "generate",
+        lambda system, prompt, max_tokens=2048: json.dumps(
+            {
+                "answer": "He wants a mobile app redesign.",
+                "evidence": [9999],
+                "answerable": True,
+            }
+        ),
+    )
+
+    result = llm_chat.answer_question("Mr. Smith", _sample_records(), [], "What does he want?")
+    assert result["status"] == "ok"
+    assert result["mode"] == "llm"
+    assert result["evidence"] == []
+    assert result["answer"] == "I could not find support for that in the records."
+
+
+def test_llm_unavailable_429_appears_in_note(monkeypatch):
+    """(e) LLMUnavailable('HTTP error: 429') appears in the fallback note."""
+    def raise_429(system: str, prompt: str, max_tokens: int = 2048) -> str:
+        raise LLMUnavailable("HTTP error: 429 Too Many Requests")
+
+    monkeypatch.setattr(llm_chat, "generate", raise_429)
+
+    result = llm_chat.answer_question("Mr. Smith", _sample_records(), [], "What did he complain about?")
+    assert result["status"] == "ok"
+    assert result["mode"] == "fallback"
+    assert "HTTP error: 429" in result.get("note", "")
+
+
+def test_prompt_contains_theme_category_sentiment_and_excludes_extra_fields(monkeypatch):
+    """Prompt sent to generate includes theme, category, sentiment, product_area, and drops extra fields."""
+    captured = {}
+
+    def fake_generate(system: str, prompt: str, max_tokens: int = 2048) -> str:
+        captured["system"] = system
+        captured["prompt"] = prompt
+        return json.dumps({"answer": "Theme is delivery_partner.", "evidence": [10], "answerable": True})
+
+    monkeypatch.setattr(llm_chat, "generate", fake_generate)
+
+    records = [
+        {
+            "feedback_id": 10,
+            "text": "Driver arrived late",
+            "trust_level": "official",
+            "theme": "delivery_partner",
+            "category": "complaint",
+            "sentiment": "negative",
+            "product_area": "logistics",
+            "created_at": "2026-01-05T10:00:00+00:00",
+            "internal_secret": "should_not_be_sent",
+        }
+    ]
+    result = llm_chat.answer_question("Mr. Smith", records, [], "What theme is this?")
+    assert result["status"] == "ok"
+    assert "delivery_partner" in captured["prompt"]
+    assert "complaint" in captured["prompt"]
+    assert "negative" in captured["prompt"]
+    assert "logistics" in captured["prompt"]
+    assert "internal_secret" not in captured["prompt"]
+    assert "should_not_be_sent" not in captured["prompt"]
+
+
+def test_payment_failure_theme_record_is_cited_in_evidence(monkeypatch):
+    """A record with theme 'payment_failure' is cited in the mocked evidence."""
+    records = [
+        {
+            "feedback_id": 42,
+            "text": "Card declined twice at checkout",
+            "trust_level": "official",
+            "theme": "payment_failure",
+            "category": "bug",
+            "sentiment": "negative",
+            "created_at": "2026-01-06T10:00:00+00:00",
+        }
+    ]
+
+    monkeypatch.setattr(
+        llm_chat,
+        "generate",
+        lambda system, prompt, max_tokens=2048: json.dumps(
+            {
+                "answer": "There is a payment_failure issue reported at checkout.",
+                "evidence": [42],
+                "answerable": True,
+            }
+        ),
+    )
+
+    result = llm_chat.answer_question("Mr. Smith", records, [], "Are there payment issues?")
+    assert result["status"] == "ok"
+    assert result["mode"] == "llm"
+    assert result["evidence"] == [42]
+
+
+def test_general_answer_keeps_empty_evidence_and_type_general(monkeypatch):
+    """General answer forces empty evidence and returns answer_type 'general'."""
+    monkeypatch.setattr(
+        llm_chat,
+        "generate",
+        lambda system, prompt, max_tokens=2048: json.dumps(
+            {
+                "answer": "You could use FastAPI, scikit-learn, and BERTopic.",
+                "evidence": [1],
+                "answer_type": "general",
+            }
+        ),
+    )
+
+    result = llm_chat.answer_question(
+        "Mr. Smith",
+        _sample_records(),
+        [],
+        "Name the tech stack I could use to build such themes",
+    )
+    assert result["status"] == "ok"
+    assert result["mode"] == "llm"
+    assert result["answer_type"] == "general"
+    assert result["evidence"] == []
+
+
+def test_mixed_without_valid_evidence_becomes_general(monkeypatch):
+    """A 'mixed' answer with no valid evidence IDs is downgraded to 'general'."""
+    monkeypatch.setattr(
+        llm_chat,
+        "generate",
+        lambda system, prompt, max_tokens=2048: json.dumps(
+            {
+                "answer": "Consider sending an apology email.",
+                "evidence": [9999],
+                "answer_type": "mixed",
+            }
+        ),
+    )
+
+    result = llm_chat.answer_question("Mr. Smith", _sample_records(), [], "What should I do?")
+    assert result["status"] == "ok"
+    assert result["mode"] == "llm"
+    assert result["answer_type"] == "general"
+    assert result["evidence"] == []
+
+
+def test_records_answer_with_only_fake_ids_is_replaced(monkeypatch):
+    """A 'records' answer with only fake evidence IDs is replaced with the safe message."""
+    monkeypatch.setattr(
+        llm_chat,
+        "generate",
+        lambda system, prompt, max_tokens=2048: json.dumps(
+            {
+                "answer": "He requested a refund yesterday.",
+                "evidence": [9999],
+                "answer_type": "records",
+            }
+        ),
+    )
+
+    result = llm_chat.answer_question("Mr. Smith", _sample_records(), [], "Did he ask for a refund?")
+    assert result["status"] == "ok"
+    assert result["mode"] == "llm"
+    assert result["answer_type"] == "records"
+    assert result["evidence"] == []
+    assert result["answer"] == "I could not find support for that in the records."
+
+
+def test_records_only_scope_blocks_general_answers(monkeypatch):
+    """When scope is 'records_only', a 'general' answer is blocked and replaced."""
+    monkeypatch.setattr(
+        llm_chat,
+        "generate",
+        lambda system, prompt, max_tokens=2048: json.dumps(
+            {
+                "answer": "Use Python and FastAPI.",
+                "evidence": [],
+                "answer_type": "general",
+            }
+        ),
+    )
+
+    result = llm_chat.answer_question(
+        "Mr. Smith",
+        _sample_records(),
+        [],
+        "What tech stack should I use?",
+        scope="records_only",
+    )
+    assert result["status"] == "ok"
+    assert result["mode"] == "llm"
+    assert result["answer_type"] == "records"
+    assert result["evidence"] == []
+    assert result["answer"] == "I can only answer from this customer's feedback."
+
+
+def test_insight_with_fake_id_is_sanitised_and_summary_in_prompt(monkeypatch):
+    """Insight drops fake evidence IDs and unknown keys, while keeping summary in prompt."""
+    captured = {}
+
+    def fake_generate(system: str, prompt: str, max_tokens: int = 2048) -> str:
+        captured["prompt"] = prompt
+        return json.dumps(
+            {
+                "answer": "Late delivery is the main issue.",
+                "evidence": [1],
+                "answer_type": "records",
+            }
+        )
+
+    monkeypatch.setattr(llm_chat, "generate", fake_generate)
+
+    insight = {
+        "summary": "Customer experienced repeated late deliveries.",
+        "stated_preferences": [{"point": "Prefers email updates", "evidence": [2, 9999]}],
+        "recurring_issues": [{"point": "Late deliveries", "evidence": [1]}],
+        "suggested_actions": [],
+        "extra_untrusted_field": "ignore me",
+    }
+
+    result = llm_chat.answer_question(
+        "Mr. Smith",
+        _sample_records(),
+        [],
+        "What is the summary?",
+        insight=insight,
+    )
+    assert result["status"] == "ok"
+    prompt = captured["prompt"]
+    assert "<insight>" in prompt
+    assert "Customer experienced repeated late deliveries." in prompt
+    assert "9999" not in prompt
+    assert "extra_untrusted_field" not in prompt
+
+
+def test_oversized_insight_is_truncated(monkeypatch):
+    """Oversized insight strings and total payload are truncated before reaching the prompt."""
+    captured = {}
+
+    def fake_generate(system: str, prompt: str, max_tokens: int = 2048) -> str:
+        captured["prompt"] = prompt
+        return json.dumps({"answer": "General advice.", "evidence": [], "answer_type": "general"})
+
+    monkeypatch.setattr(llm_chat, "generate", fake_generate)
+
+    huge_insight = {
+        "summary": "S" * 1000,
+        "stated_preferences": [
+            {"point": f"Pref {i} " + ("A" * 500), "evidence": [1]}
+            for i in range(20)
+        ],
+        "recurring_issues": [
+            {"point": f"Issue {i} " + ("B" * 500), "evidence": [2]}
+            for i in range(20)
+        ],
+        "suggested_actions": [
+            {"point": f"Action {i} " + ("C" * 500), "evidence": [1]}
+            for i in range(20)
+        ],
+    }
+
+    llm_chat.answer_question("Mr. Smith", _sample_records(), [], "Give advice", insight=huge_insight)
+    prompt = captured["prompt"]
+    insight_start = prompt.index("<insight>\n") + len("<insight>\n")
+    insight_end = prompt.index("\n</insight>")
+    insight_json_str = prompt[insight_start:insight_end]
+    assert len(insight_json_str) <= 3000
+    parsed_insight = json.loads(insight_json_str)
+    assert len(parsed_insight["summary"]) <= 300

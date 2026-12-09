@@ -588,6 +588,32 @@ def apply_theme() -> None:
             margin-left: 0.3rem;
             vertical-align: middle;
         }}
+        .srujan-chat-footer {{
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 0.35rem;
+            margin-top: 0.45rem;
+        }}
+        .srujan-chat-footer .srujan-evidence-tag {{
+            margin-left: 0;
+        }}
+        .srujan-chat-meta {{
+            font-size: 0.76rem;
+            color: {COLORS["text_muted"]};
+            margin-left: 0.15rem;
+        }}
+        .srujan-chat-badge-general {{
+            display: inline-flex;
+            align-items: center;
+            padding: 0.12rem 0.55rem;
+            border-radius: {RADII["pill"]};
+            font-size: 0.74rem;
+            font-weight: 600;
+            background-color: {COLORS["advisory_bg"]};
+            color: {COLORS["text_muted"]};
+            border: 1px solid {COLORS["border_subtle"]};
+        }}
 
         /* Tables, expanders (single clean border), alerts, and hidden chart toolbar */
         [data-testid="stDataFrame"] {{

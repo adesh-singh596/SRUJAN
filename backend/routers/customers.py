@@ -1,4 +1,5 @@
 from collections import Counter, defaultdict
+from typing import Any, Literal
 
 from fastapi import APIRouter, Depends, status
 from fastapi.responses import JSONResponse
@@ -27,6 +28,8 @@ class ChatMessage(BaseModel):
 class ChatRequest(BaseModel):
     question: str
     history: list[ChatMessage] = Field(default_factory=list)
+    insight: dict[str, Any] | None = None
+    scope: Literal["open", "records_only"] = "open"
 
 
 def _normalize_customer(name: str) -> str:
@@ -118,7 +121,14 @@ def chat_with_customer(
     try:
         records = _get_customer_records(customer, db)
         history = [{"role": msg.role, "content": msg.content} for msg in body.history]
-        return answer_question(customer, records, history, body.question)
+        return answer_question(
+            customer,
+            records,
+            history,
+            body.question,
+            insight=body.insight,
+            scope=body.scope,
+        )
     except Exception as exc:
         return JSONResponse(
             status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,
