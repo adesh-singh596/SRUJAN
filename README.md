@@ -232,3 +232,15 @@ Open **two separate terminals** in the `SRUJAN` root with `.venv` activated. Sta
 - Keep `.env.example` free of real credentials.
 - All feedback data is stored locally in `data/feedback.db`.
 - `employee_reported` notes are always labelled informal/unverified and never mixed in as verified.
+
+
+---
+
+<div align="center">
+
+**Built with curiosity, collaboration, and code.**
+
+*Turning customer feedback into meaningful insights.*
+
+</div>
+
