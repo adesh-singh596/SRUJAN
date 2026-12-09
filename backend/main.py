@@ -7,10 +7,10 @@ from starlette.exceptions import HTTPException as StarletteHTTPException
 
 if __package__:
     from .database import init_db
-    from .routers import demo, feedback, import_csv, themes
+    from .routers import customers, demo, feedback, import_csv, themes
 else:
     from database import init_db
-    from routers import demo, feedback, import_csv, themes
+    from routers import customers, demo, feedback, import_csv, themes
 
 
 @asynccontextmanager
@@ -53,6 +53,7 @@ app.include_router(feedback.router)
 app.include_router(import_csv.router)
 app.include_router(themes.router)
 app.include_router(demo.router)
+app.include_router(customers.router)
 
 
 @app.get("/")

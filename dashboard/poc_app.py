@@ -5,11 +5,60 @@ Talks only to the backend HTTP API via dashboard/api_client.py.
 
 from collections import Counter
 
+from html import escape
+
+import altair as alt
 import pandas as pd
 import streamlit as st
 
 import api_client
-from theme import apply_page_style, badge_html, status_indicator_html
+from components.customer_insights import render_customer_insights
+from theme import (
+    COLORS,
+    apply_presenter_mode,
+    apply_theme,
+    badge_html,
+    callout_html,
+    callout_row,
+    compact_header_html,
+    footer_html,
+    format_sentiment_cell,
+    format_timestamp,
+    format_trust_cell,
+    header_html,
+    html_block,
+    humanize,
+    records_column_config,
+    sentiment_accent_color,
+    sentiment_badge_html,
+    sparkline_svg,
+    split_bar_html,
+    status_indicator_html,
+    style_figure,
+    style_records_dataframe,
+    trust_badge_html,
+)
+
+SCREEN_LABELS = {
+    "Overview": "📊 Overview",
+    "Add feedback": "✍️ Add feedback",
+    "Upload CSV": "📁 Upload CSV",
+    "Themes and evidence": "🧩 Themes and evidence",
+    "Records": "📋 Records",
+    "Customer insights": "💡 Customer insights",
+}
+
+EXAMPLE_NOTES = [
+    "Delivery was late again",
+    "Love the new app design",
+    "Payment failed twice",
+]
+
+SAMPLE_CSV_DATA = (
+    "text,created_at,source,customer,product_area\n"
+    '"Checkout page timed out twice on mobile.",2026-12-06T10:15:00Z,support_ticket,Acme Corp,checkout\n'
+    '"New onboarding checklist saved our team hours.",2026-12-06T14:30:00Z,survey,Northwind,onboarding\n'
+)
 
 SCREENS = [
     "Overview",
@@ -17,6 +66,7 @@ SCREENS = [
     "Upload CSV",
     "Themes and evidence",
     "Records",
+    "Customer insights",
 ]
 
 SOURCE_OPTIONS = [
@@ -67,13 +117,31 @@ def _friendly_trust(trust_level: str) -> str:
 
 
 def render_sidebar(api_ok: bool) -> str:
-    """Render navigation, API status, and demo reset controls in the sidebar."""
+    """Render product name, API status, navigation, presenter mode, and demo reset controls."""
+    st.sidebar.markdown('<div class="sidebar-brand">SRUJAN</div>', unsafe_allow_html=True)
     st.sidebar.markdown(status_indicator_html(api_ok), unsafe_allow_html=True)
 
-    selected = st.sidebar.radio("Navigation", SCREENS)
+    st.sidebar.markdown('<div class="sidebar-section-title">Navigation</div>', unsafe_allow_html=True)
+    selected = st.sidebar.radio(
+        "Navigation",
+        SCREENS,
+        key="nav_screen",
+        format_func=lambda s: SCREEN_LABELS.get(s, s),
+        label_visibility="collapsed",
+    )
 
     st.sidebar.divider()
-    st.sidebar.subheader("Demo tools")
+    st.sidebar.markdown('<div class="sidebar-section-title">Display</div>', unsafe_allow_html=True)
+    presenter = st.sidebar.checkbox("Presenter mode (larger text)", key="presenter_mode")
+    if presenter:
+        apply_presenter_mode()
+
+    st.sidebar.divider()
+    st.sidebar.markdown('<div class="sidebar-section-title">Demo tools</div>', unsafe_allow_html=True)
+    st.sidebar.markdown(
+        '<div class="sidebar-demo-note">Reset or reload synthetic exhibition data.</div>',
+        unsafe_allow_html=True,
+    )
     confirm_reset = st.sidebar.checkbox("Replace all data with the demo dataset")
     if st.sidebar.button("Reset demo data", disabled=not confirm_reset):
         ok, result = api_client.reset_demo()
@@ -120,14 +188,56 @@ def render_overview() -> None:
         st.info("No non-uncertain themes found yet. Add or import feedback to see charts.")
         return
 
+    sorted_themes = sorted(themes_data, key=lambda item: item["count"], reverse=True)
+    top_theme = sorted_themes[0]
+    strong_count = sum(
+        1
+        for item in themes_data
+        if item.get("independent_reporters", 0) >= 3 and item.get("informal_count", 0) >= 3
+    )
+    informal_pct = round((informal_count / total_count) * 100) if total_count > 0 else 0
+
+    k1, k2, k3 = st.columns(3)
+    with k1:
+        html_block(callout_html("Top theme", f"{humanize(top_theme['theme'])} ({top_theme['count']})"))
+    with k2:
+        html_block(callout_html("Strong-signal themes", f"{strong_count} of {theme_count}"))
+    with k3:
+        html_block(callout_html("Hallway / informal share", f"{informal_pct}% ({informal_count} notes)"))
+
     chart_col1, chart_col2 = st.columns(2)
 
     with chart_col1:
         st.markdown("**Records by theme**")
         theme_df = pd.DataFrame(
-            [{"theme": item["theme"], "count": item["count"]} for item in themes_data]
-        ).set_index("theme")
-        st.bar_chart(theme_df)
+            [
+                {
+                    "theme_label": humanize(item["theme"]),
+                    "count": item["count"],
+                    "is_top": idx == 0,
+                }
+                for idx, item in enumerate(sorted_themes)
+            ]
+        )
+        bar_chart = (
+            alt.Chart(theme_df)
+            .mark_bar(cornerRadiusTopRight=5, cornerRadiusBottomRight=5)
+            .encode(
+                y=alt.Y("theme_label:N", sort="-x", title=None),
+                x=alt.X("count:Q", title="Records"),
+                color=alt.condition(
+                    alt.datum.is_top,
+                    alt.value(COLORS["accent"]),
+                    alt.value(COLORS["bar_muted"]),
+                ),
+                tooltip=[
+                    alt.Tooltip("theme_label:N", title="Theme"),
+                    alt.Tooltip("count:Q", title="Records"),
+                ],
+            )
+            .properties(height=310)
+        )
+        st.altair_chart(style_figure(bar_chart), use_container_width=True)
 
     with chart_col2:
         st.markdown("**Records per day**")
@@ -142,21 +252,92 @@ def render_overview() -> None:
                     {"date": day, "count": daily_totals[day]}
                     for day in sorted(daily_totals.keys())
                 ]
-            ).set_index("date")
-            st.line_chart(trend_df)
+            )
+            trend_df["date_dt"] = pd.to_datetime(trend_df["date"])
+            trend_df["ma7"] = trend_df["count"].rolling(window=7, min_periods=1).mean()
+
+            date_axis = alt.Axis(
+                format="%d %b",
+                labelAngle=0,
+                tickCount={"interval": "week", "step": 1},
+            )
+            area_layer = (
+                alt.Chart(trend_df)
+                .mark_area(color=COLORS["accent_soft"], line=False)
+                .encode(
+                    x=alt.X("date_dt:T", title=None, axis=date_axis),
+                    y=alt.Y("count:Q", title="Records"),
+                )
+            )
+            long_df = trend_df.melt(
+                id_vars=["date_dt", "date"],
+                value_vars=["count", "ma7"],
+                var_name="series",
+                value_name="value",
+            )
+            long_df["series"] = long_df["series"].map(
+                {"count": "Daily records", "ma7": "7-day moving avg"}
+            )
+            line_layer = (
+                alt.Chart(long_df)
+                .mark_line(strokeWidth=2.4)
+                .encode(
+                    x=alt.X("date_dt:T", title=None, axis=date_axis),
+                    y=alt.Y("value:Q", title="Records"),
+                    color=alt.Color(
+                        "series:N",
+                        title=None,
+                        scale=alt.Scale(
+                            domain=["Daily records", "7-day moving avg"],
+                            range=[COLORS["accent_bright"], COLORS["chart_ma"]],
+                        ),
+                    ),
+                    strokeDash=alt.condition(
+                        alt.datum.series == "7-day moving avg",
+                        alt.value([5, 4]),
+                        alt.value([0]),
+                    ),
+                    tooltip=[
+                        alt.Tooltip("date:N", title="Date"),
+                        alt.Tooltip("series:N", title="Series"),
+                        alt.Tooltip("value:Q", title="Records", format=".1f"),
+                    ],
+                )
+            )
+            combined = (area_layer + line_layer).properties(height=310)
+            st.altair_chart(style_figure(combined), use_container_width=True)
         else:
             st.info("No daily trend data available yet.")
 
 
 def render_add_feedback() -> None:
     """Screen 2: Informal feedback capture form."""
-    st.subheader("Add feedback")
+    html_block(
+        '<h1 class="srujan-title" style="margin-bottom: 0.25rem;">Add feedback</h1>'
+        '<p class="srujan-subtitle" style="margin-bottom: 1rem;">'
+        "Notes added here are labelled Employee-reported and are never mixed in as verified."
+        "</p>"
+    )
 
     # Clear the text box before rendering the widget when a previous submit succeeded.
     if st.session_state.pop("clear_informal_form", False):
         st.session_state["informal_text"] = ""
 
-    with st.form("informal_feedback_form"):
+    st.caption("Try an example:")
+    ex_cols = st.columns([1.3, 1.3, 1.2, 2.2])
+    for idx, example_text in enumerate(EXAMPLE_NOTES):
+        if ex_cols[idx].button(example_text, key=f"example_note_{idx}", type="secondary"):
+            st.session_state["informal_text"] = example_text
+
+    ok_cust, customers_data = api_client.get_customers()
+    customer_names = (
+        [c["customer"] for c in customers_data if c.get("customer")]
+        if ok_cust and isinstance(customers_data, list)
+        else []
+    )
+    customer_options = ["(None)", *customer_names, "Add new customer..."]
+
+    with st.container(border=True):
         text = st.text_area(
             "Feedback note",
             key="informal_text",
@@ -165,47 +346,88 @@ def render_add_feedback() -> None:
         )
         col1, col2 = st.columns(2)
         with col1:
-            product_area = st.text_input("Product area (optional)")
-            reporter = st.text_input("Your name (optional)")
+            selected_customer_opt = st.selectbox("Customer (optional)", customer_options)
+            if selected_customer_opt == "Add new customer...":
+                customer = st.text_input("New customer name", placeholder="e.g. Acme Corp")
+            elif selected_customer_opt == "(None)":
+                customer = ""
+            else:
+                customer = selected_customer_opt
         with col2:
-            customer = st.text_input("Customer (optional)")
-            anonymous = st.checkbox("Submit anonymously")
+            product_area = st.text_input("Product area (optional)")
 
-        submitted = st.form_submit_button("Submit feedback")
+        col3, col4 = st.columns(2)
+        with col4:
+            anonymous = st.checkbox("Submit anonymously")
+        with col3:
+            reporter = st.text_input("Your name (optional)", disabled=anonymous)
+            if anonymous:
+                st.caption("Anonymous mode: your name will not be attached.")
+
+        submitted = st.button("Submit feedback", type="primary", use_container_width=True)
 
     if submitted:
-        ok, result = api_client.submit_informal(
-            text=text,
-            product_area=product_area,
-            customer=customer,
-            reporter=reporter,
-            anonymous=anonymous,
-        )
-        if ok:
-            st.session_state["last_informal_result"] = result
-            st.session_state["clear_informal_form"] = True
-            st.rerun()
+        if not text.strip():
+            st.caption("Please enter a feedback note before submitting.")
         else:
-            st.error(str(result))
+            with st.spinner("Analysing your note..."):
+                ok, result = api_client.submit_informal(
+                    text=text,
+                    product_area=product_area,
+                    customer=customer,
+                    reporter=reporter,
+                    anonymous=anonymous,
+                )
+            if ok:
+                st.session_state["last_informal_result"] = result
+                st.session_state["clear_informal_form"] = True
+                st.rerun()
+            else:
+                st.error(str(result))
 
     saved = st.session_state.get("last_informal_result")
     if saved:
         confidence_pct = round(float(saved.get("confidence", 0.0)) * 100)
-        st.markdown(
-            f"""
-            <div class="srujan-card">
-                {badge_html("Employee-reported", "informal")}
-                <p><strong>Saved feedback #{saved.get("feedback_id")}</strong></p>
-                <p>
-                    <strong>Category:</strong> {saved.get("category")} &nbsp;|&nbsp;
-                    <strong>Sentiment:</strong> {saved.get("sentiment")} &nbsp;|&nbsp;
-                    <strong>Confidence:</strong> {confidence_pct}% &nbsp;|&nbsp;
-                    <strong>Theme:</strong> {saved.get("theme")}
-                </p>
-            </div>
-            """,
-            unsafe_allow_html=True,
+        category_raw = str(saved.get("category", ""))
+        sentiment_raw = str(saved.get("sentiment", ""))
+        theme_raw = str(saved.get("theme", ""))
+        accent = sentiment_accent_color(sentiment_raw)
+        sentiment_pill = sentiment_badge_html(sentiment_raw)
+        category_pill = badge_html(humanize(category_raw), "advisory")
+        theme_pill = badge_html(humanize(theme_raw), "accent")
+        low_conf_note = (
+            '<div class="srujan-muted-note">Low confidence, marked uncertain.</div>'
+            if confidence_pct < 40 or category_raw.strip().lower() == "uncertain"
+            else ""
         )
+        html_block(
+            f"""
+            <div class="srujan-callout" style="border-left-color: {escape(accent)}; padding: 1.05rem 1.25rem;">
+                <div class="srujan-card-header">
+                    {trust_badge_html("employee_reported")}
+                    <span class="srujan-card-title">Saved feedback #{escape(str(saved.get("feedback_id")))}</span>
+                </div>
+                <div class="srujan-card-header">
+                    {category_pill}
+                    {sentiment_pill}
+                    {theme_pill}
+                </div>
+                <div class="srujan-confidence-wrap">
+                    <div class="srujan-confidence-label">
+                        <span>Confidence</span>
+                        <span>{confidence_pct}%</span>
+                    </div>
+                    <div class="srujan-confidence-track">
+                        <div class="srujan-confidence-fill" style="width: {confidence_pct}%;"></div>
+                    </div>
+                </div>
+                {low_conf_note}
+            </div>
+            """
+        )
+        if st.button("View in Records", type="secondary"):
+            st.session_state["nav_screen"] = "Records"
+            st.rerun()
 
 
 def render_upload_csv() -> None:
@@ -215,6 +437,12 @@ def render_upload_csv() -> None:
         "Expected columns: text (required). Optional: created_at, source, "
         "customer, product_area, source_record_id, trust_level, reporter."
     )
+    st.download_button(
+        "Download sample CSV",
+        data=SAMPLE_CSV_DATA,
+        file_name="srujan_sample_feedback.csv",
+        mime="text/csv",
+    )
 
     uploaded = st.file_uploader("Choose a CSV file", type=["csv"])
     if uploaded is not None and st.button("Import"):
@@ -223,16 +451,31 @@ def render_upload_csv() -> None:
             st.error(str(result))
             return
 
-        c1, c2, c3, c4 = st.columns(4)
-        c1.metric("Total", result.get("total", 0))
-        c2.metric("Saved", result.get("saved", 0))
-        c3.metric("Duplicates", result.get("duplicates", 0))
-        c4.metric("Failed", result.get("failed", 0))
+        total_rows = int(result.get("total", 0))
+        saved_rows = int(result.get("saved", 0))
+        dup_rows = int(result.get("duplicates", 0))
+        failed_rows = int(result.get("failed", 0))
+        callout_row(
+            [
+                ("Total", str(total_rows)),
+                ("Saved", str(saved_rows), COLORS["official_fg"]),
+                ("Duplicates", str(dup_rows), COLORS["informal_fg"]),
+                (
+                    "Failed",
+                    str(failed_rows),
+                    COLORS["sent_neg_fg"] if failed_rows > 0 else None,
+                ),
+            ]
+        )
 
         errors = result.get("errors", [])
         if errors:
-            st.markdown("**Row errors**")
-            st.dataframe(pd.DataFrame(errors)[["row", "reason"]], use_container_width=True)
+            st.markdown("**Failed rows**")
+            st.dataframe(
+                pd.DataFrame(errors)[["row", "reason"]],
+                hide_index=True,
+                use_container_width=True,
+            )
 
 
 def render_themes_and_evidence() -> None:
@@ -249,34 +492,120 @@ def render_themes_and_evidence() -> None:
         st.info("No themes found yet.")
         return
 
+    sorted_themes = sorted(themes_data, key=lambda item: item["count"], reverse=True)
+    top_theme = sorted_themes[0]
+    strong_count = sum(
+        1
+        for item in themes_data
+        if item.get("independent_reporters", 0) >= 3 and item.get("informal_count", 0) >= 3
+    )
+    total_theme_records = sum(int(item.get("count", 0)) for item in themes_data)
+    total_informal = sum(int(item.get("informal_count", 0)) for item in themes_data)
+    informal_pct = round((total_informal / total_theme_records) * 100) if total_theme_records > 0 else 0
+    callout_row(
+        [
+            ("Strong-signal themes", f"{strong_count} of {len(themes_data)}"),
+            ("Top theme", f"{humanize(top_theme['theme'])} ({top_theme['count']})"),
+            ("Informal share", f"{informal_pct}% ({total_informal} notes)"),
+        ]
+    )
+
     for item in themes_data:
         is_strong = (
             item.get("independent_reporters", 0) >= 3
             and item.get("informal_count", 0) >= 3
         )
-        badge = badge_html("Strong signal", "signal") if is_strong else ""
-        st.markdown(
+        badge = badge_html("⚡ Strong signal", "signal") if is_strong else ""
+        spark_html = sparkline_svg(item.get("trend", []))
+        split_html = split_bar_html(item["official_count"], item["informal_count"])
+        html_block(
             f"""
             <div class="srujan-card">
-                <strong>{item["theme"]}</strong> {badge}<br/>
-                Total: {item["count"]} &nbsp;|&nbsp;
-                Official: {item["official_count"]} &nbsp;|&nbsp;
-                Employee-reported: {item["informal_count"]} &nbsp;|&nbsp;
-                Independent reporters: {item["independent_reporters"]}
+                <div class="srujan-theme-row">
+                    <div class="srujan-theme-meta">
+                        <div class="srujan-card-header">
+                            <span class="srujan-card-title">{escape(humanize(item["theme"]))}</span>
+                            {badge}
+                        </div>
+                        <div>
+                            <strong>Total:</strong> {item["count"]} &nbsp;|&nbsp;
+                            {trust_badge_html("official")} {item["official_count"]} &nbsp;|&nbsp;
+                            {trust_badge_html("employee_reported")} {item["informal_count"]} &nbsp;|&nbsp;
+                            <strong>Independent reporters:</strong> {item["independent_reporters"]}
+                        </div>
+                        {split_html}
+                    </div>
+                    <div class="srujan-theme-spark">{spark_html}</div>
+                </div>
             </div>
-            """,
-            unsafe_allow_html=True,
+            """
         )
 
+    st.markdown("**Official vs Employee-reported by theme**")
+    trust_rows = []
+    for item in themes_data:
+        label = humanize(item["theme"])
+        trust_rows.append({"theme": label, "Trust": "Official", "count": item["official_count"]})
+        trust_rows.append(
+            {"theme": label, "Trust": "Employee-reported", "count": item["informal_count"]}
+        )
+    trust_df = pd.DataFrame(trust_rows)
+    trust_chart = (
+        alt.Chart(trust_df)
+        .mark_bar(cornerRadiusTopRight=4, cornerRadiusBottomRight=4)
+        .encode(
+            y=alt.Y("theme:N", sort="-x", title=None),
+            x=alt.X("count:Q", title="Records"),
+            color=alt.Color(
+                "Trust:N",
+                title=None,
+                scale=alt.Scale(
+                    domain=["Official", "Employee-reported"],
+                    range=[COLORS["accent"], COLORS["informal_chart"]],
+                ),
+            ),
+            tooltip=[
+                alt.Tooltip("theme:N", title="Theme"),
+                alt.Tooltip("Trust:N", title="Trust"),
+                alt.Tooltip("count:Q", title="Records"),
+            ],
+        )
+        .properties(height=max(220, len(themes_data) * 32))
+    )
+    st.altair_chart(style_figure(trust_chart), use_container_width=True)
+
     theme_names = [item["theme"] for item in themes_data]
-    selected_theme = st.selectbox("Select a theme to inspect", theme_names)
+    selected_theme = st.selectbox(
+        "Select a theme to inspect",
+        theme_names,
+        format_func=humanize,
+    )
 
     selected_item = next(item for item in themes_data if item["theme"] == selected_theme)
     trend = selected_item.get("trend", [])
     if trend:
-        st.markdown(f"**Daily trend for {selected_theme}**")
-        trend_df = pd.DataFrame(trend).set_index("date")
-        st.line_chart(trend_df)
+        st.markdown(f"**Daily trend for {humanize(selected_theme)}**")
+        trend_df = pd.DataFrame(trend)
+        trend_df["date_dt"] = pd.to_datetime(trend_df["date"])
+        date_axis = alt.Axis(
+            format="%d %b",
+            labelAngle=0,
+            tickCount={"interval": "week", "step": 1},
+        )
+        trend_chart = (
+            alt.Chart(trend_df)
+            .mark_line(color=COLORS["accent_bright"], point=True, strokeWidth=2.5)
+            .encode(
+                x=alt.X("date_dt:T", title=None, axis=date_axis),
+                y=alt.Y("count:Q", title="Records"),
+                tooltip=[
+                    alt.Tooltip("date:N", title="Date"),
+                    alt.Tooltip("count:Q", title="Records"),
+                ],
+            )
+            .properties(height=280)
+        )
+        st.altair_chart(style_figure(trend_chart), use_container_width=True)
 
     st.markdown("**Every theme links back to the original feedback.**")
     ok_rec, rec_data = api_client.get_theme_records(selected_theme, limit=200, offset=0)
@@ -291,17 +620,22 @@ def render_themes_and_evidence() -> None:
 
     rows = [
         {
-            "created_at": r.get("created_at"),
-            "source": r.get("source"),
-            "Trust": _friendly_trust(str(r.get("trust_level", ""))),
-            "reporter_id": r.get("reporter_id"),
-            "category": r.get("category"),
-            "sentiment": r.get("sentiment"),
             "text": r.get("text"),
+            "created_at": format_timestamp(r.get("created_at")),
+            "Trust": format_trust_cell(r.get("trust_level")),
+            "sentiment": format_sentiment_cell(r.get("sentiment")),
+            "category": humanize(r.get("category")),
+            "source": humanize(r.get("source")),
+            "reporter_id": r.get("reporter_id"),
         }
         for r in items
     ]
-    st.dataframe(pd.DataFrame(rows), use_container_width=True)
+    st.dataframe(
+        style_records_dataframe(pd.DataFrame(rows)),
+        column_config=records_column_config(),
+        hide_index=True,
+        use_container_width=True,
+    )
 
 
 def render_records() -> None:
@@ -314,11 +648,12 @@ def render_records() -> None:
         theme_options.extend([item["theme"] for item in themes_data])
 
     col1, col2, col3, col4, col5 = st.columns(5)
-    source = col1.selectbox("Source", SOURCE_OPTIONS)
-    category = col2.selectbox("Category", CATEGORY_OPTIONS)
-    sentiment = col3.selectbox("Sentiment", SENTIMENT_OPTIONS)
-    trust_level = col4.selectbox("Trust level", TRUST_OPTIONS)
-    theme = col5.selectbox("Theme", theme_options)
+    format_filter = lambda v: "All" if v == "All" else humanize(v)
+    source = col1.selectbox("Source", SOURCE_OPTIONS, format_func=format_filter)
+    category = col2.selectbox("Category", CATEGORY_OPTIONS, format_func=format_filter)
+    sentiment = col3.selectbox("Sentiment", SENTIMENT_OPTIONS, format_func=format_filter)
+    trust_level = col4.selectbox("Trust level", TRUST_OPTIONS, format_func=format_filter)
+    theme = col5.selectbox("Theme", theme_options, format_func=format_filter)
 
     use_dates = st.checkbox("Filter by date range", value=False)
     date_from = ""
@@ -355,27 +690,43 @@ def render_records() -> None:
 
     total = data.get("total", 0)
     items = data.get("items", [])
-    st.markdown(f"**Total matching records:** {total}")
+
+    off_count = sum(1 for r in items if r.get("trust_level") == "official")
+    inf_count = sum(1 for r in items if r.get("trust_level") == "employee_reported")
+    neg_count = sum(1 for r in items if r.get("sentiment") == "negative")
+    neg_pct = round((neg_count / len(items)) * 100) if items else 0
+    callout_row(
+        [
+            ("Matching records", str(total)),
+            ("Official vs Employee-reported", f"{off_count} vs {inf_count}"),
+            ("Negative sentiment (page)", f"{neg_pct}% ({neg_count})"),
+        ]
+    )
 
     if items:
         display_rows = [
             {
+                "text": r.get("text"),
                 "feedback_id": r.get("feedback_id"),
-                "created_at": r.get("created_at"),
-                "source": r.get("source"),
-                "trust_level": _friendly_trust(str(r.get("trust_level", ""))),
-                "reporter_id": r.get("reporter_id"),
-                "theme": r.get("theme"),
-                "category": r.get("category"),
-                "sentiment": r.get("sentiment"),
+                "created_at": format_timestamp(r.get("created_at")),
+                "trust_level": format_trust_cell(r.get("trust_level")),
+                "sentiment": format_sentiment_cell(r.get("sentiment")),
+                "theme": humanize(r.get("theme")),
+                "category": humanize(r.get("category")),
+                "source": humanize(r.get("source")),
                 "confidence": r.get("confidence"),
+                "reporter_id": r.get("reporter_id"),
                 "product_area": r.get("product_area"),
                 "customer": r.get("customer"),
-                "text": r.get("text"),
             }
             for r in items
         ]
-        st.dataframe(pd.DataFrame(display_rows), use_container_width=True)
+        st.dataframe(
+            style_records_dataframe(pd.DataFrame(display_rows)),
+            column_config=records_column_config(),
+            hide_index=True,
+            use_container_width=True,
+        )
     else:
         st.info("No records match the selected filters.")
 
@@ -396,24 +747,32 @@ def render_records() -> None:
 def main() -> None:
     """Configure page, verify API connectivity, and render the active screen."""
     st.set_page_config(page_title="SRUJAN", layout="wide")
-    apply_page_style()
-
-    st.title("SRUJAN")
-    st.markdown(
-        '<p class="srujan-subtitle">'
-        "Feedback from every source, including hallway conversations, in one place."
-        "</p>",
-        unsafe_allow_html=True,
-    )
+    apply_theme()
 
     api_ok, health_info = api_client.check_health()
     screen = render_sidebar(api_ok)
+
+    if screen == "Overview":
+        html_block(
+            header_html(
+                "SRUJAN",
+                "Feedback from every source, including hallway conversations, in one place.",
+                tag="Synthetic demo data",
+            )
+        )
+    elif screen != "Add feedback":
+        html_block(compact_header_html("SRUJAN", screen))
 
     if not api_ok:
         st.error(
             f"The backend API is not reachable ({health_info}). "
             "Start it from the project root with:\n\n"
             "`uvicorn backend.main:app --reload`"
+        )
+        html_block(
+            footer_html(
+                "Synthetic demo data. Suggested actions are advisory and need human review."
+            )
         )
         st.stop()
 
@@ -427,6 +786,14 @@ def main() -> None:
         render_themes_and_evidence()
     elif screen == "Records":
         render_records()
+    elif screen == "Customer insights":
+        render_customer_insights()
+
+    html_block(
+        footer_html(
+            "Synthetic demo data. Suggested actions are advisory and need human review."
+        )
+    )
 
 
 if __name__ == "__main__":

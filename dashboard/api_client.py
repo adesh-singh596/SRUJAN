@@ -6,6 +6,7 @@ Every function returns (ok, data_or_error_message) and never raises.
 
 import os
 from typing import Any
+from urllib.parse import quote
 
 import requests
 
@@ -34,20 +35,25 @@ def _extract_error_message(response: requests.Response) -> str:
     return f"Request failed with status {response.status_code}"
 
 
-def _request(method: str, path: str, **kwargs: Any) -> tuple[bool, Any]:
+def _request(
+    method: str,
+    path: str,
+    timeout: int = REQUEST_TIMEOUT_SECONDS,
+    **kwargs: Any,
+) -> tuple[bool, Any]:
     """Send one HTTP request with timeout and friendly error handling."""
     url = f"{API_URL}{path}"
     try:
         response = requests.request(
             method=method,
             url=url,
-            timeout=REQUEST_TIMEOUT_SECONDS,
+            timeout=timeout,
             **kwargs,
         )
     except requests.ConnectionError:
         return False, f"Could not connect to the API at {API_URL}."
     except requests.Timeout:
-        return False, f"The API at {API_URL} timed out after {REQUEST_TIMEOUT_SECONDS}s."
+        return False, f"The API at {API_URL} timed out after {timeout}s."
     except requests.RequestException as exc:
         return False, f"Network error while calling the API: {exc}"
 
@@ -161,4 +167,43 @@ def get_theme_records(
     """Fetch evidence records linked to one theme."""
     params = {"limit": limit, "offset": offset}
     return _request("GET", f"/themes/{theme}/records", params=params)
+
+
+def get_customers() -> tuple[bool, Any]:
+    """Fetch distinct normalized customers and their record counts."""
+    return _request("GET", "/customers")
+
+
+def get_customer_insight(customer: str) -> tuple[bool, Any]:
+    """Fetch AI/rules-based insights for one customer (40s timeout for LLM calls)."""
+    encoded_customer = quote(customer, safe="")
+    return _request("GET", f"/customers/{encoded_customer}/insights", timeout=40)
+
+
+def get_records_by_ids(ids: list[int]) -> tuple[bool, Any]:
+    """Fetch feedback records matching the given feedback_id list via GET /feedback."""
+    target_ids = set(ids)
+    if not target_ids:
+        return True, []
+
+    matched: list[dict[str, Any]] = []
+    offset = 0
+    page_limit = 200
+
+    while True:
+        ok, data = get_feedback(limit=page_limit, offset=offset)
+        if not ok:
+            return False, data
+
+        items = data.get("items", [])
+        total = data.get("total", 0)
+        for item in items:
+            if item.get("feedback_id") in target_ids:
+                matched.append(item)
+
+        offset += len(items)
+        if not items or offset >= total or len(matched) >= len(target_ids):
+            break
+
+    return True, matched
 
