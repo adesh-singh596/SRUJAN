@@ -18,23 +18,25 @@ FONT_STACK = (
 
 COLORS = {
     # Surfaces & borders
-    "bg_app": "#0B1220",
-    "bg_sidebar": "#0E1728",
-    "bg_card": "#111B2D",
-    "bg_card_hover": "#162238",
-    "bg_input": "#132035",
-    "border": "#1E2D45",
-    "border_subtle": "rgba(148, 163, 184, 0.18)",
+    "bg_app": "#0B1020",
+    "bg_sidebar": "#0E1528",
+    "bg_card": "#141C30",
+    "bg_card_hover": "#19233B",
+    "bg_input": "#1B253B",
+    "border": "#23304D",
+    "border_subtle": "rgba(148, 163, 184, 0.16)",
     # Text
-    "text_primary": "#DCE5F1",
-    "text_secondary": "#B4C2D4",
-    "text_muted": "#8B9BB2",
-    # Single accent colour (teal)
+    "text_primary": "#E7ECF5",
+    "text_secondary": "#B8C4D9",
+    "text_muted": "#8B9BB5",
+    # Primary accent (teal) + secondary accent (soft violet, used sparingly)
     "accent": "#19B9A8",
     "accent_bright": "#2DD4BF",
     "accent_hover": "#149D8E",
     "accent_soft": "rgba(25, 185, 168, 0.16)",
     "accent_text": "#042F2E",
+    "violet": "#8B7CF6",
+    "violet_soft": "rgba(139, 124, 246, 0.14)",
     "bar_muted": "#334155",
     # Trust badges (Official = green-ish, Employee-reported = amber)
     "official_bg": "rgba(34, 197, 94, 0.16)",
@@ -84,10 +86,11 @@ SPACING = {
 }
 
 RADII = {
-    "card": "12px",
-    "button": "10px",
-    "input": "10px",
-    "table": "12px",
+    "card": "20px",
+    "container": "22px",
+    "button": "12px",
+    "input": "12px",
+    "table": "20px",
     "pill": "999px",
 }
 
@@ -279,13 +282,14 @@ def apply_theme() -> None:
 
         /* Overview callout strip & import report cards */
         .srujan-callout {{
-            background-color: {COLORS["bg_card"]};
+            background: linear-gradient(155deg, {COLORS["bg_card"]} 0%, #18223A 100%);
             border: 1px solid {COLORS["border_subtle"]};
             border-left: 3px solid {COLORS["accent"]};
             border-radius: {RADII["card"]};
-            padding: 0.8rem 1rem;
+            padding: 0.95rem 1.2rem;
             margin-top: 0.4rem;
             margin-bottom: 1rem;
+            box-shadow: 0 8px 24px rgba(4, 9, 20, 0.24);
         }}
         .srujan-callout-label {{
             font-size: 0.76rem;
@@ -378,16 +382,23 @@ def apply_theme() -> None:
             border-color: {COLORS["text_muted"]};
         }}
         [data-testid="stSidebar"] [data-testid="stRadio"] div[role="radiogroup"] {{
-            gap: 0.25rem;
+            gap: 0.3rem;
         }}
         [data-testid="stSidebar"] [data-testid="stRadio"] label {{
-            padding: 0.4rem 0.6rem;
-            border-radius: 8px;
-            transition: background-color 0.15s ease;
+            padding: 0.48rem 0.72rem;
+            border-radius: {RADII["input"]};
+            border: 1px solid transparent;
+            transition: background-color 0.15s ease, border-color 0.15s ease;
         }}
         [data-testid="stSidebar"] [data-testid="stRadio"] label:hover {{
-            background-color: rgba(25, 185, 168, 0.10);
+            background-color: {COLORS["bg_input"]};
             color: {COLORS["text_primary"]};
+        }}
+        [data-testid="stSidebar"] [data-testid="stRadio"] label:has(input:checked) {{
+            background: linear-gradient(90deg, {COLORS["accent_soft"]} 0%, {COLORS["violet_soft"]} 100%);
+            border-color: rgba(25, 185, 168, 0.35);
+            color: {COLORS["text_primary"]} !important;
+            font-weight: 600;
         }}
 
         /* Form & filter inputs (navy surface, subtle border, teal focus) */
@@ -507,19 +518,27 @@ def apply_theme() -> None:
 
         /* Metric cards */
         [data-testid="stMetric"] {{
-            background-color: {COLORS["bg_card"]};
+            background: linear-gradient(150deg, {COLORS["bg_card"]} 0%, #18233C 100%);
             border: 1px solid {COLORS["border_subtle"]};
             border-radius: {RADII["card"]};
-            padding: 1rem 1.15rem;
+            padding: 1.15rem 1.35rem;
+            box-shadow: 0 8px 24px rgba(4, 9, 20, 0.28);
+            transition: transform 0.16s ease, border-color 0.16s ease;
+        }}
+        [data-testid="stMetric"]:hover {{
+            transform: translateY(-1px);
+            border-color: rgba(25, 185, 168, 0.32);
         }}
         [data-testid="stMetricLabel"] {{
             color: {COLORS["text_muted"]};
-            font-size: 0.85rem;
+            font-size: 0.84rem;
             font-weight: 500;
         }}
         [data-testid="stMetricValue"] {{
             color: {COLORS["accent_bright"]};
+            font-size: 1.85rem;
             font-weight: 700;
+            letter-spacing: -0.02em;
         }}
 
         /* Buttons */
@@ -566,7 +585,7 @@ def apply_theme() -> None:
 
         /* Cards & theme rows */
         .srujan-card {{
-            background-color: {COLORS["bg_card"]};
+            background: linear-gradient(155deg, {COLORS["bg_card"]} 0%, #172138 100%);
             border: 1px solid {COLORS["border_subtle"]};
             border-radius: {RADII["card"]};
             padding: {SPACING["card_pad"]};
@@ -574,6 +593,11 @@ def apply_theme() -> None:
             margin-bottom: {SPACING["card_gap"]};
             color: {COLORS["text_secondary"]};
             line-height: 1.55;
+            box-shadow: 0 8px 24px rgba(4, 9, 20, 0.24);
+            transition: border-color 0.15s ease;
+        }}
+        .srujan-card:hover {{
+            border-color: rgba(25, 185, 168, 0.28);
         }}
         .srujan-card strong {{
             color: {COLORS["text_primary"]};
@@ -741,12 +765,20 @@ def apply_theme() -> None:
             border: 1px solid {COLORS["border_subtle"]};
         }}
 
-        /* Tables, expanders (single clean border), alerts, and hidden chart toolbar */
+        /* Tables, charts, expanders, alerts, and hidden chart toolbar */
+        [data-testid="stVegaLiteChart"] {{
+            background-color: {COLORS["bg_card"]};
+            border: 1px solid {COLORS["border_subtle"]};
+            border-radius: {RADII["container"]};
+            padding: 0.75rem 0.9rem;
+            box-shadow: 0 8px 24px rgba(4, 9, 20, 0.22);
+        }}
         [data-testid="stDataFrame"] {{
             background-color: {COLORS["bg_card"]};
             border: 1px solid {COLORS["border_subtle"]};
             border-radius: {RADII["table"]};
             overflow-x: auto;
+            box-shadow: 0 8px 24px rgba(4, 9, 20, 0.22);
         }}
         [data-testid="stExpander"] {{
             border: none;
@@ -755,8 +787,9 @@ def apply_theme() -> None:
         [data-testid="stExpander"] details {{
             background-color: {COLORS["bg_card"]};
             border: 1px solid {COLORS["border_subtle"]};
-            border-radius: {RADII["card"]};
-            padding: 0.25rem 0.65rem;
+            border-radius: {RADII["container"]};
+            padding: 0.35rem 0.8rem;
+            box-shadow: 0 6px 20px rgba(4, 9, 20, 0.20);
         }}
         [data-testid="stExpander"] summary {{
             color: {COLORS["text_primary"]};
