@@ -18,23 +18,25 @@ FONT_STACK = (
 
 COLORS = {
     # Surfaces & borders
-    "bg_app": "#0B1120",
-    "bg_sidebar": "#0F172A",
-    "bg_card": "#111827",
-    "bg_card_hover": "#162033",
-    "bg_input": "#1E293B",
-    "border": "#1F2937",
+    "bg_app": "#0B1020",
+    "bg_sidebar": "#0E1528",
+    "bg_card": "#141C30",
+    "bg_card_hover": "#19233B",
+    "bg_input": "#1B253B",
+    "border": "#23304D",
     "border_subtle": "rgba(148, 163, 184, 0.16)",
     # Text
-    "text_primary": "#F1F5F9",
-    "text_secondary": "#CBD5E1",
-    "text_muted": "#94A3B8",
-    # Single accent colour (teal)
-    "accent": "#14B8A6",
+    "text_primary": "#E7ECF5",
+    "text_secondary": "#B8C4D9",
+    "text_muted": "#8B9BB5",
+    # Primary accent (teal) + secondary accent (soft violet, used sparingly)
+    "accent": "#19B9A8",
     "accent_bright": "#2DD4BF",
-    "accent_hover": "#0D9488",
-    "accent_soft": "rgba(20, 184, 166, 0.18)",
+    "accent_hover": "#149D8E",
+    "accent_soft": "rgba(25, 185, 168, 0.16)",
     "accent_text": "#042F2E",
+    "violet": "#8B7CF6",
+    "violet_soft": "rgba(139, 124, 246, 0.14)",
     "bar_muted": "#334155",
     # Trust badges (Official = green-ish, Employee-reported = amber)
     "official_bg": "rgba(34, 197, 94, 0.16)",
@@ -84,10 +86,11 @@ SPACING = {
 }
 
 RADII = {
-    "card": "12px",
-    "button": "10px",
-    "input": "10px",
-    "table": "12px",
+    "card": "20px",
+    "container": "22px",
+    "button": "12px",
+    "input": "12px",
+    "table": "20px",
     "pill": "999px",
 }
 
@@ -169,6 +172,8 @@ def apply_theme() -> None:
             background-color: {COLORS["bg_app"]};
             color: {COLORS["text_primary"]};
             font-family: {FONT_STACK};
+            font-size: 15px;
+            line-height: 1.55;
         }}
         [data-testid="stHeader"] {{
             background-color: transparent;
@@ -176,7 +181,34 @@ def apply_theme() -> None:
         .block-container {{
             padding-top: {SPACING["page_top"]};
             padding-bottom: {SPACING["page_bottom"]};
-            max-width: 1200px;
+            max-width: 1240px;
+        }}
+        h1 {{
+            font-size: 1.9rem !important;
+            font-weight: 700 !important;
+            color: {COLORS["text_primary"]};
+            letter-spacing: -0.02em;
+        }}
+        h2, h3, [data-testid="stSubheader"] {{
+            font-size: 1.38rem !important;
+            font-weight: 600 !important;
+            color: {COLORS["text_primary"]};
+            letter-spacing: -0.01em;
+        }}
+        h4 {{
+            font-size: 1.05rem !important;
+            font-weight: 600 !important;
+            color: {COLORS["text_primary"]};
+            margin-top: 0.9rem;
+            margin-bottom: 0.4rem;
+        }}
+        p, li {{
+            font-size: 0.95rem;
+            color: {COLORS["text_secondary"]};
+        }}
+        [data-testid="stCaptionContainer"] p {{
+            font-size: 0.8rem !important;
+            color: {COLORS["text_muted"]} !important;
         }}
 
         /* Page headers & footer */
@@ -250,13 +282,14 @@ def apply_theme() -> None:
 
         /* Overview callout strip & import report cards */
         .srujan-callout {{
-            background-color: {COLORS["bg_card"]};
+            background: linear-gradient(155deg, {COLORS["bg_card"]} 0%, #18223A 100%);
             border: 1px solid {COLORS["border_subtle"]};
             border-left: 3px solid {COLORS["accent"]};
             border-radius: {RADII["card"]};
-            padding: 0.8rem 1rem;
+            padding: 0.95rem 1.2rem;
             margin-top: 0.4rem;
             margin-bottom: 1rem;
+            box-shadow: 0 8px 24px rgba(4, 9, 20, 0.24);
         }}
         .srujan-callout-label {{
             font-size: 0.76rem;
@@ -348,6 +381,110 @@ def apply_theme() -> None:
             color: {COLORS["text_primary"]};
             border-color: {COLORS["text_muted"]};
         }}
+        [data-testid="stSidebar"] [data-testid="stRadio"] div[role="radiogroup"] {{
+            gap: 0.3rem;
+        }}
+        [data-testid="stSidebar"] [data-testid="stRadio"] label {{
+            padding: 0.48rem 0.72rem;
+            border-radius: {RADII["input"]};
+            border: 1px solid transparent;
+            transition: background-color 0.15s ease, border-color 0.15s ease;
+        }}
+        [data-testid="stSidebar"] [data-testid="stRadio"] label:hover {{
+            background-color: {COLORS["bg_input"]};
+            color: {COLORS["text_primary"]};
+        }}
+        [data-testid="stSidebar"] [data-testid="stRadio"] label:has(input:checked) {{
+            background: linear-gradient(90deg, {COLORS["accent_soft"]} 0%, {COLORS["violet_soft"]} 100%);
+            border-color: rgba(25, 185, 168, 0.35);
+            color: {COLORS["text_primary"]} !important;
+            font-weight: 600;
+        }}
+
+        /* Form & filter inputs (navy surface, subtle border, teal focus) */
+        [data-testid="stTextInput"] input,
+        [data-testid="stTextArea"] textarea,
+        [data-testid="stDateInput"] input,
+        [data-testid="stNumberInput"] input {{
+            background-color: {COLORS["bg_input"]} !important;
+            color: {COLORS["text_primary"]} !important;
+            border: 1px solid {COLORS["border_subtle"]} !important;
+            border-radius: {RADII["input"]} !important;
+            font-size: 0.93rem !important;
+        }}
+        [data-testid="stTextInput"] input::placeholder,
+        [data-testid="stTextArea"] textarea::placeholder {{
+            color: {COLORS["text_muted"]} !important;
+            opacity: 0.9 !important;
+        }}
+        [data-testid="stTextInput"] input:focus,
+        [data-testid="stTextArea"] textarea:focus,
+        [data-testid="stDateInput"] input:focus,
+        [data-testid="stNumberInput"] input:focus {{
+            border-color: {COLORS["accent"]} !important;
+            box-shadow: 0 0 0 1px {COLORS["accent"]} !important;
+            outline: none !important;
+        }}
+        [data-testid="stSelectbox"] [data-baseweb="select"] > div {{
+            background-color: {COLORS["bg_input"]} !important;
+            color: {COLORS["text_primary"]} !important;
+            border: 1px solid {COLORS["border_subtle"]} !important;
+            border-radius: {RADII["input"]} !important;
+            min-height: 2.5rem;
+        }}
+        [data-testid="stSelectbox"] [data-baseweb="select"] > div:focus-within {{
+            border-color: {COLORS["accent"]} !important;
+            box-shadow: 0 0 0 1px {COLORS["accent"]} !important;
+        }}
+        [data-testid="stSelectbox"] [data-baseweb="select"] span,
+        [data-testid="stSelectbox"] [data-baseweb="select"] svg {{
+            color: {COLORS["text_primary"]} !important;
+            fill: {COLORS["text_secondary"]} !important;
+        }}
+        [data-baseweb="popover"] ul,
+        [role="listbox"] {{
+            background-color: {COLORS["bg_card"]} !important;
+            border: 1px solid {COLORS["border_subtle"]} !important;
+            color: {COLORS["text_primary"]} !important;
+        }}
+        [role="option"]:hover,
+        [role="option"][aria-selected="true"] {{
+            background-color: {COLORS["bg_card_hover"]} !important;
+            color: {COLORS["text_primary"]} !important;
+        }}
+        [data-testid="stFileUploader"] section,
+        [data-testid="stFileUploaderDropzone"] {{
+            background-color: {COLORS["bg_card"]} !important;
+            border: 1px dashed rgba(25, 185, 168, 0.45) !important;
+            border-radius: {RADII["card"]} !important;
+            color: {COLORS["text_primary"]} !important;
+        }}
+        [data-testid="stFileUploader"] section button {{
+            background-color: {COLORS["bg_input"]} !important;
+            color: {COLORS["text_primary"]} !important;
+            border: 1px solid {COLORS["border_subtle"]} !important;
+            border-radius: {RADII["button"]} !important;
+        }}
+        [data-testid="stFileUploader"] section button:hover {{
+            border-color: {COLORS["accent"]} !important;
+        }}
+        [data-testid="stChatInput"] > div {{
+            background-color: {COLORS["bg_input"]} !important;
+            border: 1px solid {COLORS["border_subtle"]} !important;
+            border-radius: {RADII["input"]} !important;
+        }}
+        [data-testid="stChatInput"] > div:focus-within {{
+            border-color: {COLORS["accent"]} !important;
+            box-shadow: 0 0 0 1px {COLORS["accent"]} !important;
+        }}
+        [data-testid="stChatInput"] textarea {{
+            color: {COLORS["text_primary"]} !important;
+        }}
+        [data-testid="stVerticalBlockBorderWrapper"] {{
+            background-color: {COLORS["bg_card"]};
+            border-color: {COLORS["border_subtle"]} !important;
+            border-radius: {RADII["card"]} !important;
+        }}
 
         /* API status pill */
         .status-pill {{
@@ -381,19 +518,27 @@ def apply_theme() -> None:
 
         /* Metric cards */
         [data-testid="stMetric"] {{
-            background-color: {COLORS["bg_card"]};
+            background: linear-gradient(150deg, {COLORS["bg_card"]} 0%, #18233C 100%);
             border: 1px solid {COLORS["border_subtle"]};
             border-radius: {RADII["card"]};
-            padding: 1rem 1.15rem;
+            padding: 1.15rem 1.35rem;
+            box-shadow: 0 8px 24px rgba(4, 9, 20, 0.28);
+            transition: transform 0.16s ease, border-color 0.16s ease;
+        }}
+        [data-testid="stMetric"]:hover {{
+            transform: translateY(-1px);
+            border-color: rgba(25, 185, 168, 0.32);
         }}
         [data-testid="stMetricLabel"] {{
             color: {COLORS["text_muted"]};
-            font-size: 0.85rem;
+            font-size: 0.84rem;
             font-weight: 500;
         }}
         [data-testid="stMetricValue"] {{
             color: {COLORS["accent_bright"]};
+            font-size: 1.85rem;
             font-weight: 700;
+            letter-spacing: -0.02em;
         }}
 
         /* Buttons */
@@ -440,7 +585,7 @@ def apply_theme() -> None:
 
         /* Cards & theme rows */
         .srujan-card {{
-            background-color: {COLORS["bg_card"]};
+            background: linear-gradient(155deg, {COLORS["bg_card"]} 0%, #172138 100%);
             border: 1px solid {COLORS["border_subtle"]};
             border-radius: {RADII["card"]};
             padding: {SPACING["card_pad"]};
@@ -448,6 +593,11 @@ def apply_theme() -> None:
             margin-bottom: {SPACING["card_gap"]};
             color: {COLORS["text_secondary"]};
             line-height: 1.55;
+            box-shadow: 0 8px 24px rgba(4, 9, 20, 0.24);
+            transition: border-color 0.15s ease;
+        }}
+        .srujan-card:hover {{
+            border-color: rgba(25, 185, 168, 0.28);
         }}
         .srujan-card strong {{
             color: {COLORS["text_primary"]};
@@ -588,12 +738,47 @@ def apply_theme() -> None:
             margin-left: 0.3rem;
             vertical-align: middle;
         }}
+        .srujan-chat-footer {{
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 0.35rem;
+            margin-top: 0.45rem;
+        }}
+        .srujan-chat-footer .srujan-evidence-tag {{
+            margin-left: 0;
+        }}
+        .srujan-chat-meta {{
+            font-size: 0.76rem;
+            color: {COLORS["text_muted"]};
+            margin-left: 0.15rem;
+        }}
+        .srujan-chat-badge-general {{
+            display: inline-flex;
+            align-items: center;
+            padding: 0.12rem 0.55rem;
+            border-radius: {RADII["pill"]};
+            font-size: 0.74rem;
+            font-weight: 600;
+            background-color: {COLORS["advisory_bg"]};
+            color: {COLORS["text_muted"]};
+            border: 1px solid {COLORS["border_subtle"]};
+        }}
 
-        /* Tables, expanders (single clean border), alerts, and hidden chart toolbar */
+        /* Tables, charts, expanders, alerts, and hidden chart toolbar */
+        [data-testid="stVegaLiteChart"] {{
+            background-color: {COLORS["bg_card"]};
+            border: 1px solid {COLORS["border_subtle"]};
+            border-radius: {RADII["container"]};
+            padding: 0.75rem 0.9rem;
+            box-shadow: 0 8px 24px rgba(4, 9, 20, 0.22);
+        }}
         [data-testid="stDataFrame"] {{
+            background-color: {COLORS["bg_card"]};
             border: 1px solid {COLORS["border_subtle"]};
             border-radius: {RADII["table"]};
-            overflow: hidden;
+            overflow-x: auto;
+            box-shadow: 0 8px 24px rgba(4, 9, 20, 0.22);
         }}
         [data-testid="stExpander"] {{
             border: none;
@@ -602,8 +787,13 @@ def apply_theme() -> None:
         [data-testid="stExpander"] details {{
             background-color: {COLORS["bg_card"]};
             border: 1px solid {COLORS["border_subtle"]};
-            border-radius: {RADII["card"]};
-            padding: 0.15rem 0.5rem;
+            border-radius: {RADII["container"]};
+            padding: 0.35rem 0.8rem;
+            box-shadow: 0 6px 20px rgba(4, 9, 20, 0.20);
+        }}
+        [data-testid="stExpander"] summary {{
+            color: {COLORS["text_primary"]};
+            font-weight: 600;
         }}
         [data-testid="stAlert"] {{
             border-radius: {RADII["card"]};
@@ -612,6 +802,27 @@ def apply_theme() -> None:
         .vega-embed summary,
         .vega-embed .vega-actions {{
             display: none !important;
+        }}
+
+        /* Responsive adjustments for laptop & tablet widths */
+        @media (max-width: 900px) {{
+            .import-grid {{
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }}
+            .block-container {{
+                padding-left: 1.25rem;
+                padding-right: 1.25rem;
+            }}
+        }}
+        @media (max-width: 768px) {{
+            [data-testid="stHorizontalBlock"] {{
+                flex-wrap: wrap !important;
+                gap: 0.65rem !important;
+            }}
+            [data-testid="stHorizontalBlock"] > [data-testid="stColumn"] {{
+                flex: 1 1 220px !important;
+                min-width: 200px !important;
+            }}
         }}
         </style>
         """
