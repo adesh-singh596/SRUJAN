@@ -1,0 +1,4 @@
+# Only what the tests need. 'requests' is already installed with Streamlit; pandas is already in the project.
+pytest>=8.0
+requests>=2.31
+pandas>=2.0
