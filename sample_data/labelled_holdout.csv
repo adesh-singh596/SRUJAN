@@ -1,0 +1,62 @@
+text,true_category,true_sentiment,true_theme,language,reviewed
+My debit card got debited twice for a single biryani order tonight.,bug,negative,payment_failure,en,no
+Why does the netbanking gateway time out right after entering the OTP?,question,negative,payment_failure,en,no
+Google Pay transaction succeeded instantly without any hiccup.,praise,positive,payment_failure,en,no
+Wallet balance vanished after the checkout screen refreshed unexpectedly.,bug,negative,payment_failure,en,no
+Please allow splitting a bill between wallet cash and credit card.,feature_request,neutral,payment_failure,en,no
+Mera UPI transaction fail dikha raha hai par bank se paise kat gaye.,bug,negative,payment_failure,hi_en,no
+The rider arrived twenty-five minutes past the promised slot.,complaint,negative,late_delivery,en,no
+Could you show a realistic prep window when restaurants are slammed?,suggestion,neutral,late_delivery,en,no
+Lunch reached my office ten minutes ahead of schedule today!,praise,positive,late_delivery,en,no
+Does bad weather automatically push back the estimated arrival timer?,question,neutral,late_delivery,en,no
+Khana pahunchne mein dedh ghanta lag gaya bina kisi update ke.,complaint,negative,late_delivery,hi_en,no
+Delievry was way too slow on Sunday evening even though the cafe is nearby.,complaint,negative,late_delivery,en,no
+Scrolling through menu photos makes the whole screen stutter on my phone.,bug,negative,app_performance,en,no
+The latest build feels super snappy when switching between restaurant tabs.,praise,positive,app_performance,en,no
+Screen turns completely white whenever I tap the cart icon twice.,bug,negative,app_performance,en,no
+Why does battery drain so fast while the map stays open?,question,negative,app_performance,en,no
+Naya update dalne ke baad app khul hi nahi raha hai.,bug,negative,app_performance,hi_en,no
+Appp keeps frezing right at the address selection step.,bug,negative,app_performance,en,no
+Five business days have passed and my cancelled meal amount is still missing.,complaint,negative,refund_delay,en,no
+Instant credit to QuickBite cash worked great when the kitchen ran out of stock.,praise,positive,refund_delay,en,no
+How long does it normally take for a failed order reversal to reflect?,question,neutral,refund_delay,en,no
+Store cancelled my order at midnight yet no reimbursement has shown up.,complaint,negative,refund_delay,en,no
+Order cancel hue char din ho gaye par abhi tak paise wapas nahi aaye.,complaint,negative,refund_delay,hi_en,no
+Promo voucher from the email newsletter says invalid at checkout.,bug,negative,coupon_offers,en,no
+Loved the flat hundred rupees off deal on Friday night dinners.,praise,positive,coupon_offers,en,no
+Can we stack loyalty points with a restaurant discount code?,question,neutral,coupon_offers,en,no
+Offer terms should clearly state the minimum cart value before applying.,suggestion,neutral,coupon_offers,en,no
+Naye users wala discount code mere account par chal hi nahi raha.,complaint,negative,coupon_offers,hi_en,no
+The gravy spilled inside the bag because the lid was barely sealed.,complaint,negative,food_quality,en,no
+Paneer tikka was piping hot and tasted like it came straight off the grill.,praise,positive,food_quality,en,no
+Portion size for the combo bowl felt noticeably smaller than last month.,complaint,negative,food_quality,en,no
+Adding tamper-evident tape on every beverage cup would prevent leaks.,suggestion,neutral,food_quality,en,no
+खाना बिल्कुल बासी था और पैकेट भी फटा हुआ मिला।,complaint,negative,food_quality,hi,no
+The naan was stale and chwey like it had been sitting around for hours.,complaint,negative,food_quality,en,no
+Asked for mild spice and no garlic yet the noodles were fiery hot.,complaint,negative,order_accuracy,en,no
+Every single customisation note was followed down to the extra dip.,praise,positive,order_accuracy,en,no
+Received vegetarian spring rolls instead of the chicken momos I paid for.,complaint,negative,order_accuracy,en,no
+Why is there no photo confirmation before the bag leaves the kitchen?,question,neutral,order_accuracy,en,no
+Parcel mein cold drink aur raita dono gayab the.,complaint,negative,order_accuracy,hi_en,no
+They packed the wrnog dessert flavour again despite my note.,complaint,negative,order_accuracy,en,no
+Courier waited patiently outside the gate while I answered a work call.,praise,positive,delivery_partner,en,no
+Driver refused to climb one flight of stairs and left the box on the street.,complaint,negative,delivery_partner,en,no
+Could we get an option to tip the rider after inspecting the parcel?,feature_request,neutral,delivery_partner,en,no
+Rider asked for extra cash on top of the prepaid online bill.,complaint,negative,delivery_partner,en,no
+डिलीवरी भैया ने बहुत अच्छे से बात की और समय पर ऑर्डर दिया।,praise,positive,delivery_partner,hi,no
+Ridr was super courteous even in heavy rain tonight.,praise,positive,delivery_partner,en,no
+Please add a calorie range slider inside the dish search filters.,feature_request,neutral,app_features,en,no
+The one-tap repeat button for morning coffee saves me so much time.,praise,positive,app_features,en,no
+Why did you remove the option to schedule an order for tomorrow noon?,question,negative,app_features,en,no
+A group cart feature where roommates can add dishes together would be awesome.,feature_request,neutral,app_features,en,no
+App mein pure veg aur Jain food ke liye alag toggle hona chahiye.,feature_request,neutral,app_features,hi_en,no
+Support rep resolved my missing cutlery issue in under two minutes.,praise,positive,customer_support,en,no
+Automated bot keeps looping the same three links without connecting a person.,complaint,negative,customer_support,en,no
+Where can I find the transcript of yesterday's helpdesk conversation?,question,neutral,customer_support,en,no
+Please send an email confirmation whenever a support case is closed.,suggestion,neutral,customer_support,en,no
+कस्टमर सपोर्ट पर कोई जवाब ही नहीं दे रहा आधे घंटे से।,complaint,negative,customer_support,hi,no
+Okayish experience overall nothing special to report.,uncertain,neutral,uncertain,en,no
+Not sure what happened there honestly.,uncertain,uncertain,uncertain,en,no
+Hmm maybe next time things will be different.,uncertain,neutral,uncertain,en,no
+Just checking how this whole thing works.,question,neutral,uncertain,en,no
+Pata nahi kya scene tha aaj shaam ko.,uncertain,uncertain,uncertain,hi_en,no
