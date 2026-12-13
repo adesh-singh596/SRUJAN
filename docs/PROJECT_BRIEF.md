@@ -1,4 +1,4 @@
-PROJECT BRIEF (v1)
+PROJECT BRIEF (v2)
  
 WHAT WE ARE BUILDING
 A Feedback Intelligence Platform for the SRUJAN exhibition (live demo with
@@ -6,7 +6,7 @@ visitors). It collects customer feedback from a CSV upload and from an
 "informal capture" form (employees log feedback from unofficial
 conversations), cleans it into one format, classifies it, groups it into
 themes, and shows a dashboard where every theme links to the original
-feedback records. Data is DUMMY (fictional company: [COMPANY/DOMAIN]).
+feedback records. Data is DUMMY (fictional company: QuickBite (fictional food-delivery app)).
  
 TEAM ROLES AND FOLDERS (edit only your own folder)
 A Backend/integration (lead): backend/
@@ -79,3 +79,29 @@ NON-NEGOTIABLE RULES
 5. Keep code simple, commented, and runnable. Prefer small functions.
 6. Do not change the contracts above. If you think one must change, STOP and
    tell me so I can ask the team lead.
+
+v2 CHANGES
+- Contract 1: optional CSV columns also include trust_level and reporter.
+  Dates: YYYY-MM-DD is ISO; slash/dash/dot dates are read DAY FIRST
+  (03/04/2026 = 3 April); unrecognised dates fail the row with the reason
+  "date not recognised (use YYYY-MM-DD or DD/MM/YYYY)".
+- Contract 3: POST /feedback/informal accepts an optional reporter; informal
+  notes are always employee_reported; "anonymous" overrides a typed name. A
+  repeated informal note (same reporter, same text, same day) returns HTTP 409
+  {"error": "Duplicate feedback", "details": []}. GET /themes/{theme}/records
+  returns 50 records by default (max 200); clients pass limit and show
+  "Showing N of M".
+- New endpoints: GET /customers -> [{"customer","record_count"}];
+  GET /customers/{customer}/insights (status ok or insufficient_data; mode
+  llm, fallback or none; points carry evidence IDs validated against the
+  customer's records); POST /customers/{customer}/chat with body
+  {question, history, insight?, scope?} returning {status, mode, answer,
+  answer_type, evidence}.
+- LLM layer (backend/llm): Gemini via urllib; environment variables
+  GEMINI_API_KEY, LLM_MODEL, LLM_FALLBACK_MODEL (optional), LLM_TIMEOUT,
+  LLM_ENABLED; busy errors (429/5xx) are retried, then a rules-based fallback
+  is returned; the LLM never touches the database.
+- Analysis: rules for category and theme; sentiment from a trained logistic
+  regression model with a rules fallback; known weakness: sarcasm. Reported
+  accuracy: the 100% figure is in-sample (its texts overlap the demo data) and
+  is an upper bound until the held-out evaluation in Part 4 is reported.

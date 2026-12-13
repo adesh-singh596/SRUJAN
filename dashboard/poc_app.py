@@ -636,6 +636,9 @@ def render_themes_and_evidence() -> None:
         hide_index=True,
         use_container_width=True,
     )
+    total_count = int(selected_item.get("count", len(items)))
+    if total_count > len(items):
+        st.caption(f"Showing {len(items)} of {total_count} records")
 
 
 def render_records() -> None:
