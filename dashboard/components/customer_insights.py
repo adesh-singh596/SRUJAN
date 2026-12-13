@@ -44,19 +44,24 @@ def _render_point_section(title: str, points: list[dict[str, Any]], advisory: bo
     """Render one insight section with bullet points and inline evidence ID tags."""
     if advisory:
         html_block(
-            f"<h4>{escape(title)} {badge_html('Advisory, needs human review', kind='advisory')}</h4>"
+            f'<h4 style="margin-top: 0.75rem;">{escape(title)} '
+            f"{badge_html('Advisory, needs human review', kind='advisory')}</h4>"
         )
     else:
-        st.markdown(f"#### {escape(title)}")
+        html_block(f'<h4 style="margin-top: 0.75rem;">{escape(title)}</h4>')
 
     if not points:
         st.caption("None identified.")
         return
 
-    for item in points:
-        text = escape(str(item.get("point", "")))
-        tags = evidence_tags_html(item.get("evidence", []))
-        html_block(f"<p style='margin: 0.25rem 0;'>• {text} {tags}</p>")
+    items_html = "".join(
+        f'<div class="srujan-card" style="margin: 0.45rem 0; padding: 0.75rem 1rem;">'
+        f'<span>• {escape(str(item.get("point", "")))}</span> '
+        f'{evidence_tags_html(item.get("evidence", []))}'
+        f"</div>"
+        for item in points
+    )
+    html_block(items_html)
 
 
 def _render_supporting_records(record_ids: list[int]) -> None:
@@ -175,7 +180,13 @@ def render_customer_insights() -> None:
                 st.info(insight["label"])
 
             if insight.get("summary"):
-                st.markdown(insight["summary"])
+                html_block(
+                    '<div class="srujan-callout">'
+                    '<div class="srujan-callout-label">Summary</div>'
+                    f'<div class="srujan-callout-value" style="font-weight: 400; font-size: 0.98rem;">'
+                    f'{escape(str(insight["summary"]))}'
+                    "</div></div>"
+                )
 
             _render_point_section("Stated preferences", insight.get("stated_preferences", []))
             _render_point_section("Recurring issues", insight.get("recurring_issues", []))
