@@ -3,8 +3,8 @@
 Used for `sample_data/labelled_holdout.csv` (the honest answer key for `python intelligence/evaluate.py --holdout`) and `sample_data/demo_feedback_truth.csv`. `sample_data/labelled.csv` is the lead's file and is B's training set for the sentiment model.
 Anyone who adds or checks a label follows these rules, so the accuracy number means something.
 
-**A human must read all rows of `labelled_holdout.csv` before anyone trusts an accuracy number** (about 30 minutes for 171 rows).
-Fix any label you disagree with, then set `reviewed` to `yes`. Better still: have a second teammate label 50 rows without looking, then compare.
+**A human must read all rows of `labelled_holdout.csv` before anyone trusts an accuracy number** (about 30 minutes per 170 rows).
+Fix any label you disagree with, then set `reviewed` to `yes`. A row the writer has checked twice against this codebook, but no second person has read yet, says `self-checked`. Every row also says who wrote it (`written_by`), so accuracy can be reported per writer. Better still: have a second teammate label 50 rows without looking, then compare.
 
 ## Category (what kind of message is it?)
 
