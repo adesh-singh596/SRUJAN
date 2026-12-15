@@ -25,11 +25,19 @@ def _is_word_char(ch: str) -> bool:
     return ch.isalnum() or ch == "_"
 
 
+# Endings that a one-word Latin keyword may carry: crash -> crashes, crashed, crashing; delay -> delayed.
+# Only for keywords of 4+ letters, so short words such as "tip" or "upi" stay exact.
+_WORD_ENDINGS = r"(?:s|es|d|ed|ing)?"
+
+
 def _compile_latin_keyword(keyword: str) -> re.Pattern[str]:
     """Compile a whole-word/phrase boundary regex for a Latin-script keyword."""
     left = r"(?<!\w)" if _is_word_char(keyword[0]) else ""
     right = r"(?!\w)" if _is_word_char(keyword[-1]) else ""
-    return re.compile(f"{left}{re.escape(keyword)}{right}")
+    body = re.escape(keyword)
+    if " " not in keyword and keyword.isalpha() and len(keyword) >= 4:
+        body += _WORD_ENDINGS
+    return re.compile(f"{left}{body}{right}")
 
 
 def _build_keyword_entry(raw_keyword: str) -> _KeywordEntry | None:
@@ -108,6 +116,18 @@ def _load_taxonomy(
 _THEME_PATTERNS, _PRODUCT_AREAS, _FALLBACK = _load_taxonomy(_TAXONOMY_PATH)
 
 
+def _load_tie_order(path: Path) -> list[str]:
+    """Optional "tie_order" list in the taxonomy. Without it, a tie stays "uncertain" (the old rule)."""
+    try:
+        order = json.loads(path.read_text(encoding="utf-8")).get("tie_order", [])
+        return [t for t in order if isinstance(t, str)]
+    except (OSError, json.JSONDecodeError, AttributeError):
+        return []
+
+
+_TIE_ORDER = _load_tie_order(_TAXONOMY_PATH)
+
+
 def get_product_area(theme_id: str | None) -> str | None:
     """Return the product_area for a loaded theme id, or None if unavailable."""
     if not isinstance(theme_id, str):
@@ -139,6 +159,11 @@ def get_theme(text: str | None) -> tuple[str, list[str]]:
         return (_FALLBACK, [])
 
     if len(scored) > 1 and scored[1][0] == top_score:
-        return ("uncertain", [])
+        tied = [item for item in scored if item[0] == top_score]
+        ranked = [item for item in tied if item[1] in _TIE_ORDER]
+        if not ranked:
+            return ("uncertain", [])
+        ranked.sort(key=lambda item: _TIE_ORDER.index(item[1]))
+        return (ranked[0][1], ranked[0][2])
 
     return (top_theme, top_matches)

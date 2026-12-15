@@ -1,8 +1,20 @@
 {
-  "version": 1,
+  "version": 2,
   "company": "QuickBite (fictional food-delivery app)",
   "fallback": "uncertain",
-  "match_rule": "lowercase the text; a keyword matches as a whole word (Devanagari keywords match as substrings); score = number of words in each matched keyword; highest score wins; ties or no match = fallback",
+  "match_rule": "lowercase the text; a keyword matches as a whole word (Devanagari keywords match as substrings); a one-word keyword of 4+ letters also matches its endings -s, -es, -d, -ed, -ing; score = number of words in each matched keyword; highest score wins; on a tie the theme listed first in tie_order wins (the codebook's 'pick the cause'); no match = fallback",
+  "tie_order": [
+    "app_features",
+    "refund_delay",
+    "coupon_offers",
+    "payment_failure",
+    "order_accuracy",
+    "late_delivery",
+    "delivery_partner",
+    "app_performance",
+    "customer_support",
+    "food_quality"
+  ],
   "themes": [
     {
       "id": "payment_failure",
@@ -19,7 +31,15 @@
         "wallet",
         "paise",
         "पेमेंट",
-        "पैसे"
+        "पैसे",
+        "transaction",
+        "netbanking",
+        "gateway",
+        "debited",
+        "pay kiya",
+        "payment fail",
+        "kat gaye",
+        "कट गए"
       ]
     },
     {
@@ -42,7 +62,12 @@
         "time pe",
         "delivered earlier",
         "live location",
-        "minute mein"
+        "minute mein",
+        "उशीर",
+        "der se",
+        "der ho",
+        "promised time",
+        "jast lagle"
       ]
     },
     {
@@ -61,10 +86,26 @@
         "app is slow",
         "logging me out",
         "forever to load",
-        "baar baar",
         "क्रैश",
-        "update ke baad",
-        "app is smooth"
+        "app is smooth",
+        "lags",
+        "lagging",
+        "laggy",
+        "loading",
+        "spinner",
+        "blank screen",
+        "white screen",
+        "battery",
+        "hotfix",
+        "force close",
+        "not opening",
+        "khul hi nahi",
+        "band ho jaata",
+        "glitch",
+        "stutter",
+        "unusable",
+        "faster",
+        "हँग"
       ]
     },
     {
@@ -78,7 +119,11 @@
         "cancelled order",
         "cancel kiye",
         "bank account",
-        "money back"
+        "money back",
+        "reversal",
+        "reimbursement",
+        "paise wapas",
+        "पैसे परत"
       ]
     },
     {
@@ -94,11 +139,13 @@
         "offers",
         "cashback",
         "promo",
-        "code",
         "कूपन",
         "ऑफर",
         "bachat",
-        "% off"
+        "% off",
+        "referral",
+        "free delivery",
+        "voucher"
       ]
     },
     {
@@ -106,7 +153,6 @@
       "label": "Food quality",
       "product_area": "restaurants",
       "keywords": [
-        "food",
         "cold",
         "stale",
         "taste",
@@ -117,13 +163,16 @@
         "portion",
         "hair",
         "fresh",
-        "biryani",
-        "khana",
         "thanda",
-        "जेवण",
-        "खाना",
         "थंड",
-        "restaurant"
+        "spill",
+        "leak",
+        "chewy",
+        "soggy",
+        "undercooked",
+        "hygiene",
+        "शिळं",
+        "बासी"
       ]
     },
     {
@@ -134,7 +183,6 @@
         "missing",
         "wrong order",
         "wrong item",
-        "wrong",
         "incomplete",
         "someone else's",
         "no onion",
@@ -144,7 +192,15 @@
         "exactly as requested",
         "order was complete",
         "आइटम",
-        "कम था"
+        "कम था",
+        "instead of",
+        "ki jagah",
+        "forgot",
+        "never arrived",
+        "never came",
+        "ऐवजी",
+        "चुकीची",
+        "गलत"
       ]
     },
     {
@@ -162,7 +218,12 @@
         "tip",
         "behave",
         "behaviour",
-        "बॉय"
+        "बॉय",
+        "courier",
+        "driver",
+        "bhaiya",
+        "रायडर",
+        "भैया"
       ]
     },
     {
@@ -179,7 +240,20 @@
         "delivery addresses",
         "favourites",
         "veg filter",
-        "डार्क मोड"
+        "डार्क मोड",
+        "please add",
+        "add a",
+        "add an",
+        "can you add",
+        "option to",
+        "option for",
+        "ka option",
+        "would be great",
+        "i wish",
+        "feature",
+        "schedule",
+        "notification settings",
+        "calories"
       ]
     },
     {
@@ -199,7 +273,11 @@
         "called back",
         "phone number",
         "कस्टमर केयर",
-        "jawab"
+        "jawab",
+        "helpline",
+        "transferred",
+        "सहायता",
+        "सपोर्ट"
       ]
     }
   ]

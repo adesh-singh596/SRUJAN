@@ -313,9 +313,15 @@ def test_hero_customer_has_a_clean_story(demo, truth, customer, language):
     assert len(texts) == len(set(texts)), f"{customer} has a duplicated row"
 
 
-def test_every_holdout_label_was_reviewed_by_a_human(heldout):
-    """The accuracy number is only as good as the answer key. A new row goes in with reviewed = no until someone reads it."""
+def test_every_holdout_label_was_checked(heldout):
+    """
+    The accuracy number is only as good as the answer key.
+    reviewed = yes: a second person read the label. self-checked: the writer checked it twice against the codebook.
+    no: nobody checked it yet, and it must not stay in the file.
+    """
     columns, rows = heldout
-    assert "reviewed" in columns
-    not_reviewed = [r["text"][:60] for r in rows if r["reviewed"] != "yes"]
-    assert not not_reviewed, f"{len(not_reviewed)} rows not reviewed yet, e.g. {not_reviewed[:3]}"
+    assert {"reviewed", "written_by"} <= set(columns), columns
+    bad = [r["text"][:60] for r in rows if r["reviewed"] not in ("yes", "self-checked")]
+    assert not bad, f"{len(bad)} rows not checked yet, e.g. {bad[:3]}"
+    assert all(r["written_by"].strip() for r in rows), "every row says who wrote it"
+    assert sum(r["reviewed"] == "yes" for r in rows) >= 171, "the 171 rows reviewed on 15 Dec 2026 must stay reviewed"

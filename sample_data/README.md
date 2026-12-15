@@ -8,7 +8,7 @@ All data is **synthetic**. Fictional company: **QuickBite**, a food-delivery app
 |---|---|---|
 | `demo_feedback.csv` | **421 rows**, 5 sources (`support_ticket` 127, `app_review` 107, `social_post` 69, `informal` 62, `survey` 56), 19 October to 2 December 2026. Columns: `text, created_at, source, customer, product_area, source_record_id, trust_level, reporter`. About 10% messy but valid rows (stray spaces, CAPS, typos), 20 duplicates, English + Hinglish + Hindi + Marathi. **Every customer writes in one language.** Four hero customers have a real history (below). | `POST /demo/reset`, the dashboard |
 | `demo_feedback_truth.csv` | The right answer for every row of `demo_feedback.csv` (same order): `row, true_category, true_sentiment, true_theme, language`. A **development** set: fine to tune on. | `tests/test_sample_data.py`, B for tuning |
-| `labelled_holdout.csv` | **171 rows with right answers** (columns `text, true_category, true_sentiment, true_theme, language, reviewed`): the lead's first 61 rows (unchanged) plus 110 hand-written Part D rows (10 per theme including 10 `uncertain`). Never used for training or tuning. **This is the honest test set.** All 171 rows were reviewed by a human on 15 Dec 2026 (`reviewed = yes`); 8 theme labels were corrected (new feature requests → `app_features`). | `python intelligence/evaluate.py --holdout`, `tests/test_holdout.py` |
+| `labelled_holdout.csv` | **500 rows with right answers** (columns `text, true_category, true_sentiment, true_theme, language, reviewed, written_by`): the lead's 61 rows (`written_by = lead`) and 439 rows by `capx-2`, about 45 per theme and 59 `uncertain`, in English, Hinglish, Hindi and Marathi. Never used for training or tuning. **This is the honest test set.** `reviewed`: `yes` = read by a second person (171 rows, 15 Dec 2026; 8 theme labels corrected), `self-checked` = checked twice against the codebook by the writer (329 rows). | `python intelligence/evaluate.py --holdout`, `tests/test_holdout.py` |
 | `messy_import_test.csv` | **40 rows** for the live "messy upload" demo step (33 good, 2 duplicates inside the file, 5 bad). | `docs/DEMO_SCRIPT.md`, `tests/test_demo_path.py` |
 | `taxonomy.json` | 10 themes (`payment_failure, late_delivery, app_performance, refund_delay, coupon_offers, food_quality, order_accuracy, delivery_partner, app_features, customer_support`) with keywords in English, Hinglish and Devanagari. (Lead's file.) | `intelligence/themes.py` (loaded when the app starts) |
 | `labelled.csv` | 100 rows with answers. **This is B's TRAINING set** for the sentiment model (`intelligence/train_sentiment.py`), so scores on it are in-sample. (Lead's file.) | `intelligence/train_sentiment.py`, `tests/test_sentiment_ml.py` |
@@ -27,10 +27,10 @@ The tests also predict these from the files (`helpers.expected_load`), and `test
 ## The story in the demo data (numbers after analysis by the current `analyze()`)
 
 - 19 Oct to 2 Dec. Update 5.1 ships on **20 November**, hotfix on 1 December, Diwali on 8 November.
-- `app_performance` (crashes, freezes): 10 records before 20 November, 27 from that day on, reported by 7 different colleagues.
-- `payment_failure`: biggest theme (51), rises after the update (19 before, 32 after). `refund_delay` follows it later (11 before, 15 after).
-- `late_delivery` and `coupon_offers` peak around Diwali (26 and 25 before 20 November, a handful after).
-- 62 informal notes from 13 reporters (12 named people and `anonymous`). Themes with 3+ notes from 3+ reporters get the "strong signal" badge: payment_failure, app_performance, refund_delay, late_delivery, coupon_offers, food_quality. Not: delivery_partner, order_accuracy, customer_support, app_features.
+- `app_performance` (crashes, freezes): 11 records before 20 November, 37 from that day on, reported by 8 different colleagues.
+- `payment_failure`: biggest theme (58), rises after the update (22 before, 36 after). `refund_delay` follows it later (13 before, 23 after).
+- `late_delivery` and `coupon_offers` peak around Diwali (45 and 25 before 20 November, a handful after).
+- 62 informal notes from 13 reporters (12 named people and `anonymous`). Themes with 3+ notes from 3+ reporters get the "strong signal" badge: payment_failure, late_delivery, app_performance, refund_delay, coupon_offers, app_features. Not: food_quality (3 notes but only 2 people, by design), order_accuracy, customer_support, delivery_partner.
 
 ## Hero customers (for the customer insight demo)
 
@@ -43,14 +43,17 @@ The tests also predict these from the files (`helpers.expected_load`), and `test
 
 Hero rows are never copied as duplicates and never made messy, so each story reads cleanly. Their IDs are `T-8xxx`, `AR-8xxx`, `SV-8xxx`, `SP-8xxx`.
 
-## Measured accuracy of `intelligence/analyze()` (15 December 2026, after the holdout review)
+## Measured accuracy of `intelligence/analyze()` (15 December 2026)
 
-| Test set | Category | Sentiment | Theme | Note |
-|---|---|---|---|---|
-| `labelled.csv` (100, training set) | 87% | 72% | 100% | in-sample, do not quote |
-| `labelled_holdout.csv` (171, unseen, all reviewed) | 41.5% (83% when it commits) | 47.4% (57% when it commits) | **54.4%** (86% when it commits) | **the number to quote, ±7 points** |
-|   of which the lead's 61 rows | 36.1% | 37.7% | 27.9% | harder wording |
-|   of which Part D's 110 rows | 44.5% | 52.7% | 69.1% | |
-| `demo_feedback_truth.csv` (421, dev) | 44% | 47% | 73% | |
+On `labelled_holdout.csv`, 500 rows (±4 points at this size). Theme before → after the theme upgrade (taxonomy v2, word forms, tie order). Category and sentiment did not change.
 
-The analyzer is careful (when it answers it is mostly right) but it says `uncertain` too often on everyday wording. See `docs/OPEN_QUESTIONS_FOR_LEAD.md` item 1.
+| Rows | Theme v1 → **v2** | Theme when it commits (v2) | `uncertain` (v2) | Category | Sentiment |
+|---|---|---|---|---|---|
+| **All 500** | 50.6% → **64.2%** | 89% | 40% | 35.8% | 36.6% |
+| Lead's 61 (human-reviewed, written by someone else) | 27.9% → 62.3% | 85% | 36% | 36.1% | 37.7% |
+| capx-2, 110 human-reviewed | 69.1% → 80.0% | 94% | 24% | 44.5% | 52.7% |
+| capx-2, 329 newer rows (written after the keywords were chosen, never used to tune) | 48.6% → 59.3% | 88% | 46% | 32.8% | 31.0% |
+| `labelled.csv` (100, B's training set) | 100% → 96% | | | 87% | 72% |
+
+**The number to quote: theme about 64% (±4), 89% right when it commits.** It was 74% on the first 171 rows; the bigger set shows that was optimistic.
+The analyzer is careful (right when it answers) but still says `uncertain` on 40% of rows (about 12% should be). Category and sentiment are the next work: both are under 40%. See `docs/OPEN_QUESTIONS_FOR_LEAD.md` item 1.

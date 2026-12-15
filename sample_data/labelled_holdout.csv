@@ -1,172 +1,501 @@
-text,true_category,true_sentiment,true_theme,language,reviewed
-My debit card got debited twice for a single biryani order tonight.,bug,negative,payment_failure,en,yes
-Why does the netbanking gateway time out right after entering the OTP?,question,negative,payment_failure,en,yes
-Google Pay transaction succeeded instantly without any hiccup.,praise,positive,payment_failure,en,yes
-Wallet balance vanished after the checkout screen refreshed unexpectedly.,bug,negative,payment_failure,en,yes
-Please allow splitting a bill between wallet cash and credit card.,feature_request,neutral,app_features,en,yes
-Mera UPI transaction fail dikha raha hai par bank se paise kat gaye.,bug,negative,payment_failure,hi_en,yes
-The rider arrived twenty-five minutes past the promised slot.,complaint,negative,late_delivery,en,yes
-Could you show a realistic prep window when restaurants are slammed?,suggestion,neutral,late_delivery,en,yes
-Lunch reached my office ten minutes ahead of schedule today!,praise,positive,late_delivery,en,yes
-Does bad weather automatically push back the estimated arrival timer?,question,neutral,late_delivery,en,yes
-Khana pahunchne mein dedh ghanta lag gaya bina kisi update ke.,complaint,negative,late_delivery,hi_en,yes
-Delievry was way too slow on Sunday evening even though the cafe is nearby.,complaint,negative,late_delivery,en,yes
-Scrolling through menu photos makes the whole screen stutter on my phone.,bug,negative,app_performance,en,yes
-The latest build feels super snappy when switching between restaurant tabs.,praise,positive,app_performance,en,yes
-Screen turns completely white whenever I tap the cart icon twice.,bug,negative,app_performance,en,yes
-Why does battery drain so fast while the map stays open?,question,negative,app_performance,en,yes
-Naya update dalne ke baad app khul hi nahi raha hai.,bug,negative,app_performance,hi_en,yes
-Appp keeps frezing right at the address selection step.,bug,negative,app_performance,en,yes
-Five business days have passed and my cancelled meal amount is still missing.,complaint,negative,refund_delay,en,yes
-Instant credit to QuickBite cash worked great when the kitchen ran out of stock.,praise,positive,refund_delay,en,yes
-How long does it normally take for a failed order reversal to reflect?,question,neutral,refund_delay,en,yes
-Store cancelled my order at midnight yet no reimbursement has shown up.,complaint,negative,refund_delay,en,yes
-Order cancel hue char din ho gaye par abhi tak paise wapas nahi aaye.,complaint,negative,refund_delay,hi_en,yes
-Promo voucher from the email newsletter says invalid at checkout.,bug,negative,coupon_offers,en,yes
-Loved the flat hundred rupees off deal on Friday night dinners.,praise,positive,coupon_offers,en,yes
-Can we stack loyalty points with a restaurant discount code?,question,neutral,coupon_offers,en,yes
-Offer terms should clearly state the minimum cart value before applying.,suggestion,neutral,coupon_offers,en,yes
-Naye users wala discount code mere account par chal hi nahi raha.,complaint,negative,coupon_offers,hi_en,yes
-The gravy spilled inside the bag because the lid was barely sealed.,complaint,negative,food_quality,en,yes
-Paneer tikka was piping hot and tasted like it came straight off the grill.,praise,positive,food_quality,en,yes
-Portion size for the combo bowl felt noticeably smaller than last month.,complaint,negative,food_quality,en,yes
-Adding tamper-evident tape on every beverage cup would prevent leaks.,suggestion,neutral,food_quality,en,yes
-खाना बिल्कुल बासी था और पैकेट भी फटा हुआ मिला।,complaint,negative,food_quality,hi,yes
-The naan was stale and chwey like it had been sitting around for hours.,complaint,negative,food_quality,en,yes
-Asked for mild spice and no garlic yet the noodles were fiery hot.,complaint,negative,order_accuracy,en,yes
-Every single customisation note was followed down to the extra dip.,praise,positive,order_accuracy,en,yes
-Received vegetarian spring rolls instead of the chicken momos I paid for.,complaint,negative,order_accuracy,en,yes
-Why is there no photo confirmation before the bag leaves the kitchen?,question,neutral,app_features,en,yes
-Parcel mein cold drink aur raita dono gayab the.,complaint,negative,order_accuracy,hi_en,yes
-They packed the wrnog dessert flavour again despite my note.,complaint,negative,order_accuracy,en,yes
-Courier waited patiently outside the gate while I answered a work call.,praise,positive,delivery_partner,en,yes
-Driver refused to climb one flight of stairs and left the box on the street.,complaint,negative,delivery_partner,en,yes
-Could we get an option to tip the rider after inspecting the parcel?,feature_request,neutral,app_features,en,yes
-Rider asked for extra cash on top of the prepaid online bill.,complaint,negative,delivery_partner,en,yes
-डिलीवरी भैया ने बहुत अच्छे से बात की और समय पर ऑर्डर दिया।,praise,positive,delivery_partner,hi,yes
-Ridr was super courteous even in heavy rain tonight.,praise,positive,delivery_partner,en,yes
-Please add a calorie range slider inside the dish search filters.,feature_request,neutral,app_features,en,yes
-The one-tap repeat button for morning coffee saves me so much time.,praise,positive,app_features,en,yes
-Why did you remove the option to schedule an order for tomorrow noon?,question,negative,app_features,en,yes
-A group cart feature where roommates can add dishes together would be awesome.,feature_request,neutral,app_features,en,yes
-App mein pure veg aur Jain food ke liye alag toggle hona chahiye.,feature_request,neutral,app_features,hi_en,yes
-Support rep resolved my missing cutlery issue in under two minutes.,praise,positive,customer_support,en,yes
-Automated bot keeps looping the same three links without connecting a person.,complaint,negative,customer_support,en,yes
-Where can I find the transcript of yesterday's helpdesk conversation?,question,neutral,customer_support,en,yes
-Please send an email confirmation whenever a support case is closed.,suggestion,neutral,customer_support,en,yes
-कस्टमर सपोर्ट पर कोई जवाब ही नहीं दे रहा आधे घंटे से।,complaint,negative,customer_support,hi,yes
-Okayish experience overall nothing special to report.,uncertain,neutral,uncertain,en,yes
-Not sure what happened there honestly.,uncertain,uncertain,uncertain,en,yes
-Hmm maybe next time things will be different.,uncertain,neutral,uncertain,en,yes
-Just checking how this whole thing works.,question,neutral,uncertain,en,yes
-Pata nahi kya scene tha aaj shaam ko.,uncertain,uncertain,uncertain,hi_en,yes
-Money got deducted from my bank but the order never got placed,bug,negative,payment_failure,en,yes
-"UPI keeps timing out on the payment screen, third attempt now",bug,negative,payment_failure,en,yes
-"I was charged twice for one order, please reverse one of them",complaint,negative,payment_failure,en,yes
-My card was declined even though the same card works everywhere else,complaint,negative,payment_failure,en,yes
-"Wallet balance shows zero after a failed payment, where did my money go?",question,negative,payment_failure,en,yes
-Can you add Google Pay as a payment option?,feature_request,neutral,app_features,en,yes
-"Payment ho gaya lekin order confirm nahi hua, paise kat gaye",bug,negative,payment_failure,hi_en,yes
-UPI se pay karte waqt baar baar error aa raha hai,bug,negative,payment_failure,hi_en,yes
-पेमेंट फेल हो गया पर पैसे कट गए,bug,negative,payment_failure,hi,yes
-"Payment went through smoothly today, took five seconds",praise,positive,payment_failure,en,yes
-Food reached an hour after the time shown in the app,complaint,negative,late_delivery,en,yes
-Delivery is delayed every single Friday evening,complaint,negative,late_delivery,en,yes
-"The app said 20 minutes and it was nearly 70, not okay",complaint,negative,late_delivery,en,yes
-Is there a reason the estimated time changes after I place the order?,question,neutral,late_delivery,en,yes
-Please stop showing delivery times that are impossible to meet,suggestion,negative,late_delivery,en,yes
-"Reached before time, the family was very happy",praise,positive,late_delivery,en,yes
-"Late again! Great job guys, I love eating dinner at midnight",complaint,negative,late_delivery,en,yes
-"Delivery mein roz der ho rahi hai, ab toh aadat ho gayi",complaint,negative,late_delivery,hi_en,yes
-ऑर्डर पोहोचायला दीड तास लागला,complaint,negative,late_delivery,mr,yes
-खाना घंटे भर देर से पहुंचा,complaint,negative,late_delivery,hi,yes
-App is not opening at all after I updated it this morning,bug,negative,app_performance,en,yes
-The checkout page freezes and I lose my whole cart,bug,negative,app_performance,en,yes
-It takes forever to load the restaurant list on 4G,bug,negative,app_performance,en,yes
-"Crashes on launch on my Redmi, nothing helps",bug,negative,app_performance,en,yes
-Did the latest release fix the slowness? Mine still lags,question,neutral,app_performance,en,yes
-Please optimise the app for low end phones,suggestion,neutral,app_performance,en,yes
-"Wow, the app is so fast, my coffee goes cold while the spinner spins",complaint,negative,app_performance,en,yes
-"App bahut slow ho gaya hai, har screen pe atakta hai",bug,negative,app_performance,hi_en,yes
-ऐप खुलते ही बंद हो जाता है,bug,negative,app_performance,hi,yes
-"Loads quickly now, thanks for the fix",praise,positive,app_performance,en,yes
-"Cancelled the order on Monday, refund is still pending",complaint,negative,refund_delay,en,yes
-"Waiting ten days for my refund, support keeps saying two more days",complaint,negative,refund_delay,en,yes
-How long does the refund to my bank account normally take?,question,neutral,refund_delay,en,yes
-"Refund credited to the wrong account, please check",complaint,negative,refund_delay,en,yes
-Please show the refund status inside the app,feature_request,neutral,app_features,en,yes
-"Got my refund within a day, impressed",praise,positive,refund_delay,en,yes
-"Refund abhi tak nahi aaya, ek hafta ho gaya",complaint,negative,refund_delay,hi_en,yes
-रिफंड का पैसा अभी तक वापस नहीं आया,complaint,negative,refund_delay,hi,yes
-"पैसे परत मिळाले नाहीत, रिफंड कधी येणार?",question,negative,refund_delay,mr,yes
-Money back after cancelling was quick this time,praise,positive,refund_delay,en,yes
-The 40% off banner does not match what I see at checkout,complaint,negative,coupon_offers,en,yes
-Promo code stopped working after I added a second item,bug,negative,coupon_offers,en,yes
-Where can I find the list of offers running this weekend?,question,neutral,coupon_offers,en,yes
-Cashback is promised but never credited,complaint,negative,coupon_offers,en,yes
-Please make the first order discount available on the second device too,suggestion,neutral,coupon_offers,en,yes
-"Nice discounts during the sale, ordered three times",praise,positive,coupon_offers,en,yes
-Coupon code laga raha hu par invalid bol raha hai,bug,negative,coupon_offers,hi_en,yes
-ऑफर दिसतो पण पेमेंटच्या वेळी लागू होत नाही,complaint,negative,coupon_offers,mr,yes
-"Great offers, said no one who tried to actually use them",complaint,negative,coupon_offers,en,yes
-Coupon worked fine and the discount was applied instantly,praise,positive,coupon_offers,en,yes
-The biryani was stale and the rice was hard,complaint,negative,food_quality,en,yes
-Soup arrived completely cold even though it was a short distance,complaint,negative,food_quality,en,yes
-"Found a hair in my food, really disgusting",complaint,negative,food_quality,en,yes
-The packaging leaked and the curry spilled in the bag,complaint,negative,food_quality,en,yes
-Portion size has shrunk a lot compared to last month,complaint,negative,food_quality,en,yes
-Can you ask restaurants to use better containers for gravy items?,suggestion,neutral,food_quality,en,yes
-"Fresh, hot and tasty, the best paneer I have had in months",praise,positive,food_quality,en,yes
-Khana bilkul thanda tha aur taste bhi ajeeb tha,complaint,negative,food_quality,hi_en,yes
-जेवण शिळं होतं आणि चव पण चांगली नव्हती,complaint,negative,food_quality,mr,yes
-Is the food from this restaurant prepared in a separate vegetarian kitchen?,question,neutral,food_quality,en,yes
-They forgot the raita and the extra rotis I paid for,complaint,negative,order_accuracy,en,yes
-"Wrong item in the bag, I ordered paneer and got chicken",complaint,negative,order_accuracy,en,yes
-Half the order was missing and the restaurant did not pick up the phone,complaint,negative,order_accuracy,en,yes
-"It was supposed to be spicy level one, got the extra hot one",complaint,negative,order_accuracy,en,yes
-Can we get a photo of the packed bag before pickup?,feature_request,neutral,app_features,en,yes
-"Complete order, correct items, nothing missing, thank you",praise,positive,order_accuracy,en,yes
-Dusre ghar ka order mere ghar aa gaya,complaint,negative,order_accuracy,hi_en,yes
-ऑर्डरमध्ये एक पदार्थ कमी होता,complaint,negative,order_accuracy,mr,yes
-"Love how every order has at least one thing missing, keeps life interesting",complaint,negative,order_accuracy,en,yes
-Why was my order marked complete when the dessert never came?,question,negative,order_accuracy,en,yes
-The delivery person behaved badly when I asked him to wait,complaint,negative,delivery_partner,en,yes
-Rider was talking rudely to the security guard at our society,complaint,negative,delivery_partner,en,yes
-He asked for a tip even though I had already paid in the app,complaint,negative,delivery_partner,en,yes
-The rider never came upstairs and just rang once,complaint,negative,delivery_partner,en,yes
-Please let me rate the rider separately from the restaurant,feature_request,neutral,app_features,en,yes
-"Very polite delivery boy, even carried the bag to the lift",praise,positive,delivery_partner,en,yes
-"Rider ka behaviour bahut accha tha, time pe aaya",praise,positive,delivery_partner,hi_en,yes
-डिलिव्हरी बॉय खूप चांगला वागला,praise,positive,delivery_partner,mr,yes
-Thanks for sending a rider who clearly loves to shout,complaint,negative,delivery_partner,en,yes
-How do I report a rider who was misbehaving?,question,negative,delivery_partner,en,yes
-Would like a favourites tab for restaurants I order from often,feature_request,neutral,app_features,en,yes
-There should be a filter to show only restaurants open right now,feature_request,neutral,app_features,en,yes
-Please let me edit my delivery address after placing the order,feature_request,neutral,app_features,en,yes
-"The home screen has too many banners, I cannot see the restaurants",complaint,negative,app_features,en,yes
-Add an option to reorder with one tap,feature_request,neutral,app_features,en,yes
-The new design looks clean and the filters are easy to use,praise,positive,app_features,en,yes
-App mein veg filter ka option kahan hai?,question,neutral,app_features,hi_en,yes
-डार्क मोड कधी येणार आहे?,question,neutral,app_features,mr,yes
-"Dark mode please, my eyes are begging you",feature_request,neutral,app_features,en,yes
-Can we have a calendar view of past orders?,feature_request,neutral,app_features,en,yes
-I have been on chat with the bot for twenty minutes and nothing happened,complaint,negative,customer_support,en,yes
-"Support said they would call me back yesterday, nobody did",complaint,negative,customer_support,en,yes
-Customer care gave me a different answer every time I called,complaint,negative,customer_support,en,yes
-Where do I find the help page for cancelled orders?,question,neutral,customer_support,en,yes
-Please add a live chat with a human agent,feature_request,neutral,app_features,en,yes
-The support person was kind and fixed it in minutes,praise,positive,customer_support,en,yes
-"Ticket raise kiya tha, ab tak koi jawab nahi",complaint,negative,customer_support,hi_en,yes
-कस्टमर केअरने फोनच उचलला नाही,complaint,negative,customer_support,mr,yes
-"Fantastic support, only took three days to say they cannot help",complaint,negative,customer_support,en,yes
-Thanks to the agent for staying on the line until it was solved,praise,positive,customer_support,en,yes
-Please add a loyalty programme for regular customers,feature_request,neutral,uncertain,en,yes
-Is QuickBite available in Nashik?,question,neutral,uncertain,en,yes
-Overall a decent experience,praise,positive,uncertain,en,yes
-I will give you five stars when you start selling groceries,suggestion,neutral,uncertain,en,yes
-Thank you for the Diwali greeting message,praise,positive,uncertain,en,yes
-Nothing to complain about,praise,positive,uncertain,en,yes
-Kya aap Sunday ko bhi open rehte ho?,question,neutral,uncertain,hi_en,yes
-तुमची सेवा आवडली,praise,positive,uncertain,mr,yes
-Can I get an invoice for my company expenses?,question,neutral,uncertain,en,yes
-"Hello, is anyone there?",question,neutral,uncertain,en,yes
+text,true_category,true_sentiment,true_theme,language,reviewed,written_by
+My debit card got debited twice for a single biryani order tonight.,bug,negative,payment_failure,en,yes,lead
+Why does the netbanking gateway time out right after entering the OTP?,question,negative,payment_failure,en,yes,lead
+Google Pay transaction succeeded instantly without any hiccup.,praise,positive,payment_failure,en,yes,lead
+Wallet balance vanished after the checkout screen refreshed unexpectedly.,bug,negative,payment_failure,en,yes,lead
+Please allow splitting a bill between wallet cash and credit card.,feature_request,neutral,app_features,en,yes,lead
+Mera UPI transaction fail dikha raha hai par bank se paise kat gaye.,bug,negative,payment_failure,hi_en,yes,lead
+The rider arrived twenty-five minutes past the promised slot.,complaint,negative,late_delivery,en,yes,lead
+Could you show a realistic prep window when restaurants are slammed?,suggestion,neutral,late_delivery,en,yes,lead
+Lunch reached my office ten minutes ahead of schedule today!,praise,positive,late_delivery,en,yes,lead
+Does bad weather automatically push back the estimated arrival timer?,question,neutral,late_delivery,en,yes,lead
+Khana pahunchne mein dedh ghanta lag gaya bina kisi update ke.,complaint,negative,late_delivery,hi_en,yes,lead
+Delievry was way too slow on Sunday evening even though the cafe is nearby.,complaint,negative,late_delivery,en,yes,lead
+Scrolling through menu photos makes the whole screen stutter on my phone.,bug,negative,app_performance,en,yes,lead
+The latest build feels super snappy when switching between restaurant tabs.,praise,positive,app_performance,en,yes,lead
+Screen turns completely white whenever I tap the cart icon twice.,bug,negative,app_performance,en,yes,lead
+Why does battery drain so fast while the map stays open?,question,negative,app_performance,en,yes,lead
+Naya update dalne ke baad app khul hi nahi raha hai.,bug,negative,app_performance,hi_en,yes,lead
+Appp keeps frezing right at the address selection step.,bug,negative,app_performance,en,yes,lead
+Five business days have passed and my cancelled meal amount is still missing.,complaint,negative,refund_delay,en,yes,lead
+Instant credit to QuickBite cash worked great when the kitchen ran out of stock.,praise,positive,refund_delay,en,yes,lead
+How long does it normally take for a failed order reversal to reflect?,question,neutral,refund_delay,en,yes,lead
+Store cancelled my order at midnight yet no reimbursement has shown up.,complaint,negative,refund_delay,en,yes,lead
+Order cancel hue char din ho gaye par abhi tak paise wapas nahi aaye.,complaint,negative,refund_delay,hi_en,yes,lead
+Promo voucher from the email newsletter says invalid at checkout.,bug,negative,coupon_offers,en,yes,lead
+Loved the flat hundred rupees off deal on Friday night dinners.,praise,positive,coupon_offers,en,yes,lead
+Can we stack loyalty points with a restaurant discount code?,question,neutral,coupon_offers,en,yes,lead
+Offer terms should clearly state the minimum cart value before applying.,suggestion,neutral,coupon_offers,en,yes,lead
+Naye users wala discount code mere account par chal hi nahi raha.,complaint,negative,coupon_offers,hi_en,yes,lead
+The gravy spilled inside the bag because the lid was barely sealed.,complaint,negative,food_quality,en,yes,lead
+Paneer tikka was piping hot and tasted like it came straight off the grill.,praise,positive,food_quality,en,yes,lead
+Portion size for the combo bowl felt noticeably smaller than last month.,complaint,negative,food_quality,en,yes,lead
+Adding tamper-evident tape on every beverage cup would prevent leaks.,suggestion,neutral,food_quality,en,yes,lead
+खाना बिल्कुल बासी था और पैकेट भी फटा हुआ मिला।,complaint,negative,food_quality,hi,yes,lead
+The naan was stale and chwey like it had been sitting around for hours.,complaint,negative,food_quality,en,yes,lead
+Asked for mild spice and no garlic yet the noodles were fiery hot.,complaint,negative,order_accuracy,en,yes,lead
+Every single customisation note was followed down to the extra dip.,praise,positive,order_accuracy,en,yes,lead
+Received vegetarian spring rolls instead of the chicken momos I paid for.,complaint,negative,order_accuracy,en,yes,lead
+Why is there no photo confirmation before the bag leaves the kitchen?,question,neutral,app_features,en,yes,lead
+Parcel mein cold drink aur raita dono gayab the.,complaint,negative,order_accuracy,hi_en,yes,lead
+They packed the wrnog dessert flavour again despite my note.,complaint,negative,order_accuracy,en,yes,lead
+Courier waited patiently outside the gate while I answered a work call.,praise,positive,delivery_partner,en,yes,lead
+Driver refused to climb one flight of stairs and left the box on the street.,complaint,negative,delivery_partner,en,yes,lead
+Could we get an option to tip the rider after inspecting the parcel?,feature_request,neutral,app_features,en,yes,lead
+Rider asked for extra cash on top of the prepaid online bill.,complaint,negative,delivery_partner,en,yes,lead
+डिलीवरी भैया ने बहुत अच्छे से बात की और समय पर ऑर्डर दिया।,praise,positive,delivery_partner,hi,yes,lead
+Ridr was super courteous even in heavy rain tonight.,praise,positive,delivery_partner,en,yes,lead
+Please add a calorie range slider inside the dish search filters.,feature_request,neutral,app_features,en,yes,lead
+The one-tap repeat button for morning coffee saves me so much time.,praise,positive,app_features,en,yes,lead
+Why did you remove the option to schedule an order for tomorrow noon?,question,negative,app_features,en,yes,lead
+A group cart feature where roommates can add dishes together would be awesome.,feature_request,neutral,app_features,en,yes,lead
+App mein pure veg aur Jain food ke liye alag toggle hona chahiye.,feature_request,neutral,app_features,hi_en,yes,lead
+Support rep resolved my missing cutlery issue in under two minutes.,praise,positive,customer_support,en,yes,lead
+Automated bot keeps looping the same three links without connecting a person.,complaint,negative,customer_support,en,yes,lead
+Where can I find the transcript of yesterday's helpdesk conversation?,question,neutral,customer_support,en,yes,lead
+Please send an email confirmation whenever a support case is closed.,suggestion,neutral,customer_support,en,yes,lead
+कस्टमर सपोर्ट पर कोई जवाब ही नहीं दे रहा आधे घंटे से।,complaint,negative,customer_support,hi,yes,lead
+Okayish experience overall nothing special to report.,uncertain,neutral,uncertain,en,yes,lead
+Not sure what happened there honestly.,uncertain,uncertain,uncertain,en,yes,lead
+Hmm maybe next time things will be different.,uncertain,neutral,uncertain,en,yes,lead
+Just checking how this whole thing works.,question,neutral,uncertain,en,yes,lead
+Pata nahi kya scene tha aaj shaam ko.,uncertain,uncertain,uncertain,hi_en,yes,lead
+Money got deducted from my bank but the order never got placed,bug,negative,payment_failure,en,yes,capx-2
+"UPI keeps timing out on the payment screen, third attempt now",bug,negative,payment_failure,en,yes,capx-2
+"I was charged twice for one order, please reverse one of them",complaint,negative,payment_failure,en,yes,capx-2
+My card was declined even though the same card works everywhere else,complaint,negative,payment_failure,en,yes,capx-2
+"Wallet balance shows zero after a failed payment, where did my money go?",question,negative,payment_failure,en,yes,capx-2
+Can you add Google Pay as a payment option?,feature_request,neutral,app_features,en,yes,capx-2
+"Payment ho gaya lekin order confirm nahi hua, paise kat gaye",bug,negative,payment_failure,hi_en,yes,capx-2
+UPI se pay karte waqt baar baar error aa raha hai,bug,negative,payment_failure,hi_en,yes,capx-2
+पेमेंट फेल हो गया पर पैसे कट गए,bug,negative,payment_failure,hi,yes,capx-2
+"Payment went through smoothly today, took five seconds",praise,positive,payment_failure,en,yes,capx-2
+Food reached an hour after the time shown in the app,complaint,negative,late_delivery,en,yes,capx-2
+Delivery is delayed every single Friday evening,complaint,negative,late_delivery,en,yes,capx-2
+"The app said 20 minutes and it was nearly 70, not okay",complaint,negative,late_delivery,en,yes,capx-2
+Is there a reason the estimated time changes after I place the order?,question,neutral,late_delivery,en,yes,capx-2
+Please stop showing delivery times that are impossible to meet,suggestion,negative,late_delivery,en,yes,capx-2
+"Reached before time, the family was very happy",praise,positive,late_delivery,en,yes,capx-2
+"Late again! Great job guys, I love eating dinner at midnight",complaint,negative,late_delivery,en,yes,capx-2
+"Delivery mein roz der ho rahi hai, ab toh aadat ho gayi",complaint,negative,late_delivery,hi_en,yes,capx-2
+ऑर्डर पोहोचायला दीड तास लागला,complaint,negative,late_delivery,mr,yes,capx-2
+खाना घंटे भर देर से पहुंचा,complaint,negative,late_delivery,hi,yes,capx-2
+App is not opening at all after I updated it this morning,bug,negative,app_performance,en,yes,capx-2
+The checkout page freezes and I lose my whole cart,bug,negative,app_performance,en,yes,capx-2
+It takes forever to load the restaurant list on 4G,bug,negative,app_performance,en,yes,capx-2
+"Crashes on launch on my Redmi, nothing helps",bug,negative,app_performance,en,yes,capx-2
+Did the latest release fix the slowness? Mine still lags,question,neutral,app_performance,en,yes,capx-2
+Please optimise the app for low end phones,suggestion,neutral,app_performance,en,yes,capx-2
+"Wow, the app is so fast, my coffee goes cold while the spinner spins",complaint,negative,app_performance,en,yes,capx-2
+"App bahut slow ho gaya hai, har screen pe atakta hai",bug,negative,app_performance,hi_en,yes,capx-2
+ऐप खुलते ही बंद हो जाता है,bug,negative,app_performance,hi,yes,capx-2
+"Loads quickly now, thanks for the fix",praise,positive,app_performance,en,yes,capx-2
+"Cancelled the order on Monday, refund is still pending",complaint,negative,refund_delay,en,yes,capx-2
+"Waiting ten days for my refund, support keeps saying two more days",complaint,negative,refund_delay,en,yes,capx-2
+How long does the refund to my bank account normally take?,question,neutral,refund_delay,en,yes,capx-2
+"Refund credited to the wrong account, please check",complaint,negative,refund_delay,en,yes,capx-2
+Please show the refund status inside the app,feature_request,neutral,app_features,en,yes,capx-2
+"Got my refund within a day, impressed",praise,positive,refund_delay,en,yes,capx-2
+"Refund abhi tak nahi aaya, ek hafta ho gaya",complaint,negative,refund_delay,hi_en,yes,capx-2
+रिफंड का पैसा अभी तक वापस नहीं आया,complaint,negative,refund_delay,hi,yes,capx-2
+"पैसे परत मिळाले नाहीत, रिफंड कधी येणार?",question,negative,refund_delay,mr,yes,capx-2
+Money back after cancelling was quick this time,praise,positive,refund_delay,en,yes,capx-2
+The 40% off banner does not match what I see at checkout,complaint,negative,coupon_offers,en,yes,capx-2
+Promo code stopped working after I added a second item,bug,negative,coupon_offers,en,yes,capx-2
+Where can I find the list of offers running this weekend?,question,neutral,coupon_offers,en,yes,capx-2
+Cashback is promised but never credited,complaint,negative,coupon_offers,en,yes,capx-2
+Please make the first order discount available on the second device too,suggestion,neutral,coupon_offers,en,yes,capx-2
+"Nice discounts during the sale, ordered three times",praise,positive,coupon_offers,en,yes,capx-2
+Coupon code laga raha hu par invalid bol raha hai,bug,negative,coupon_offers,hi_en,yes,capx-2
+ऑफर दिसतो पण पेमेंटच्या वेळी लागू होत नाही,complaint,negative,coupon_offers,mr,yes,capx-2
+"Great offers, said no one who tried to actually use them",complaint,negative,coupon_offers,en,yes,capx-2
+Coupon worked fine and the discount was applied instantly,praise,positive,coupon_offers,en,yes,capx-2
+The biryani was stale and the rice was hard,complaint,negative,food_quality,en,yes,capx-2
+Soup arrived completely cold even though it was a short distance,complaint,negative,food_quality,en,yes,capx-2
+"Found a hair in my food, really disgusting",complaint,negative,food_quality,en,yes,capx-2
+The packaging leaked and the curry spilled in the bag,complaint,negative,food_quality,en,yes,capx-2
+Portion size has shrunk a lot compared to last month,complaint,negative,food_quality,en,yes,capx-2
+Can you ask restaurants to use better containers for gravy items?,suggestion,neutral,food_quality,en,yes,capx-2
+"Fresh, hot and tasty, the best paneer I have had in months",praise,positive,food_quality,en,yes,capx-2
+Khana bilkul thanda tha aur taste bhi ajeeb tha,complaint,negative,food_quality,hi_en,yes,capx-2
+जेवण शिळं होतं आणि चव पण चांगली नव्हती,complaint,negative,food_quality,mr,yes,capx-2
+Is the food from this restaurant prepared in a separate vegetarian kitchen?,question,neutral,food_quality,en,yes,capx-2
+They forgot the raita and the extra rotis I paid for,complaint,negative,order_accuracy,en,yes,capx-2
+"Wrong item in the bag, I ordered paneer and got chicken",complaint,negative,order_accuracy,en,yes,capx-2
+Half the order was missing and the restaurant did not pick up the phone,complaint,negative,order_accuracy,en,yes,capx-2
+"It was supposed to be spicy level one, got the extra hot one",complaint,negative,order_accuracy,en,yes,capx-2
+Can we get a photo of the packed bag before pickup?,feature_request,neutral,app_features,en,yes,capx-2
+"Complete order, correct items, nothing missing, thank you",praise,positive,order_accuracy,en,yes,capx-2
+Dusre ghar ka order mere ghar aa gaya,complaint,negative,order_accuracy,hi_en,yes,capx-2
+ऑर्डरमध्ये एक पदार्थ कमी होता,complaint,negative,order_accuracy,mr,yes,capx-2
+"Love how every order has at least one thing missing, keeps life interesting",complaint,negative,order_accuracy,en,yes,capx-2
+Why was my order marked complete when the dessert never came?,question,negative,order_accuracy,en,yes,capx-2
+The delivery person behaved badly when I asked him to wait,complaint,negative,delivery_partner,en,yes,capx-2
+Rider was talking rudely to the security guard at our society,complaint,negative,delivery_partner,en,yes,capx-2
+He asked for a tip even though I had already paid in the app,complaint,negative,delivery_partner,en,yes,capx-2
+The rider never came upstairs and just rang once,complaint,negative,delivery_partner,en,yes,capx-2
+Please let me rate the rider separately from the restaurant,feature_request,neutral,app_features,en,yes,capx-2
+"Very polite delivery boy, even carried the bag to the lift",praise,positive,delivery_partner,en,yes,capx-2
+"Rider ka behaviour bahut accha tha, time pe aaya",praise,positive,delivery_partner,hi_en,yes,capx-2
+डिलिव्हरी बॉय खूप चांगला वागला,praise,positive,delivery_partner,mr,yes,capx-2
+Thanks for sending a rider who clearly loves to shout,complaint,negative,delivery_partner,en,yes,capx-2
+How do I report a rider who was misbehaving?,question,negative,delivery_partner,en,yes,capx-2
+Would like a favourites tab for restaurants I order from often,feature_request,neutral,app_features,en,yes,capx-2
+There should be a filter to show only restaurants open right now,feature_request,neutral,app_features,en,yes,capx-2
+Please let me edit my delivery address after placing the order,feature_request,neutral,app_features,en,yes,capx-2
+"The home screen has too many banners, I cannot see the restaurants",complaint,negative,app_features,en,yes,capx-2
+Add an option to reorder with one tap,feature_request,neutral,app_features,en,yes,capx-2
+The new design looks clean and the filters are easy to use,praise,positive,app_features,en,yes,capx-2
+App mein veg filter ka option kahan hai?,question,neutral,app_features,hi_en,yes,capx-2
+डार्क मोड कधी येणार आहे?,question,neutral,app_features,mr,yes,capx-2
+"Dark mode please, my eyes are begging you",feature_request,neutral,app_features,en,yes,capx-2
+Can we have a calendar view of past orders?,feature_request,neutral,app_features,en,yes,capx-2
+I have been on chat with the bot for twenty minutes and nothing happened,complaint,negative,customer_support,en,yes,capx-2
+"Support said they would call me back yesterday, nobody did",complaint,negative,customer_support,en,yes,capx-2
+Customer care gave me a different answer every time I called,complaint,negative,customer_support,en,yes,capx-2
+Where do I find the help page for cancelled orders?,question,neutral,customer_support,en,yes,capx-2
+Please add a live chat with a human agent,feature_request,neutral,app_features,en,yes,capx-2
+The support person was kind and fixed it in minutes,praise,positive,customer_support,en,yes,capx-2
+"Ticket raise kiya tha, ab tak koi jawab nahi",complaint,negative,customer_support,hi_en,yes,capx-2
+कस्टमर केअरने फोनच उचलला नाही,complaint,negative,customer_support,mr,yes,capx-2
+"Fantastic support, only took three days to say they cannot help",complaint,negative,customer_support,en,yes,capx-2
+Thanks to the agent for staying on the line until it was solved,praise,positive,customer_support,en,yes,capx-2
+Please add a loyalty programme for regular customers,feature_request,neutral,uncertain,en,yes,capx-2
+Is QuickBite available in Nashik?,question,neutral,uncertain,en,yes,capx-2
+Overall a decent experience,praise,positive,uncertain,en,yes,capx-2
+I will give you five stars when you start selling groceries,suggestion,neutral,uncertain,en,yes,capx-2
+Thank you for the Diwali greeting message,praise,positive,uncertain,en,yes,capx-2
+Nothing to complain about,praise,positive,uncertain,en,yes,capx-2
+Kya aap Sunday ko bhi open rehte ho?,question,neutral,uncertain,hi_en,yes,capx-2
+तुमची सेवा आवडली,praise,positive,uncertain,mr,yes,capx-2
+Can I get an invoice for my company expenses?,question,neutral,uncertain,en,yes,capx-2
+"Hello, is anyone there?",question,neutral,uncertain,en,yes,capx-2
+"bro my paytm got debited 2 times for 1 order, fix this asap",complaint,negative,payment_failure,en,self-checked,capx-2
+"Payment page pe OTP aata hi nahi, 4 baar try kiya",bug,negative,payment_failure,hi_en,self-checked,capx-2
+"पेमेंट करताना ॲप सांगतो काहीतरी चुकलं, पण बँकेतून पैसे गेले",bug,negative,payment_failure,mr,self-checked,capx-2
+"The transaction keeps showing pending for twenty minutes, is my money safe?",question,negative,payment_failure,en,self-checked,capx-2
+COD option was not available today and my card failed. Had to cancel.,complaint,negative,payment_failure,en,self-checked,capx-2
+"Paid through net banking, got the success message from bank but your app shows payment failed",bug,negative,payment_failure,en,self-checked,capx-2
+"UPI pin daalte hi app back aa jata hai, payment complete nahi hota",bug,negative,payment_failure,hi_en,self-checked,capx-2
+पेमेंट हो गया लेकिन ऑर्डर कन्फर्म नहीं दिखा रहा,bug,negative,payment_failure,hi,self-checked,capx-2
+"Smooth payment this time with credit card, no issues 👍",praise,positive,payment_failure,en,self-checked,capx-2
+why does it say bank server down every friday night??,question,negative,payment_failure,en,self-checked,capx-2
+"gpay se payment failed aaya par paisa kat gaya, ab kya karu",question,negative,payment_failure,hi_en,self-checked,capx-2
+My grandson set up the wallet for me but the payment does not go through. Please help.,complaint,negative,payment_failure,en,self-checked,capx-2
+"pment declind 3 tims, same card wrks on amazon",complaint,negative,payment_failure,en,self-checked,capx-2
+Saved card option asks for CVV every time and then fails,bug,negative,payment_failure,en,self-checked,capx-2
+"Card payment failed at 2 am, I was hungry and angry 😤",complaint,negative,payment_failure,en,self-checked,capx-2
+"Ordered at 8, food came at 9:40. Seriously?",complaint,negative,late_delivery,en,self-checked,capx-2
+"Delivery ka time 25 min dikhaya, aaya 1 ghante baad",complaint,negative,late_delivery,hi_en,self-checked,capx-2
+"जेवण यायला एक तास लागला, मुलं उपाशी बसली होती",complaint,negative,late_delivery,mr,self-checked,capx-2
+"Rider was standing at the restaurant for 30 min, why do you assign before food is ready?",question,negative,late_delivery,en,self-checked,capx-2
+"rain ho ya na ho, aapka delivery hamesha late hota hai",complaint,negative,late_delivery,hi_en,self-checked,capx-2
+Order says arriving in 2 min for the last 20 minutes,complaint,negative,late_delivery,en,self-checked,capx-2
+"Super quick delivery today, 18 minutes flat! 🔥",praise,positive,late_delivery,en,self-checked,capx-2
+"खाना आने में बहुत टाइम लग गया, फोन पर भी कोई जानकारी नहीं",complaint,negative,late_delivery,hi,self-checked,capx-2
+Can you show the real ETA instead of an optimistic one?,suggestion,neutral,late_delivery,en,self-checked,capx-2
+lunch order came after my lunch break ended. useless,complaint,negative,late_delivery,en,self-checked,capx-2
+"Delivery boy took a wrong route and kept calling me for directions, 45 min late",complaint,negative,late_delivery,en,self-checked,capx-2
+"ऑर्डर वेळेत आली, धन्यवाद",praise,positive,late_delivery,mr,self-checked,capx-2
+Why do late orders not get any compensation?,question,negative,late_delivery,en,self-checked,capx-2
+"Party ke liye order kiya tha, sab guests chale gaye tab khana aaya",complaint,negative,late_delivery,hi_en,self-checked,capx-2
+"On time again this week, consistent service",praise,positive,late_delivery,en,self-checked,capx-2
+App freezes on the splash screen since yesterday,bug,negative,app_performance,en,self-checked,capx-2
+Menu scroll karte hi app atak jaata hai,bug,negative,app_performance,hi_en,self-checked,capx-2
+ॲप उघडलं की लगेच बंद होतं,bug,negative,app_performance,mr,self-checked,capx-2
+"It logs me out every time I switch apps, so annoying",bug,negative,app_performance,en,self-checked,capx-2
+The cart takes forever to update when I change quantity,bug,negative,app_performance,en,self-checked,capx-2
+app is soooo slooow today wth,complaint,negative,app_performance,en,self-checked,capx-2
+"Images don't load on 4G, only blank boxes",bug,negative,app_performance,en,self-checked,capx-2
+"ऐप बार बार हैंग हो जाता है, ऑर्डर करना मुश्किल है",bug,negative,app_performance,hi,self-checked,capx-2
+After the latest version my phone heats up when the tracking map is open,complaint,negative,app_performance,en,self-checked,capx-2
+Search results take 10 seconds to appear,bug,negative,app_performance,en,self-checked,capx-2
+"Wow, the new update is actually fast, great work devs",praise,positive,app_performance,en,self-checked,capx-2
+"Payment page pe app crash ho gaya, order hua ya nahi pata nahi",bug,negative,app_performance,hi_en,self-checked,capx-2
+Notification tap karne pe blank page khulta hai,bug,negative,app_performance,hi_en,self-checked,capx-2
+Is there a lite version? The app is too heavy for my old phone,question,negative,app_performance,en,self-checked,capx-2
+ॲप खूप हळू चालतंय आज,complaint,negative,app_performance,mr,self-checked,capx-2
+Refund for order cancelled by restaurant still not credited after 9 days,complaint,negative,refund_delay,en,self-checked,capx-2
+Mera refund wallet mein aaya par mujhe bank mein chahiye tha,complaint,negative,refund_delay,hi_en,self-checked,capx-2
+"परतावा अजून मिळाला नाही, आठवडा झाला",complaint,negative,refund_delay,mr,self-checked,capx-2
+How do I track my refund? There's no status anywhere,question,negative,refund_delay,en,self-checked,capx-2
+Thank god the double charge got reversed automatically within an hour,praise,positive,refund_delay,en,self-checked,capx-2
+"Payment zala pan order nahi aala, ani paise ajun parat nahi",complaint,negative,refund_delay,mr,self-checked,capx-2
+"रिफंड 7 दिन में आएगा बोला था, 12 दिन हो गए",complaint,negative,refund_delay,hi,self-checked,capx-2
+"Refund amount was less than what I paid, delivery fee not returned",complaint,negative,refund_delay,en,self-checked,capx-2
+"refund kab tak aayega bhai, emi bhi kat rahi hai",question,negative,refund_delay,hi_en,self-checked,capx-2
+"Quick refund for the missing item, appreciated",praise,positive,refund_delay,en,self-checked,capx-2
+"Support promised refund in 24 hours, it's been 5 days",complaint,negative,refund_delay,en,self-checked,capx-2
+Cancelled within 1 minute and still no money back,complaint,negative,refund_delay,en,self-checked,capx-2
+Why does refund go to QuickBite cash by default?,question,negative,refund_delay,en,self-checked,capx-2
+pese parat kadhi milnar?,question,negative,refund_delay,mr,self-checked,capx-2
+Refunded in 2 days this time. Better than last time.,praise,positive,refund_delay,en,self-checked,capx-2
+FLAT50 says expired but the banner still shows it,bug,negative,coupon_offers,en,self-checked,capx-2
+"Cashback aaya hi nahi, offer ke terms bhi clear nahi the",complaint,negative,coupon_offers,hi_en,self-checked,capx-2
+सवलत कोड चालत नाही,bug,negative,coupon_offers,mr,self-checked,capx-2
+Why is the free delivery offer only for new users?,question,negative,coupon_offers,en,self-checked,capx-2
+Loved the 1+1 deal on pizzas this weekend 😋,praise,positive,coupon_offers,en,self-checked,capx-2
+Discount applied in cart but final bill shows full price,bug,negative,coupon_offers,en,self-checked,capx-2
+"offer dikhata hai 60% off upto 120, milta sirf 20 rupay",complaint,negative,coupon_offers,hi_en,self-checked,capx-2
+"ऑफर में लिखा था मुफ्त डिलीवरी, फिर भी चार्ज लगा",complaint,negative,coupon_offers,hi,self-checked,capx-2
+"Please give regular customers some offers too, not just new ones",suggestion,neutral,coupon_offers,en,self-checked,capx-2
+"Referral code shared with 3 friends, got nothing",complaint,negative,coupon_offers,en,self-checked,capx-2
+Bank offer with HDFC card did not apply,complaint,negative,coupon_offers,en,self-checked,capx-2
+Membership plan ka free delivery benefit kaam nahi kar raha,complaint,negative,coupon_offers,hi_en,self-checked,capx-2
+"Too many coupons, none of them actually work 🙄",complaint,negative,coupon_offers,en,self-checked,capx-2
+Festival offer was genuinely good this time,praise,positive,coupon_offers,en,self-checked,capx-2
+"कूपन लावल्यावर टोटल वाढला, हे कसं?",question,negative,coupon_offers,mr,self-checked,capx-2
+Pizza was soggy and the cheese was rubbery,complaint,negative,food_quality,en,self-checked,capx-2
+"Dal mein namak bahut zyada tha, kha hi nahi paaye",complaint,negative,food_quality,hi_en,self-checked,capx-2
+पोहे खूप तेलकट होते,complaint,negative,food_quality,mr,self-checked,capx-2
+"Chicken was undercooked, pink inside. Scary.",complaint,negative,food_quality,en,self-checked,capx-2
+"Biryani was amazing, fresh and aromatic",praise,positive,food_quality,en,self-checked,capx-2
+"Container leaked all over my bag, curry everywhere",complaint,negative,food_quality,en,self-checked,capx-2
+Quantity is too less for the price now,complaint,negative,food_quality,en,self-checked,capx-2
+खाना बहुत ठंडा था जबकि डिलीवरी टाइम पर हुई थी,complaint,negative,food_quality,hi,self-checked,capx-2
+Found a small plastic piece in my noodles,complaint,negative,food_quality,en,self-checked,capx-2
+"Sweets were stale, smelled bad",complaint,negative,food_quality,en,self-checked,capx-2
+"Paneer bilkul fresh tha, maza aa gaya",praise,positive,food_quality,hi_en,self-checked,capx-2
+Do restaurants check food temperature before packing?,question,neutral,food_quality,en,self-checked,capx-2
+भाजी शिळी वाटली,complaint,negative,food_quality,mr,self-checked,capx-2
+Fries were limp and cold even though rider came fast,complaint,negative,food_quality,en,self-checked,capx-2
+"Please use better boxes for soups, they always spill",suggestion,neutral,food_quality,en,self-checked,capx-2
+Got veg burger instead of chicken burger,complaint,negative,order_accuracy,en,self-checked,capx-2
+Extra cheese ke paise liye par cheese daala hi nahi,complaint,negative,order_accuracy,hi_en,self-checked,capx-2
+"मागवलेले दोन पराठे, आला एकच",complaint,negative,order_accuracy,mr,self-checked,capx-2
+My drink was missing again,complaint,negative,order_accuracy,en,self-checked,capx-2
+"Ordered no onion no garlic for my mother, it had both",complaint,negative,order_accuracy,en,self-checked,capx-2
+"Wrong name and address label on the bag, almost went to my neighbour",complaint,negative,order_accuracy,en,self-checked,capx-2
+"बिल में चार आइटम, बैग में तीन",complaint,negative,order_accuracy,hi,self-checked,capx-2
+"Got the whole order right, even the special instructions 👌",praise,positive,order_accuracy,en,self-checked,capx-2
+"The chutney and spoon were missing, small thing but annoying",complaint,negative,order_accuracy,en,self-checked,capx-2
+Size was regular instead of large,complaint,negative,order_accuracy,en,self-checked,capx-2
+half order dusre customer ka tha,complaint,negative,order_accuracy,hi_en,self-checked,capx-2
+Sauce packets missing every single time,complaint,negative,order_accuracy,en,self-checked,capx-2
+ऑर्डरमधला गोड पदार्थ आलाच नाही,complaint,negative,order_accuracy,mr,self-checked,capx-2
+Is the restaurant or QuickBite responsible when items are missing?,question,neutral,order_accuracy,en,self-checked,capx-2
+"Ordered for 4 people, got food for 2",complaint,negative,order_accuracy,en,self-checked,capx-2
+Delivery guy shouted at my watchman,complaint,negative,delivery_partner,en,self-checked,capx-2
+"Rider bhaiya ne bahut help ki, building ke andar tak aaye",praise,positive,delivery_partner,hi_en,self-checked,capx-2
+डिलिव्हरी करणारा दादा फोनवर उद्धट बोलला,complaint,negative,delivery_partner,mr,self-checked,capx-2
+"He asked me to come down 4 floors, I have a broken leg",complaint,negative,delivery_partner,en,self-checked,capx-2
+Rider smelled of smoke and so did the food bag,complaint,negative,delivery_partner,en,self-checked,capx-2
+"Very polite rider, wished my son happy birthday 🥹",praise,positive,delivery_partner,en,self-checked,capx-2
+Delivery wale ne parcel gate pe phenk diya,complaint,negative,delivery_partner,hi_en,self-checked,capx-2
+डिलीवरी वाला बहुत बदतमीज़ था,complaint,negative,delivery_partner,hi,self-checked,capx-2
+"Rider rang the bell 10 times at 11pm, woke my baby",complaint,negative,delivery_partner,en,self-checked,capx-2
+Can riders please wear masks when they come to the door?,suggestion,neutral,delivery_partner,en,self-checked,capx-2
+"the rider was riding super rash with my food, saw him from balcony",complaint,negative,delivery_partner,en,self-checked,capx-2
+Rider marked it delivered without ever coming to my building,complaint,negative,delivery_partner,en,self-checked,capx-2
+Rider ne extra 20 rupay maange change ke naam pe,complaint,negative,delivery_partner,hi_en,self-checked,capx-2
+Rider was kind and patient while I found my wallet,praise,positive,delivery_partner,en,self-checked,capx-2
+Is it okay if I tip the rider in cash?,question,neutral,delivery_partner,en,self-checked,capx-2
+Need an option to order for someone else with their phone number,feature_request,neutral,app_features,en,self-checked,capx-2
+Group order feature chahiye office ke liye,feature_request,neutral,app_features,hi_en,self-checked,capx-2
+ॲप मराठीत पण हवं,feature_request,neutral,app_features,mr,self-checked,capx-2
+Please let me hide restaurants I never want to see,feature_request,neutral,app_features,en,self-checked,capx-2
+Would love a healthy tag on dishes,feature_request,neutral,app_features,en,self-checked,capx-2
+Why can't I edit my order within 2 minutes?,question,neutral,app_features,en,self-checked,capx-2
+Add Apple Pay please,feature_request,neutral,app_features,en,self-checked,capx-2
+"The new home layout is confusing, where did my past orders go?",complaint,negative,app_features,en,self-checked,capx-2
+कृपया ऐप में हिंदी भाषा का विकल्प दें,feature_request,neutral,app_features,hi,self-checked,capx-2
+Reorder button is the best thing in this app ❤️,praise,positive,app_features,en,self-checked,capx-2
+Option do na ki delivery instructions save ho jaaye,feature_request,neutral,app_features,hi_en,self-checked,capx-2
+Can you add a spending summary per month?,feature_request,neutral,app_features,en,self-checked,capx-2
+Let me set a default tip amount,feature_request,neutral,app_features,en,self-checked,capx-2
+"Dark theme please, my eyes hurt at night",feature_request,neutral,app_features,en,self-checked,capx-2
+A search filter for open now would save me so much time,feature_request,neutral,app_features,en,self-checked,capx-2
+"Chat bot keeps saying it didn't understand, give me a human",complaint,negative,customer_support,en,self-checked,capx-2
+Customer care pe 40 minute hold pe rakha,complaint,negative,customer_support,hi_en,self-checked,capx-2
+तक्रार केली पण कोणी उत्तर दिलं नाही,complaint,negative,customer_support,mr,self-checked,capx-2
+"Support agent was super helpful, solved it in 2 mins",praise,positive,customer_support,en,self-checked,capx-2
+My complaint ticket was closed without any reply,complaint,negative,customer_support,en,self-checked,capx-2
+हेल्पलाइन नंबर काम ही नहीं करता,complaint,negative,customer_support,hi,self-checked,capx-2
+Support asked me the same questions 3 times,complaint,negative,customer_support,en,self-checked,capx-2
+Is there an email for complaints? The chat is useless,question,negative,customer_support,en,self-checked,capx-2
+"Got a callback within 10 minutes, impressed",praise,positive,customer_support,en,self-checked,capx-2
+"Support ne sirf sorry bola, kuch kiya nahi",complaint,negative,customer_support,hi_en,self-checked,capx-2
+Agent was rude when I asked for an update,complaint,negative,customer_support,en,self-checked,capx-2
+Why is support only in English?,question,negative,customer_support,en,self-checked,capx-2
+"मदत केंद्राने लगेच प्रश्न सोडवला, धन्यवाद",praise,positive,customer_support,mr,self-checked,capx-2
+"Escalated twice, still no response from your team",complaint,negative,customer_support,en,self-checked,capx-2
+Chat support kab tak available hota hai?,question,neutral,customer_support,hi_en,self-checked,capx-2
+hi,uncertain,neutral,uncertain,en,self-checked,capx-2
+Is QuickBite hiring delivery partners in Kolhapur?,question,neutral,uncertain,en,self-checked,capx-2
+Nice app,praise,positive,uncertain,en,self-checked,capx-2
+Kya aap log grocery bhi deliver karte ho?,question,neutral,uncertain,hi_en,self-checked,capx-2
+Testing testing,uncertain,neutral,uncertain,en,self-checked,capx-2
+Happy Diwali QuickBite team 🪔,praise,positive,uncertain,en,self-checked,capx-2
+मला खाते डिलीट करायचे आहे,question,neutral,uncertain,mr,self-checked,capx-2
+How do I change my registered email?,question,neutral,uncertain,en,self-checked,capx-2
+ok,uncertain,neutral,uncertain,en,self-checked,capx-2
+Prices are too high compared to dine-in,complaint,negative,uncertain,en,self-checked,capx-2
+Do you deliver to hospitals?,question,neutral,uncertain,en,self-checked,capx-2
+Love you guys ❤️,praise,positive,uncertain,en,self-checked,capx-2
+Bhai mast hai sab,praise,positive,uncertain,hi_en,self-checked,capx-2
+Will you open in Goa?,question,neutral,uncertain,en,self-checked,capx-2
+कंपनी का ऑफिस कहाँ है?,question,neutral,uncertain,hi,self-checked,capx-2
+"Thinking of switching to another app, nothing specific",complaint,negative,uncertain,en,self-checked,capx-2
+Is this app made in India?,question,neutral,uncertain,en,self-checked,capx-2
+Aaj kuch acha khana suggest karo,question,neutral,uncertain,hi_en,self-checked,capx-2
+Good morning,uncertain,neutral,uncertain,en,self-checked,capx-2
+Restaurant ratings seem fake to me,complaint,negative,uncertain,en,self-checked,capx-2
+tried paying with phonepe three times it says payment failed but my bank shows the amount on hold,bug,negative,payment_failure,en,self-checked,capx-2
+"Dear team, on 12th my card was charged ₹640 but the order never got created. Kindly look into it.",complaint,negative,payment_failure,en,self-checked,capx-2
+"Dusre app pe same card chal jaata hai, yahan hi kyu fail hota hai?",question,negative,payment_failure,hi_en,self-checked,capx-2
+"UPI collect request aayi hi nahi, 5 minute wait kiya",bug,negative,payment_failure,hi_en,self-checked,capx-2
+पेमेंट गेटवे बार-बार एरर दे रहा है,bug,negative,payment_failure,hi,self-checked,capx-2
+pay kartana session expired yeta ani parat pahilyapasun karava lagta,bug,negative,payment_failure,mr,self-checked,capx-2
+"Wallet madhe 200 rupaye hote, payment la vaparlech nahi gele",bug,negative,payment_failure,mr,self-checked,capx-2
+"Not bad at all, payment went through even on slow internet",praise,positive,payment_failure,en,self-checked,capx-2
+"Amount got blocked by the bank twice for the same order, now ₹900 is stuck",complaint,negative,payment_failure,en,self-checked,capx-2
+Payment fail hone ke baad app ne naya order bana diya aur dono baar paise kate,bug,negative,payment_failure,hi_en,self-checked,capx-2
+"बँकेतून पैसे कट झाले, ऑर्डर मात्र दिसत नाही",bug,negative,payment_failure,mr,self-checked,capx-2
+payment ho gaya bolta hai phir something went wrong aata hai order page pe,bug,negative,payment_failure,hi_en,self-checked,capx-2
+Card declined because of a risk check. What risk? I've used this card here for 2 years.,complaint,negative,payment_failure,en,self-checked,capx-2
+"Finally the payment issue is fixed, UPI works in one go now 🙌",praise,positive,payment_failure,en,self-checked,capx-2
+order placed 7.15 delivered 8.30 food was ok but the wait killed me,complaint,negative,late_delivery,en,self-checked,capx-2
+"Bhai 20 min bola tha, 55 min laga, aur rider bol raha tha traffic hai",complaint,negative,late_delivery,hi_en,self-checked,capx-2
+"डिलीवरी में आज भी एक घंटा लगा, यह रोज़ की बात हो गई है",complaint,negative,late_delivery,hi,self-checked,capx-2
+Order out for delivery madhe ek taas atakli hoti,complaint,negative,late_delivery,mr,self-checked,capx-2
+ऑर्डर उशिरा आली म्हणून मुलाचा डबा वेळेत नाही गेला,complaint,negative,late_delivery,mr,self-checked,capx-2
+"The ETA keeps jumping from 10 min to 25 min to 15 min, what is going on?",question,negative,late_delivery,en,self-checked,capx-2
+Delivery was quick once picked up but the restaurant took ages to prepare it,complaint,negative,late_delivery,en,self-checked,capx-2
+"Kudos, the order arrived even before I set the table",praise,positive,late_delivery,en,self-checked,capx-2
+"Mere office mein 1 baje lunch hota hai, order 1:45 pe aaya, kya fayda",complaint,negative,late_delivery,hi_en,self-checked,capx-2
+late late late every single time 😡,complaint,negative,late_delivery,en,self-checked,capx-2
+"दोन तासांनी ऑर्डर आली, तोपर्यंत आम्ही बाहेर जेवून आलो",complaint,negative,late_delivery,mr,self-checked,capx-2
+"Delivery time on the app is a joke, it never matches reality",complaint,negative,late_delivery,en,self-checked,capx-2
+"Thoda late tha but rider ne sorry bola, chalta hai",complaint,neutral,late_delivery,hi_en,self-checked,capx-2
+Why does delivery take longer when I order from just 2 km away?,question,negative,late_delivery,en,self-checked,capx-2
+the app just closes by itself whenever I open the cart page,bug,negative,app_performance,en,self-checked,capx-2
+"App update ke baad login hi nahi ho raha, OTP ke baad white screen",bug,negative,app_performance,hi_en,self-checked,capx-2
+"ऐप बहुत धीरे खुलता है, पाँच मिनट लग जाते हैं",complaint,negative,app_performance,hi,self-checked,capx-2
+"app khup vel loading var rahta, kahi disat nahi",bug,negative,app_performance,mr,self-checked,capx-2
+"ॲप वारंवार बंद पडतं, नवीन अपडेट नंतर",bug,negative,app_performance,mr,self-checked,capx-2
+Map keeps jumping around and the app becomes unresponsive,bug,negative,app_performance,en,self-checked,capx-2
+Not sure if it's my phone but the app lags a lot since Monday,complaint,negative,app_performance,en,self-checked,capx-2
+"Bhai app itna heavy kyu hai, 300 MB?",question,negative,app_performance,hi_en,self-checked,capx-2
+The app works fine on wifi but keeps spinning on mobile data,bug,negative,app_performance,en,self-checked,capx-2
+"Checkout button does nothing when I tap it, have to restart the app",bug,negative,app_performance,en,self-checked,capx-2
+"Earlier the app used to crash daily, now it's stable. Good job.",praise,positive,app_performance,en,self-checked,capx-2
+app me order history open karte hi crash,bug,negative,app_performance,hi_en,self-checked,capx-2
+ऐप हर बार लॉगआउट कर देता है,bug,negative,app_performance,hi,self-checked,capx-2
+Is anyone else facing app freezing issue today?,question,negative,app_performance,en,self-checked,capx-2
+its been 2 weeks no refund no reply nothing,complaint,negative,refund_delay,en,self-checked,capx-2
+"Restaurant ne order cancel kiya, paise abhi tak wapas nahi aaye",complaint,negative,refund_delay,hi_en,self-checked,capx-2
+"रिफंड की स्थिति ऐप में कहीं नहीं दिखती, कब तक मिलेगा?",question,negative,refund_delay,hi,self-checked,capx-2
+"refund wallet madhe ala, bank madhe pahije hota",complaint,negative,refund_delay,mr,self-checked,capx-2
+परतावा फक्त अर्धाच मिळाला,complaint,negative,refund_delay,mr,self-checked,capx-2
+"I was told refund in 5-7 working days, today is day 11",complaint,negative,refund_delay,en,self-checked,capx-2
+"Refund processed same day, super impressed 👏",praise,positive,refund_delay,en,self-checked,capx-2
+"Mujhe refund bank mein chahiye, wallet credit nahi",complaint,negative,refund_delay,hi_en,self-checked,capx-2
+Why was my refund reversed after it was credited?,question,negative,refund_delay,en,self-checked,capx-2
+Refund mila par delivery charge nahi mila,complaint,negative,refund_delay,hi_en,self-checked,capx-2
+"Order never came, I cancelled, and now the refund is under process for 8 days",complaint,negative,refund_delay,en,self-checked,capx-2
+बहुत दिनों बाद आखिरकार पैसे वापस मिले,complaint,negative,refund_delay,hi,self-checked,capx-2
+Thanks for the instant refund when my order got cancelled,praise,positive,refund_delay,en,self-checked,capx-2
+Refund amount ₹0? I paid ₹349!,complaint,negative,refund_delay,en,self-checked,capx-2
+coupon applied successfully then removed itself at payment step,bug,negative,coupon_offers,en,self-checked,capx-2
+"Pehle order ka 50% off dikha raha tha, apply kiya to not eligible aaya",bug,negative,coupon_offers,hi_en,self-checked,capx-2
+ऑफर की शर्तें बहुत उलझी हुई हैं,complaint,negative,coupon_offers,hi,self-checked,capx-2
+cashback kadhi milnar? 10 divas zale,question,negative,coupon_offers,mr,self-checked,capx-2
+कूपन कोड टाकला की invalid येतं,bug,negative,coupon_offers,mr,self-checked,capx-2
+"Best deal of the week, got biryani for half price 🤤",praise,positive,coupon_offers,en,self-checked,capx-2
+Why do I get offers only after I place the order?,question,negative,coupon_offers,en,self-checked,capx-2
+"Super saver deal mein pehle price badhaya phir discount diya, cheating hai",complaint,negative,coupon_offers,hi_en,self-checked,capx-2
+"Gold membership liya tha free delivery ke liye, har baar delivery fee lag rahi hai",complaint,negative,coupon_offers,hi_en,self-checked,capx-2
+"Your flat 100 off needs ₹999 minimum, that's not an offer",complaint,negative,coupon_offers,en,self-checked,capx-2
+Coupon worked on the website but not in the app,bug,negative,coupon_offers,en,self-checked,capx-2
+"Referral bonus finally credited, thanks",praise,positive,coupon_offers,en,self-checked,capx-2
+"हर ऑफर पर नियम लागू लिखा है, पर नियम कहीं नहीं",complaint,negative,coupon_offers,hi,self-checked,capx-2
+"Not a single coupon worked this month, what's the point",complaint,negative,coupon_offers,en,self-checked,capx-2
+the gulab jamun were hard like rubber balls,complaint,negative,food_quality,en,self-checked,capx-2
+"Chole bahut khatte the, lagta hai purane the",complaint,negative,food_quality,hi_en,self-checked,capx-2
+सब्ज़ी में बहुत ज़्यादा तेल था,complaint,negative,food_quality,hi,self-checked,capx-2
+jevan thand hota pan delivery veli ali,complaint,negative,food_quality,mr,self-checked,capx-2
+बिर्याणीमध्ये तांदूळ कच्चा होता,complaint,negative,food_quality,mr,self-checked,capx-2
+Honestly the best butter chicken I've had from an app,praise,positive,food_quality,en,self-checked,capx-2
+Pizza box was crushed and the toppings were stuck to the lid,complaint,negative,food_quality,en,self-checked,capx-2
+Salad was wilted and smelled off,complaint,negative,food_quality,en,self-checked,capx-2
+Portion was decent but the taste was average,complaint,uncertain,food_quality,en,self-checked,capx-2
+"Khana garam aur tasty tha, maza aa gaya",praise,positive,food_quality,hi_en,self-checked,capx-2
+Is the oil reused? My stomach was upset after eating,question,negative,food_quality,en,self-checked,capx-2
+"The cake was not fresh, the cream had gone sour",complaint,negative,food_quality,en,self-checked,capx-2
+Momos were raw from inside,complaint,negative,food_quality,en,self-checked,capx-2
+Food quality has gone down a lot in the last month,complaint,negative,food_quality,en,self-checked,capx-2
+ordered paneer butter masala got dal makhani,complaint,negative,order_accuracy,en,self-checked,capx-2
+"2 coke maange the, 1 aaya",complaint,negative,order_accuracy,hi_en,self-checked,capx-2
+"मैंने जैन खाना माँगा था, उसमें प्याज़ था",complaint,negative,order_accuracy,hi,self-checked,capx-2
+majha order dusrya konacha tari hota,complaint,negative,order_accuracy,mr,self-checked,capx-2
+ऑर्डरमध्ये चटणी नव्हती,complaint,negative,order_accuracy,mr,self-checked,capx-2
+"Ordered medium spicy got super spicy, kids couldn't eat",complaint,negative,order_accuracy,en,self-checked,capx-2
+"Everything was there, even the extra napkins I asked for",praise,positive,order_accuracy,en,self-checked,capx-2
+Combo me fries missing the,complaint,negative,order_accuracy,hi_en,self-checked,capx-2
+Who checks the order before sealing? Third wrong item this month,question,negative,order_accuracy,en,self-checked,capx-2
+The burger came without the patty. Just bread and veggies.,complaint,negative,order_accuracy,en,self-checked,capx-2
+Dessert ki jagah extra roti bhej di,complaint,negative,order_accuracy,hi_en,self-checked,capx-2
+"Order mein spoon nahi tha, haath se khana pada",complaint,negative,order_accuracy,hi_en,self-checked,capx-2
+"Asked for less sugar in my shake, it was extra sweet",complaint,negative,order_accuracy,en,self-checked,capx-2
+"बिल पे 5 आइटम, मिले 4, बाकी का क्या?",question,negative,order_accuracy,hi,self-checked,capx-2
+rider argued with me for asking him to come to the door,complaint,negative,delivery_partner,en,self-checked,capx-2
+"Delivery wale bhaiya bahut ache the, baarish mein bhi time pe aaye",praise,positive,delivery_partner,hi_en,self-checked,capx-2
+डिलीवरी बॉय ने गाली दी जब मैंने चेंज माँगा,complaint,negative,delivery_partner,hi,self-checked,capx-2
+"rider ne parcel phekla, sagla sandla",complaint,negative,delivery_partner,mr,self-checked,capx-2
+डिलिव्हरी बॉय खूप नम्र होता,praise,positive,delivery_partner,mr,self-checked,capx-2
+Rider was on a call the whole time and didn't even check the order number,complaint,negative,delivery_partner,en,self-checked,capx-2
+Rider ne OTP poocha hi nahi aur kisi aur ko de diya,complaint,negative,delivery_partner,hi_en,self-checked,capx-2
+Delivery guy left without giving the drinks that were in his bag,complaint,negative,delivery_partner,en,self-checked,capx-2
+Rider ne mask nahi pehna tha aur khaans raha tha,complaint,negative,delivery_partner,hi_en,self-checked,capx-2
+The rider called 6 times in 2 minutes while I was coming down,complaint,negative,delivery_partner,en,self-checked,capx-2
+Kudos to the rider who returned my extra cash,praise,positive,delivery_partner,en,self-checked,capx-2
+Why do riders always ask for a 5 star rating at the door?,question,negative,delivery_partner,en,self-checked,capx-2
+रायडर दारात न येता खालीच थांबला,complaint,negative,delivery_partner,mr,self-checked,capx-2
+Rider was polite but kept the food bag on the dirty floor,complaint,uncertain,delivery_partner,en,self-checked,capx-2
+Is there a priority delivery option for urgent orders?,question,neutral,app_features,en,self-checked,capx-2
+Please show which coupon gives the best saving automatically,feature_request,neutral,app_features,en,self-checked,capx-2
+Can I request a female delivery partner at night?,question,neutral,app_features,en,self-checked,capx-2
+favorite dishes save karne ka option chahiye,feature_request,neutral,app_features,hi_en,self-checked,capx-2
+ऐप में आवाज़ से ऑर्डर करने का विकल्प होना चाहिए,feature_request,neutral,app_features,hi,self-checked,capx-2
+order history madhe search pahije,feature_request,neutral,app_features,mr,self-checked,capx-2
+ॲपमध्ये अक्षर मोठं करण्याचा पर्याय द्या,feature_request,neutral,app_features,mr,self-checked,capx-2
+The new bottom menu is much easier to use,praise,positive,app_features,en,self-checked,capx-2
+"Bring back the old home screen, this one is cluttered",complaint,negative,app_features,en,self-checked,capx-2
+Need a way to share my cart with family,feature_request,neutral,app_features,en,self-checked,capx-2
+Bill split karne ka option kab aayega?,question,neutral,app_features,hi_en,self-checked,capx-2
+I want to see nutrition info before ordering,feature_request,neutral,app_features,en,self-checked,capx-2
+A subscription for daily tiffin would be awesome,feature_request,neutral,app_features,en,self-checked,capx-2
+Why can't I add a note for the restaurant anymore?,question,negative,app_features,en,self-checked,capx-2
+support chat ended automatically while i was typing,complaint,negative,customer_support,en,self-checked,capx-2
+Customer care wale ne phone kaat diya beech mein,complaint,negative,customer_support,hi_en,self-checked,capx-2
+सहायता टीम ने मेरी समस्या दो मिनट में हल कर दी,praise,positive,customer_support,hi,self-checked,capx-2
+"support la mail kela, 3 divas uttar nahi",complaint,negative,customer_support,mr,self-checked,capx-2
+कस्टमर केअरचा नंबरच सापडत नाही,complaint,negative,customer_support,mr,self-checked,capx-2
+The bot asks me to rate the chat before solving anything,complaint,negative,customer_support,en,self-checked,capx-2
+Agent was empathetic and even gave a voucher for the trouble,praise,positive,customer_support,en,self-checked,capx-2
+Why does support close my complaint as resolved when nothing is resolved?,question,negative,customer_support,en,self-checked,capx-2
+"Support se baat karke achha laga, bahut polite the",praise,positive,customer_support,hi_en,self-checked,capx-2
+"No Hindi support on chat, my parents can't use it",complaint,negative,customer_support,en,self-checked,capx-2
+Waited on hold for 25 minutes then the call dropped,complaint,negative,customer_support,en,self-checked,capx-2
+Chat agent copy-pasted the same reply three times,complaint,negative,customer_support,en,self-checked,capx-2
+शिकायत दर्ज करने के बाद कोई फॉलो-अप नहीं आया,complaint,negative,customer_support,hi,self-checked,capx-2
+"Support helped me get my lost order sorted quickly, thanks",praise,positive,customer_support,en,self-checked,capx-2
+Why is there a convenience fee on UPI payments?,question,negative,uncertain,en,self-checked,capx-2
+hello?,uncertain,neutral,uncertain,en,self-checked,capx-2
+Mast app hai yaar,praise,positive,uncertain,hi_en,self-checked,capx-2
+Do you have a job opening for freshers?,question,neutral,uncertain,en,self-checked,capx-2
+आपकी सेवा अच्छी है,praise,positive,uncertain,hi,self-checked,capx-2
+Satara la service kadhi suru honar?,question,neutral,uncertain,mr,self-checked,capx-2
+"Too expensive now, I'll cook at home",complaint,negative,uncertain,en,self-checked,capx-2
+kya hal hai,uncertain,neutral,uncertain,hi_en,self-checked,capx-2
+Just downloaded the app,uncertain,neutral,uncertain,en,self-checked,capx-2
+छान आहे,praise,positive,uncertain,mr,self-checked,capx-2
+How do I become a restaurant partner?,question,neutral,uncertain,en,self-checked,capx-2
+Your ads are everywhere on Instagram lol,uncertain,neutral,uncertain,en,self-checked,capx-2
+Delete my data please,uncertain,neutral,uncertain,en,self-checked,capx-2
+आज क्या स्पेशल है?,question,neutral,uncertain,hi,self-checked,capx-2
+Thanks,praise,positive,uncertain,en,self-checked,capx-2
+Mujhe kuch nahi kehna bas rating de raha hu,uncertain,neutral,uncertain,hi_en,self-checked,capx-2
+Will you sponsor our college fest?,question,neutral,uncertain,en,self-checked,capx-2
+Bad,uncertain,negative,uncertain,en,self-checked,capx-2
+Uninstalling. Bye.,complaint,negative,uncertain,en,self-checked,capx-2
