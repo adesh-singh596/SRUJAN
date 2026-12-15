@@ -11,7 +11,8 @@ If intelligence/analyze.py does not exist yet, every test here is SKIPPED (not f
 
 These tests check the CONTRACT and basic honesty. They do not measure accuracy: that is
 intelligence/evaluate.py on sample_data/labelled.csv.
-(Known issue: every labelled.csv text also appears in demo_feedback.csv, so those numbers are in-sample. See docs/OPEN_QUESTIONS_FOR_LEAD.md.)
+labelled.csv is B's TRAINING set for the sentiment model, so numbers on it are in-sample. The honest numbers come from
+sample_data/labelled_holdout.csv (171 rows that were never used for training or tuning).
 """
 import socket
 import statistics
@@ -167,3 +168,23 @@ def test_sanity_floor_on_the_labelled_set(labelled):
     # the answers must not all be the same
     assert len({p["theme"] for p in preds}) >= 5
     assert statistics.pstdev([p["confidence"] for p in preds]) > 0, "confidence never changes"
+
+
+@pytest.fixture(scope="module")
+def heldout():
+    return pd.read_csv(SAMPLE_DIR / "labelled_holdout.csv", dtype=str, keep_default_na=False)
+
+
+def test_sanity_floor_on_the_held_out_set(heldout):
+    """
+    The honest check. The floors are low on purpose (they only catch a broken analyzer), the real numbers
+    come from:  python intelligence/evaluate.py --holdout
+    Measured on 15 December 2026 after the human review: theme 54% (86% when it commits), category 41.5%, sentiment 47%.
+    """
+    preds = [analyze(t) for t in heldout["text"]]
+    n = len(heldout)
+    theme_acc = sum(p["theme"] == g for p, g in zip(preds, heldout["true_theme"])) / n
+    assert theme_acc >= 0.45, f"theme accuracy on unseen rows {theme_acc:.0%}"
+    committed = [(p, g) for p, g in zip(preds, heldout["true_theme"]) if p["theme"] != "uncertain"]
+    assert len(committed) >= 0.4 * n, "the analyzer answers 'uncertain' for almost everything"
+    assert sum(p["theme"] == g for p, g in committed) / len(committed) >= 0.8, "when it commits to a theme it should be right"

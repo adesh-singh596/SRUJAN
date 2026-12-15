@@ -115,15 +115,42 @@ def test_unparseable_date_is_never_silently_dropped(api, bad_date):
         assert any("date" in e["reason"].lower() or "created_at" in e["reason"].lower() for e in report["errors"]), report["errors"]
 
 
-@pytest.mark.parametrize("date", ["17 Nov 2026", "Nov 17, 2026", "2026/11/17", "17/11/2026", "17-11-2026 14:30"])
-def test_common_date_formats_are_accepted(api, date):
+@pytest.mark.parametrize("date", ["17/11/2026", "17-11-2026", "17.11.2026", "2026-11-17"])
+def test_documented_date_formats_are_accepted_day_first(api, date):
+    """Contract v2: ISO (YYYY-MM-DD) and day-first D/M/YYYY with / - . separators."""
     tag = new_tag()
-    rows = good_rows(tag, n=1, date=date)
-    r = api.upload_csv(make_csv(rows))
+    r = api.upload_csv(make_csv(good_rows(tag, n=1, date=date)))
     assert r.status_code == 200, r.text
     assert r.json()["saved"] == 1, f"date format '{date}' should be understood: {r.json()}"
     _, items = list_all(api, source=f"qa_{tag}")
     assert items[0]["created_at"].startswith("2026-11-17"), items[0]["created_at"]
+
+
+def test_ambiguous_slash_date_is_read_day_first(api):
+    """03/04/2026 means 3 April in India (the old parser said 4 March)."""
+    tag = new_tag()
+    api.upload_csv(make_csv(good_rows(tag, n=1, date="03/04/2026")))
+    _, items = list_all(api, source=f"qa_{tag}")
+    assert items[0]["created_at"].startswith("2026-04-03"), items[0]["created_at"]
+
+
+@pytest.mark.parametrize("date", ["17 Nov 2026", "Nov 17, 2026", "2026/11/17"])
+def test_other_date_formats_fail_the_row_with_the_documented_reason(api, date):
+    """Contract v2: anything else fails the row (never silently guessed) with a clear reason."""
+    tag = new_tag()
+    r = api.upload_csv(make_csv(good_rows(tag, n=1, date=date)))
+    report = r.json()
+    assert (report["saved"], report["failed"]) == (0, 1), report
+    assert "date not recognised" in report["errors"][0]["reason"], report["errors"]
+
+
+@pytest.mark.xfail(strict=False, reason=(
+    "FINDING for A (see docs/OPEN_QUESTIONS_FOR_LEAD.md item 9): a day-first date followed by a time, as spreadsheet "
+    "exports write it ('17-11-2026 14:30'), is rejected, but the same date without the time is accepted."))
+def test_day_first_date_with_a_time_is_accepted(api):
+    tag = new_tag()
+    r = api.upload_csv(make_csv(good_rows(tag, n=1, date="17-11-2026 14:30")))
+    assert r.json()["saved"] == 1, r.json()
 
 
 @pytest.mark.parametrize("iso, expected_day", [("2026-03-10T10:00:00Z", "2026-03-10"), ("2026-11-08T18:30:00Z", "2026-11-08"),

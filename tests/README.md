@@ -34,9 +34,11 @@ The API tests are black-box: they only use HTTP, never import `backend/` code.
 
 ## Expected result on `main` (10 December 2026)
 
-Everything passes. Two **expected failures** (`xfail`) are real findings, not test bugs:
-the sarcasm line B must fix, and the labelled set that is not held out. See `docs/OPEN_QUESTIONS_FOR_LEAD.md`.
+Everything passes (216 passed, 2 xfailed with the backend running, on `main` commit `5fa949c`). The two **expected failures** (`xfail`) are real findings, not test bugs:
+the sarcasm line B must fix, and a day-first date with a time (`17-11-2026 14:30`) that the importer rejects. See `docs/OPEN_QUESTIONS_FOR_LEAD.md`.
 When one gets fixed pytest shows `XPASS`: remove its `xfail` mark.
+
+The tests also guard the data: `test_demo_files_can_be_regenerated_exactly` fails if a file in `sample_data/` was edited by hand instead of through `generate_data.py`.
 
 ## Suggested lines for the root README (lead owns it)
 
