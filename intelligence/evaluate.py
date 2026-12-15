@@ -14,6 +14,7 @@ if str(_PROJECT_ROOT) not in sys.path:
 from intelligence.analyze import analyze
 
 _DEFAULT_CSV_PATH = _PROJECT_ROOT / "sample_data" / "labelled.csv"
+_HOLDOUT_CSV_PATH = _PROJECT_ROOT / "sample_data" / "labelled_holdout.csv"
 _REQUIRED_COLUMNS = ("text", "true_category", "true_sentiment", "true_theme")
 _TASKS = (
     ("category", "true_category"),
@@ -89,6 +90,7 @@ def load_labelled_rows(csv_path: Path) -> tuple[list[dict[str, str]], int] | Non
                         "true_category": (raw_row.get("true_category") or "").strip(),
                         "true_sentiment": (raw_row.get("true_sentiment") or "").strip(),
                         "true_theme": (raw_row.get("true_theme") or "").strip(),
+                        "reviewed": (raw_row.get("reviewed") or "").strip(),
                     }
                 )
     except (OSError, UnicodeError, csv.Error) as exc:
@@ -352,6 +354,43 @@ def print_weakest_classes_section(task_metrics: dict[str, list[dict]]) -> None:
     print()
 
 
+def print_holdout_summary(rows: list[dict[str, str]], records: list[dict[str, str]]) -> None:
+    """Print holdout accuracy summary, uncertain counts, and unreviewed warning."""
+    total = len(records)
+    unreviewed = sum(1 for r in rows if r.get("reviewed", "").lower() == "no")
+
+    print("=" * 78)
+    print("HOLDOUT SUMMARY")
+    print("=" * 78)
+    if unreviewed > 0:
+        print(
+            f"WARNING: {unreviewed} of {len(rows)} row(s) still have reviewed = \"no\" "
+            "(draft labels; review before treating as final)."
+        )
+
+    for task_name, true_col in _TASKS:
+        pred_col = f"pred_{task_name}"
+        correct = sum(1 for r in records if r[true_col] == r[pred_col])
+        uncertain = sum(1 for r in records if r[pred_col] == "uncertain")
+        acc_pct = (correct / total * 100.0) if total > 0 else 0.0
+        print(
+            f"{task_name.capitalize():<10} accuracy: {acc_pct:5.1f}% ({correct}/{total}) | "
+            f"predicted uncertain: {uncertain}"
+        )
+
+    any_uncertain = sum(
+        1
+        for r in records
+        if (
+            r["pred_category"] == "uncertain"
+            or r["pred_sentiment"] == "uncertain"
+            or r["pred_theme"] == "uncertain"
+        )
+    )
+    print(f"Rows with any field predicted uncertain: {any_uncertain}/{total}")
+    print()
+
+
 def main() -> int:
     """Parse arguments, run evaluation, and print the full accuracy report."""
     # Ensure UTF-8 printing works reliably on Windows terminals.
@@ -359,10 +398,14 @@ def main() -> int:
         sys.stdout.reconfigure(encoding="utf-8", errors="replace")
 
     if len(sys.argv) > 2:
-        print("Usage: python intelligence/evaluate.py [path/to/labelled.csv]")
+        print("Usage: python intelligence/evaluate.py [--holdout | path/to/labelled.csv]")
         return 1
 
-    csv_path = Path(sys.argv[1]) if len(sys.argv) == 2 else _DEFAULT_CSV_PATH
+    holdout_mode = len(sys.argv) == 2 and sys.argv[1] == "--holdout"
+    if holdout_mode:
+        csv_path = _HOLDOUT_CSV_PATH
+    else:
+        csv_path = Path(sys.argv[1]) if len(sys.argv) == 2 else _DEFAULT_CSV_PATH
 
     loaded = load_labelled_rows(csv_path)
     if loaded is None:
@@ -409,6 +452,9 @@ def main() -> int:
 
     print_language_group_section(records)
     print_weakest_classes_section(task_metrics)
+
+    if holdout_mode:
+        print_holdout_summary(rows, records)
 
     print(f"Average analysis time per row: {avg_ms:.3f} ms")
     print(

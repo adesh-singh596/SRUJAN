@@ -2,6 +2,7 @@ from datetime import datetime, timezone
 import logging
 import math
 from pathlib import Path
+import re
 import sys
 
 from dateutil import parser as date_parser
@@ -131,18 +132,36 @@ def _to_utc(dt: datetime) -> datetime:
     return dt.astimezone(timezone.utc)
 
 
+_DATE_PARSE_ERROR = "date not recognised (use YYYY-MM-DD or DD/MM/YYYY)"
+_ISO_PREFIX_RE = re.compile(r"^\d{4}-\d{2}-\d{2}(?:$|[T ])")
+_DMY_DATE_RE = re.compile(r"^(\d{1,2})([/\-.])(\d{1,2})\2(\d{4})$")
+
+
 def parse_created_at(raw_value: str, default_dt: datetime) -> datetime:
-    """Parse a date string into UTC datetime, or return default_dt if blank."""
+    """Parse ISO YYYY-MM-DD/datetime or day-first D/M/YYYY into UTC datetime."""
     cleaned = raw_value.strip()
     if not cleaned:
         return default_dt
 
-    try:
-        parsed = date_parser.parse(cleaned)
-    except (ValueError, OverflowError) as exc:
-        raise ValueError(f"Invalid created_at date: {cleaned}") from exc
+    if _ISO_PREFIX_RE.match(cleaned):
+        try:
+            parsed = datetime.fromisoformat(cleaned)
+        except ValueError as exc:
+            raise ValueError(_DATE_PARSE_ERROR) from exc
+        return _to_utc(parsed)
 
-    return _to_utc(parsed)
+    dmy_match = _DMY_DATE_RE.match(cleaned)
+    if dmy_match:
+        day = int(dmy_match.group(1))
+        month = int(dmy_match.group(3))
+        year = int(dmy_match.group(4))
+        try:
+            parsed = datetime(year, month, day, tzinfo=timezone.utc)
+        except ValueError as exc:
+            raise ValueError(_DATE_PARSE_ERROR) from exc
+        return parsed
+
+    raise ValueError(_DATE_PARSE_ERROR)
 
 
 def process_and_save_feedback(
