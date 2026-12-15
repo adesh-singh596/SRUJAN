@@ -1,0 +1,171 @@
+/*
+ * QuickBite Feedback Ledger — Design System Tokens
+ *
+ * Palette (6 core named colours):
+ *   Paper Canvas   #FBFBF9  — daylight reading surface for projector legibility
+ *   Stone Surface  #F1F2EE  — subtle inset surface for panels, tables, skeletons
+ *   Slate Ink      #182026  — primary text ink (high contrast on Paper Canvas)
+ *   Tomato Crimson #B42318  — QuickBite primary brand and action accent
+ *   Verified Teal  #0F5E66  — official imported feedback & verified signals
+ *   Ledger Amber   #9A5B00  — employee-reported (unverified) dashed ledger cue
+ */
+
+:root {
+  /* Core surfaces and inks */
+  --color-bg: #FBFBF9;
+  --color-surface: #FFFFFF;
+  --color-surface-muted: #F1F2EE;
+  --color-text: #182026;
+  --color-text-muted: #4E5964;
+  --color-border: #D8DCD6;
+  --color-border-strong: #9AA3AC;
+
+  /* Brand and primary action */
+  --color-primary: #B42318;
+  --color-primary-hover: #911B12;
+  --color-primary-ink: #FFFFFF;
+  --color-primary-soft: #FDECEB;
+
+  /* Trust origin tokens (official vs. employee_reported) */
+  --trust-official-bg: #E7F3F4;
+  --trust-official-fg: #0F5E66;
+  --trust-official-border: #0F5E66;
+
+  --trust-informal-bg: #FDF5E6;
+  --trust-informal-fg: #7A4700;
+  --trust-informal-border: #9A5B00;
+
+  /* Sentiment tokens */
+  --sentiment-positive-bg: #E8F5EE;
+  --sentiment-positive-fg: #145A32;
+  --sentiment-positive-border: #2E7D52;
+
+  --sentiment-neutral-bg: #EEF1F3;
+  --sentiment-neutral-fg: #3B4650;
+  --sentiment-neutral-border: #8B96A0;
+
+  --sentiment-negative-bg: #FDECEB;
+  --sentiment-negative-fg: #911B12;
+  --sentiment-negative-border: #C63B30;
+
+  --sentiment-uncertain-bg: #F2EFF7;
+  --sentiment-uncertain-fg: #4D3878;
+  --sentiment-uncertain-border: #7C65AD;
+
+  /* Strong signal accent (independent_reporters >= 3) */
+  --signal-strong-bg: #0F5E66;
+  --signal-strong-fg: #FFFFFF;
+  --signal-strong-border: #0B464C;
+
+  /* Status tokens */
+  --status-ok: #1B7A43;
+  --status-warn: #9A5B00;
+  --status-error: #B42318;
+  --status-error-bg: #FDECEB;
+  --status-offline: #6B7580;
+
+  /* Typography */
+  --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-mono: ui-monospace, "Cascadia Mono", "Consolas", "SFMono-Regular", monospace;
+
+  --text-xs: 0.75rem;
+  --text-sm: 0.875rem;
+  --text-base: 1rem;
+  --text-lg: 1.125rem;
+  --text-xl: 1.375rem;
+  --text-2xl: 1.875rem;
+  --text-3xl: 2.25rem;
+
+  --leading-tight: 1.25;
+  --leading-normal: 1.55;
+
+  /* Spacing scale */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.25rem;
+  --space-6: 1.5rem;
+  --space-8: 2rem;
+  --space-10: 2.5rem;
+  --space-12: 3rem;
+
+  /* Radii (crisp, ledger-like corners) */
+  --radius-sm: 3px;
+  --radius-md: 6px;
+  --radius-lg: 8px;
+  --radius-pill: 999px;
+
+  /* Layout and focus */
+  --max-width: 70rem;
+  --header-height: 3.75rem;
+  --focus-ring: 0 0 0 3px rgba(180, 35, 24, 0.28);
+  --focus-outline: 2px solid #B42318;
+  --color-backdrop: rgba(24, 32, 38, 0.45);
+  --transition-fast: 120ms ease;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --color-bg: #14181B;
+    --color-surface: #1B2126;
+    --color-surface-muted: #222930;
+    --color-text: #F2F4F6;
+    --color-text-muted: #B2BCC6;
+    --color-border: #323C45;
+    --color-border-strong: #53616E;
+
+    --color-primary: #E05246;
+    --color-primary-hover: #EE6C61;
+    --color-primary-ink: #14181B;
+    --color-primary-soft: #381C1A;
+
+    --trust-official-bg: #122E31;
+    --trust-official-fg: #6CD0DA;
+    --trust-official-border: #48A8B2;
+
+    --trust-informal-bg: #332612;
+    --trust-informal-fg: #F2BD66;
+    --trust-informal-border: #D99B38;
+
+    --sentiment-positive-bg: #142D20;
+    --sentiment-positive-fg: #72D59B;
+    --sentiment-positive-border: #3E9D67;
+
+    --sentiment-neutral-bg: #222930;
+    --sentiment-neutral-fg: #C5CDD5;
+    --sentiment-neutral-border: #667380;
+
+    --sentiment-negative-bg: #381C1A;
+    --sentiment-negative-fg: #F58F87;
+    --sentiment-negative-border: #D45D53;
+
+    --sentiment-uncertain-bg: #272038;
+    --sentiment-uncertain-fg: #C7B8EA;
+    --sentiment-uncertain-border: #8B76BF;
+
+    --signal-strong-bg: #1B7E88;
+    --signal-strong-fg: #FFFFFF;
+    --signal-strong-border: #48A8B2;
+
+    --status-ok: #50C882;
+    --status-warn: #F2BD66;
+    --status-error: #F58F87;
+    --status-error-bg: #381C1A;
+    --status-offline: #8D99A6;
+
+    --focus-ring: 0 0 0 3px rgba(224, 82, 70, 0.35);
+    --focus-outline: 2px solid #E05246;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
