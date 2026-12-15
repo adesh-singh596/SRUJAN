@@ -1,12 +1,41 @@
 ﻿text,created_at,source,customer,product_area,source_record_id
-"Payment failed on UPI again, order was not placed",2026-12-02,support_ticket,C-2001,payments,T-9001
-Delivery arrived 50 minutes late during the rain,2026-12-02,support_ticket,C-2002,delivery,T-9002
-Coupon FEAST50 not applying on orders above 500,2026-12-01,app_review,,offers,AR-9003
-ऐप क्रैश हो रहा है जब मैं कार्ट खोलता हूं,2026-12-01,app_review,,app,AR-9004
-"Refund abhi tak nahi aaya, 12 din ho gaye",2026-12-01,support_ticket,C-2005,refunds,T-9005
-"Payment failed on UPI again, order was not placed",2026-12-02,support_ticket,C-2001,payments,T-9001
-,2026-12-02,survey,C-2007,,SV-9007
-Food was cold and the packaging leaked,not-a-date,survey,C-2008,restaurants,SV-9008
-Support chatbot keeps repeating the same options,yesterday,app_review,,support,AR-9009
-   Rider was rude and refused to come to the door   ,2026-12-01,support_ticket,C-2010,delivery,T-9010
-"Wrong order delivered, mine had no onion",2026-12-02,support_ticket,C-2011,orders,T-9011
+@QuickBite The delivery boy asked me to come down to the main road to collect it,2026-12-02,social_post,C-1136,delivery,SP-9023
+@QuickBite The checkout shows a blank white screen for a few seconds and then the app shuts down,2026-12-01,social_post,C-1046,app,SP-9032
+Order #QB44754: Since the last update the app crashes again and again. Very disappointed.,2026-12-01,support_ticket,C-1097,app,T-9015
+I wish I could split the bill with friends inside the app. Very disappointed.,2026-12-01,support_ticket,C-1105,app,T-9021
+My UPI payment of ₹499 failed but the money was still debited from my account,2026-12-01,app_review,C-1012,payments,AR-9017
+Please show an expected reply time when we raise a ticket,2026-12-01,app_review,C-1005,support,AR-9013
+Refund ka message aaya par bank account mein kuch nahi dikha. jaldi solve karo,2026-12-01,survey,C-1050,refunds,SV-9004
+UPI se payment fail ho gaya lekin ₹449 account se kat gaye. please dekho,2026-12-01,support_ticket,C-1076,payments,T-9029
+डार्क मोड चाहिए कृपया,2026-12-02,app_review,C-1084,app,AR-9005
+  The support chatbot keeps repeating the same options and never connects me to a human agent   ,2026-12-01,survey,C-1146,support,SV-9020
+जेवण थंड आले आणि चवही चांगली नव्हती,2026-12-01,survey,C-1122,restaurants,SV-9010
+"Still waiting for my money back after the Spice Route order was cancelled, it has been 8 days",2026-11-30,app_review,C-1092,refunds,AR-9001
+"1 star: Order yayla 40 minute jast lagle, kahi sangitle nahi",2026-12-01,app_review,C-1081,delivery,AR-9028
+Order #QB49047: The sauce packets and cutlery were missing again from my Tandoor Tales order,2026-12-01,support_ticket,C-1119,orders,T-9003
+"Chaat Street biryani was stale and had no taste, never ordering again. Happened again today.",2026-11-30,support_ticket,C-1095,restaurants,T-9011
+Delivery partner was very rude to me today,not-a-date,support_ticket,C-1044,delivery,T-9104
+"order #qb46506: card baar baar decline ho raha hai, bank bol raha hai usse koi problem nahi. jaldi solve karo",2026-12-02,support_ticket,C-1014,payments,T-9030
+जेवण थंड आले आणि चवही चांगली नव्हती,2026-12-01,survey,C-1122,restaurants,SV-9010
+  I was transferred between three agents and had to explain the problem each time   ,2026-12-02,support_ticket,C-1121,support,T-9019
+"Order #QB43516: Galat item aa gaya order mein, paisa waste",2026-12-01,support_ticket,C-1009,orders,T-9016
+  @QuickBite App mein Hindi aur Marathi language ka option kab aayega? please dekho   ,2026-12-01,social_post,C-1130,app,SP-9002
+"Order arrived ten minutes before the promised time, great job",2026-11-30,app_review,C-1138,delivery,AR-9025
+Please add a clear list of active coupons so we do not have  to guess the codes,2026-11-30,survey,C-1115,offers,SV-9008
+Order #QB45391: The delivery partner cancelled after I waited 40 minutes and then marked it as delivered. Please look into this.,2026-12-02,support_ticket,C-1143,delivery,T-9009
+Order #QB48365: Rider left the bag at the gate without informing me,2026-12-01,support_ticket,C-1098,delivery,T-9027
+"Chatbot sirf same options dikhata hai, kisi insaan se baat karni hai",2026-12-01,support_ticket,C-1039,support,T-9007
+"Order 90 minute late aaya, khana bhi thanda ho gaya tha. please dekho 🙄",2026-12-01,social_post,C-1100,delivery,SP-9018
+   ,2026-12-01,app_review,,app,AR-9102
+"  Support said the refund will take 2 days, now it is day 8   ",2026-12-02,support_ticket,C-1033,refunds,T-9022
+हेल्पलाइन पर घंटों इंतज़ार  करना पड़ा,2026-12-02,survey,C-1137,support,SV-9006
+1 star: Portion size of the biryani has shrunk a lot compared to last month,2026-12-01,app_review,C-1133,restaurants,AR-9031
+,2026-12-02,survey,C-1031,,SV-9103
+"@QuickBite Asked for a call back three times, still waiting. Happened again today. #QuickBite",2026-11-30,social_post,C-1095,support,SP-9014
+"My order was incomplete, they forgot the veg burger",2026-12-02,app_review,C-1013,orders,AR-9033
+"  Support said the refund will take 2 days, now it is day 8   ",2026-12-02,support_ticket,C-1033,refunds,T-9022
+"Order #QB41873: Customer care did not help at all, my tciket is still open",2026-12-02,support_ticket,C-1028,support,T-9026
+"Refund still not received, please help",yesterday,app_review,C-1052,refunds,AR-9105
+"App is smooth again after the update, thank you. Keep it up!",2026-12-01,app_review,C-1078,app,AR-9024
+,2026-12-01,support_ticket,C-1020,payments,T-9101
+"App crashes as soon as I open it, had to reinstall",2026-12-02,support_ticket,C-1046,app,T-9012
