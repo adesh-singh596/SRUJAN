@@ -44,17 +44,25 @@ export function render(container) {
   };
 
   const root = el("section", { className: "import-view", "aria-labelledby": "import-heading" });
+  const topSlot = el("div", {});
+  const liveSlot = el("div", {
+    id: "import-live-region",
+    "aria-live": "polite",
+    "aria-atomic": "false",
+  });
+  root.appendChild(buildHeader());
+  root.appendChild(topSlot);
+  root.appendChild(buildHintBox());
+  root.appendChild(liveSlot);
   container.appendChild(root);
 
   function rerender(focusTargetId = null) {
-    clear(root);
+    clear(topSlot);
+    topSlot.appendChild(buildUploadPanel(state, handlers));
 
-    root.appendChild(buildHeader());
-    root.appendChild(buildUploadPanel(state, handlers));
-    root.appendChild(buildHintBox());
-
+    clear(liveSlot);
     if (state.uploading) {
-      root.appendChild(
+      liveSlot.appendChild(
         createLoadingSkeleton({
           label: "Importing CSV file and checking rows",
           lines: 4,
@@ -62,16 +70,12 @@ export function render(container) {
           className: "import-result-space",
         })
       );
-    }
-
-    if (state.apiError) {
-      root.appendChild(buildApiErrorBox(state, handlers));
-    }
-
-    if (state.result) {
-      root.appendChild(buildReportSection(state.result, handlers));
-    } else if (!state.apiError && !state.uploading) {
-      root.appendChild(buildEmptyReportNote());
+    } else if (state.apiError) {
+      liveSlot.appendChild(buildApiErrorBox(state, handlers));
+    } else if (state.result) {
+      liveSlot.appendChild(buildReportSection(state.result, handlers));
+    } else {
+      liveSlot.appendChild(buildEmptyReportNote());
     }
 
     if (focusTargetId) {
@@ -202,6 +206,8 @@ function buildUploadPanel(state, handlers) {
     className: "sr-only",
     type: "file",
     accept: ".csv,text/csv",
+    "aria-label": "Choose a CSV file",
+    "aria-describedby": "import-dropzone-help",
     disabled: state.uploading,
     onChange: (event) => {
       handlers.onFileChosen(event.target.files);
@@ -274,7 +280,7 @@ function buildUploadPanel(state, handlers) {
     [
       fileInput,
       el("p", { className: "import-dropzone-title" }, "Drag and drop a .csv file here"),
-      el("p", { className: "field-hint import-dropzone-sub" }, "or select one from your computer (UTF-8, up to 5 MB)."),
+      el("p", { id: "import-dropzone-help", className: "field-hint import-dropzone-sub" }, "or select one from your computer (UTF-8, up to 5 MB)."),
       triggerLabel,
     ]
   );

@@ -12,12 +12,15 @@ import {
   openConfirmDialog,
   showToast,
 } from "./ui.js";
-import { render as renderCapture } from "./views/capture.js";
-import { render as renderExplorer } from "./views/explorer.js";
-import { render as renderHome } from "./views/home.js";
-import { render as renderImport } from "./views/import.js";
-import { render as renderThemes } from "./views/themes.js";
-import { render as renderWalkthrough } from "./views/walkthrough.js";
+
+const VIEW_LOADERS = {
+  home: () => import("./views/home.js"),
+  capture: () => import("./views/capture.js"),
+  import: () => import("./views/import.js"),
+  themes: () => import("./views/themes.js"),
+  records: () => import("./views/explorer.js"),
+  walkthrough: () => import("./views/walkthrough.js"),
+};
 
 const HEALTH_CHECK_INTERVAL_MS = 15000;
 
@@ -45,6 +48,7 @@ const appState = {
   healthCheckInFlight: false,
   hasCompletedInitialCheck: false,
   healthTimerId: null,
+  navOpen: false,
 };
 
 function parseHash() {
@@ -63,16 +67,16 @@ function parseHash() {
 
 function resolveRoute(path, query) {
   if (path === "/") {
-    return { render: renderHome, params: { query } };
+    return { loader: VIEW_LOADERS.home, params: { query } };
   }
   if (path === "/capture") {
-    return { render: renderCapture, params: { mode: "capture", query } };
+    return { loader: VIEW_LOADERS.capture, params: { mode: "capture", query } };
   }
   if (path === "/import") {
-    return { render: renderImport, params: { query } };
+    return { loader: VIEW_LOADERS.import, params: { query } };
   }
   if (path === "/themes") {
-    return { render: renderThemes, params: { query } };
+    return { loader: VIEW_LOADERS.themes, params: { query } };
   }
   if (path.startsWith("/themes/")) {
     const rawTheme = path.slice("/themes/".length);
@@ -83,15 +87,15 @@ function resolveRoute(path, query) {
       return null;
     }
     return {
-      render: renderThemes,
+      loader: VIEW_LOADERS.themes,
       params: { theme, query },
     };
   }
   if (path === "/records") {
-    return { render: renderExplorer, params: { query } };
+    return { loader: VIEW_LOADERS.records, params: { query } };
   }
   if (path === "/walkthrough") {
-    return { render: renderWalkthrough, params: { query } };
+    return { loader: VIEW_LOADERS.walkthrough, params: { query } };
   }
   return null;
 }
@@ -203,19 +207,44 @@ function renderHeader() {
     appState.resetting ? "Resetting..." : "Reset demo data"
   );
 
+  const navToggle = el(
+    "button",
+    {
+      type: "button",
+      className: "btn btn-secondary btn-sm nav-toggle",
+      "aria-expanded": String(appState.navOpen),
+      "aria-controls": "header-controls",
+      onClick: () => {
+        appState.navOpen = !appState.navOpen;
+        renderHeader();
+      },
+    },
+    appState.navOpen ? "Close menu" : "Menu"
+  );
+
   const inner = el("div", { className: "header-inner" }, [
-    el("div", { className: "brand-group" }, [
-      el("a", { className: "brand-link", href: "#/" }, [
-        el("span", { className: "brand-mark", "aria-hidden": "true" }),
-        "QuickBite Feedback",
+    el("div", { className: "brand-row" }, [
+      el("div", { className: "brand-group" }, [
+        el("a", { className: "brand-link", href: "#/" }, [
+          el("span", { className: "brand-mark", "aria-hidden": "true" }),
+          "QuickBite Feedback",
+        ]),
+        el("span", { className: "brand-tag" }, "SRUJAN"),
+        statusPill,
       ]),
-      el("span", { className: "brand-tag" }, "SRUJAN"),
-      statusPill,
+      navToggle,
     ]),
-    el("div", { className: "header-controls" }, [
-      el("nav", { className: "site-nav", "aria-label": "Primary" }, navLinks),
-      resetBtn,
-    ]),
+    el(
+      "div",
+      {
+        id: "header-controls",
+        className: `header-controls${appState.navOpen ? " is-open" : ""}`,
+      },
+      [
+        el("nav", { id: "primary-nav", className: "site-nav", "aria-label": "Primary" }, navLinks),
+        resetBtn,
+      ]
+    ),
   ]);
 
   header.appendChild(inner);
@@ -429,6 +458,7 @@ async function renderCurrentRoute() {
 
   const { path, query } = parseHash();
   appState.activePath = path;
+  appState.navOpen = false;
   renderHeader();
   renderHealthBanner();
 
@@ -449,7 +479,8 @@ async function renderCurrentRoute() {
   appState.showingOfflineState = false;
 
   try {
-    await route.render(root, route.params);
+    const viewModule = await route.loader();
+    await viewModule.render(root, route.params);
   } catch (err) {
     if (err instanceof NetworkError && !USE_MOCK) {
       markApiOffline(err);

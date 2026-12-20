@@ -469,7 +469,12 @@ export function openConfirmDialog({
 export function showToast(message, kind = "info") {
   let root = document.getElementById("toast-root");
   if (!root) {
-    root = el("div", { id: "toast-root", className: "toast-container", "aria-live": "polite" });
+    root = el("div", {
+      id: "toast-root",
+      className: "toast-container",
+      "aria-live": "polite",
+      "aria-atomic": "false",
+    });
     document.body.appendChild(root);
   }
 

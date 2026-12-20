@@ -360,6 +360,16 @@ function openRecordDrawer(record, triggerRow) {
     dlItems.push(el("dd", {}, valueNode));
   }
 
+  const themeLink = el(
+    "a",
+    {
+      className: "btn btn-primary btn-sm",
+      href: `#/themes/${encodeURIComponent(record.theme)}`,
+      onClick: () => close(false),
+    },
+    `Open theme: ${themeName(record.theme)}`
+  );
+
   const drawer = el(
     "aside",
     {
@@ -382,17 +392,7 @@ function openRecordDrawer(record, triggerRow) {
           record.text
         ),
         el("dl", { className: "record-detail-list" }, dlItems),
-        el("div", { className: "drawer-footer-actions" }, [
-          el(
-            "a",
-            {
-              className: "btn btn-primary btn-sm",
-              href: `#/themes/${encodeURIComponent(record.theme)}`,
-              onClick: () => close(false),
-            },
-            `Open theme: ${themeName(record.theme)}`
-          ),
-        ]),
+        el("div", { className: "drawer-footer-actions" }, [themeLink]),
       ]),
     ]
   );
@@ -414,6 +414,15 @@ function openRecordDrawer(record, triggerRow) {
     if (event.key === "Escape") {
       event.preventDefault();
       close();
+    } else if (event.key === "Tab") {
+      // Keep keyboard focus inside the open detail drawer.
+      if (event.shiftKey && document.activeElement === closeBtn) {
+        event.preventDefault();
+        themeLink.focus();
+      } else if (!event.shiftKey && document.activeElement === themeLink) {
+        event.preventDefault();
+        closeBtn.focus();
+      }
     }
   };
 
@@ -513,7 +522,7 @@ function buildPaginationBar(total, page, filters) {
   const end = Math.min(total, page * PAGE_SIZE);
 
   return el("nav", { className: "pagination-bar", "aria-label": "Records pagination" }, [
-    el("span", {}, `Showing ${start} to ${end} of ${total}`),
+    el("span", { role: "status", "aria-live": "polite" }, `Showing ${start} to ${end} of ${total}`),
     el("div", { className: "pagination-controls" }, [
       el(
         "button",

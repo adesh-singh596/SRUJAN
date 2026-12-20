@@ -106,16 +106,6 @@ async function requestJson(path, options = {}) {
 }
 
 /**
- * Check whether the backend root endpoint is reachable.
- */
-export async function checkHealth() {
-  if (USE_MOCK) {
-    return { status: "ok", mode: "mock" };
-  }
-  return requestJson("/", { method: "GET" });
-}
-
-/**
  * Upload a CSV file to POST /import/csv.
  */
 export async function importCsv(file) {
