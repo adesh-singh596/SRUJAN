@@ -115,8 +115,8 @@
     --color-border: #323C45;
     --color-border-strong: #53616E;
 
-    --color-primary: #E05246;
-    --color-primary-hover: #EE6C61;
+    --color-primary: #EC655A;
+    --color-primary-hover: #F4857C;
     --color-primary-ink: #14181B;
     --color-primary-soft: #381C1A;
 
@@ -154,8 +154,8 @@
     --status-error-bg: #381C1A;
     --status-offline: #8D99A6;
 
-    --focus-ring: 0 0 0 3px rgba(224, 82, 70, 0.35);
-    --focus-outline: 2px solid #E05246;
+    --focus-ring: 0 0 0 3px rgba(236, 101, 90, 0.35);
+    --focus-outline: 2px solid #EC655A;
   }
 }
 

@@ -29,6 +29,32 @@ export class NetworkError extends Error {
   }
 }
 
+async function parseJsonSafely(response) {
+  const contentType = response.headers.get("content-type") || "";
+  if (!contentType.includes("application/json")) {
+    return null;
+  }
+  try {
+    return await response.json();
+  } catch {
+    // Malformed JSON should fall back to null instead of throwing a raw SyntaxError.
+    return null;
+  }
+}
+
+function normalizeErrorMessage(body, response) {
+  if (body && typeof body.error === "string" && body.error.trim()) {
+    return body.error.trim();
+  }
+  if (body && typeof body.detail === "string" && body.detail.trim()) {
+    return body.detail.trim();
+  }
+  if (response.statusText && response.statusText.trim()) {
+    return response.statusText.trim();
+  }
+  return `Request failed with HTTP ${response.status}`;
+}
+
 async function requestJson(path, options = {}) {
   const base = API_BASE_URL.replace(/\/+$/, "");
   const url = `${base}${path}`;
@@ -41,19 +67,25 @@ async function requestJson(path, options = {}) {
       signal: controller.signal,
     });
 
-    const contentType = response.headers.get("content-type") || "";
-    const isJson = contentType.includes("application/json");
-    const body = isJson ? await response.json() : null;
+    const body = await parseJsonSafely(response);
 
     if (!response.ok) {
-      const message = (body && body.error) || response.statusText || `HTTP ${response.status}`;
-      const details = (body && body.details) || [];
+      const message = normalizeErrorMessage(body, response);
+      const details = body && Array.isArray(body.details) ? body.details : [];
       throw new ApiError(message, response.status, details);
+    }
+
+    if (body === null) {
+      throw new ApiError(
+        "The server returned an unexpected response format (expected JSON).",
+        response.status,
+        []
+      );
     }
 
     return body;
   } catch (err) {
-    if (err instanceof ApiError) {
+    if (err instanceof ApiError || err instanceof NetworkError) {
       throw err;
     }
     if (err && err.name === "AbortError") {
@@ -64,23 +96,13 @@ async function requestJson(path, options = {}) {
       );
     }
     throw new NetworkError(
-      "Could not connect to the API server. Make sure the backend is running and allows requests from this origin (CORS).",
+      "Could not connect to the data service. Check that the backend is running and allows requests from this page (CORS).",
       url,
       err
     );
   } finally {
     window.clearTimeout(timeoutId);
   }
-}
-
-/**
- * Check whether the backend root endpoint is reachable.
- */
-export async function checkHealth() {
-  if (USE_MOCK) {
-    return { status: "ok", mode: "mock" };
-  }
-  return requestJson("/", { method: "GET" });
 }
 
 /**
