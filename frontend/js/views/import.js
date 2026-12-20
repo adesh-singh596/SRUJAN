@@ -6,7 +6,14 @@
 
 import { ApiError, NetworkError, importCsv } from "../api.js";
 import { API_BASE_URL } from "../config.js";
-import { clear, el, showToast } from "../ui.js";
+import {
+  clear,
+  createLoadingSkeleton,
+  createStateBox,
+  el,
+  getFriendlyErrorMessage,
+  showToast,
+} from "../ui.js";
 
 const MAX_FILE_BYTES = 5 * 1024 * 1024; // Matches backend 5 MB limit.
 const SCROLL_ERROR_THRESHOLD = 50; // Scroll table when more than 50 failed rows exist.
@@ -46,8 +53,19 @@ export function render(container) {
     root.appendChild(buildUploadPanel(state, handlers));
     root.appendChild(buildHintBox());
 
+    if (state.uploading) {
+      root.appendChild(
+        createLoadingSkeleton({
+          label: "Importing CSV file and checking rows",
+          lines: 4,
+          showHeader: true,
+          className: "import-result-space",
+        })
+      );
+    }
+
     if (state.apiError) {
-      root.appendChild(buildApiErrorBox(state.apiError, handlers));
+      root.appendChild(buildApiErrorBox(state, handlers));
     }
 
     if (state.result) {
@@ -136,6 +154,10 @@ export function render(container) {
         state.uploading = false;
         state.progressText = "";
         state.apiError = err;
+        if (err instanceof NetworkError) {
+          // Let the app shell show the persistent offline banner and start recovering.
+          window.dispatchEvent(new CustomEvent("srujan:network-error", { detail: err }));
+        }
         rerender("import-error-heading");
       }
     },
@@ -335,73 +357,67 @@ function buildHintBox() {
  * Calm guidance shown before any file has been imported.
  */
 function buildEmptyReportNote() {
-  return el("div", { className: "import-empty-note" }, [
-    el(
-      "p",
-      { className: "field-hint" },
-      "No import report yet. Choose a .csv file and select Import file to see saved counts, duplicates, and any row errors."
-    ),
-  ]);
+  return createStateBox({
+    kind: "empty",
+    title: "No import report yet",
+    message: "Saved counts, duplicates, and row errors will appear here after you upload a file.",
+    nextStep: "Choose a .csv file above and select Import file.",
+    className: "import-result-space",
+  });
 }
 
 /**
  * Render API or network error details clearly with recovery guidance.
  */
-function buildApiErrorBox(err, handlers) {
+function buildApiErrorBox(state, handlers) {
+  const err = state.apiError;
   const isNetwork = err instanceof NetworkError;
   const isApi = err instanceof ApiError;
 
   let title = "Could not import this file";
-  let message = (err && err.message) || "An unexpected error occurred while importing.";
+  const message = getFriendlyErrorMessage(err, "An unexpected error occurred while importing.");
+  let nextStep = "Check the file format and try again.";
   let details = [];
   let metaText = "";
 
   if (isNetwork) {
-    title = "Cannot reach the feedback API";
-    message = `${message} Check that the API server is running, then try again.`;
+    title = "Cannot reach the data service";
+    nextStep = "Make sure the backend server is running and allows requests from this page, then try again.";
     metaText = `Address tried: ${err.url || `${API_BASE_URL}/import/csv`}`;
   } else if (isApi) {
     title = `Import failed (HTTP ${err.status})`;
-    details = err.details;
+    nextStep = "Fix the reported issue or choose a different .csv file and retry.";
+    details = Array.isArray(err.details) ? err.details.map(formatErrorDetail) : [];
   }
 
-  const children = [
-    el("h2", { id: "import-error-heading", className: "state-title", tabIndex: -1 }, title),
-    el("p", { className: "state-message" }, message),
-  ];
-
-  if (metaText) {
-    children.push(el("div", { className: "state-meta" }, metaText));
-  }
-
-  if (Array.isArray(details) && details.length > 0) {
-    const items = details.map((detail) => el("li", {}, formatErrorDetail(detail)));
-    children.push(el("ul", { className: "import-error-details" }, items));
-  }
-
-  const actions = el("div", { className: "state-actions" }, [
-    stateButtonOrNull(
-      "Try again",
-      "btn btn-primary",
-      handlers.onSubmit
-    ),
-    el(
-      "button",
-      {
-        type: "button",
-        className: "btn btn-secondary",
-        onClick: handlers.onResetForAnother,
-      },
-      "Choose another file"
-    ),
-  ]);
-  children.push(actions);
-
-  return el("section", { className: "state-box state-error import-result-space", role: "alert" }, children);
-}
-
-function stateButtonOrNull(label, className, onClick) {
-  return el("button", { type: "button", className, onClick }, label);
+  return createStateBox({
+    kind: "error",
+    headingId: "import-error-heading",
+    title,
+    message,
+    nextStep,
+    meta: metaText,
+    details,
+    className: "import-result-space",
+    actions: [
+      state.file
+        ? el(
+            "button",
+            { type: "button", className: "btn btn-primary", onClick: handlers.onSubmit },
+            "Try again"
+          )
+        : null,
+      el(
+        "button",
+        {
+          type: "button",
+          className: "btn btn-secondary",
+          onClick: handlers.onResetForAnother,
+        },
+        "Choose another file"
+      ),
+    ],
+  });
 }
 
 /**

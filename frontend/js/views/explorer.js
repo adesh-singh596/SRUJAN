@@ -9,8 +9,11 @@ import {
   categoryBadge,
   clear,
   confidenceText,
+  createLoadingSkeleton,
+  createStateBox,
   el,
   formatDate,
+  getFriendlyErrorMessage,
   sentimentBadge,
   themeBadge,
   themeName,
@@ -229,15 +232,12 @@ function buildFilterBar(filters) {
 
 function renderLoadingSkeleton(resultsSlot) {
   clear(resultsSlot);
-  const rows = [];
-  for (let i = 0; i < 6; i += 1) {
-    rows.push(el("div", { className: "skeleton skeleton-line" }));
-  }
   resultsSlot.appendChild(
-    el("div", { className: "panel", "aria-busy": "true", "aria-label": "Loading records" }, [
-      el("div", { className: "skeleton skeleton-block" }),
-      ...rows,
-    ])
+    createLoadingSkeleton({
+      label: "Loading feedback records",
+      lines: 6,
+      showHeader: true,
+    })
   );
 }
 
@@ -246,47 +246,58 @@ function renderEmptyState(resultsSlot, filters, onClear) {
   const filtered = hasActiveFilters(filters);
 
   resultsSlot.appendChild(
-    el("section", { className: "state-box state-empty" }, [
-      el(
-        "h2",
-        { className: "state-title" },
-        filtered ? "No records match these filters" : "No feedback records yet"
-      ),
-      el(
-        "p",
-        { className: "state-message" },
-        filtered
-          ? "Try widening your date range or clearing one or more filters."
-          : "Add an informal note, import a CSV file, or reset demo data to load QuickBite records."
-      ),
-      el("div", { className: "state-actions" }, [
-        filtered
-          ? el(
+    createStateBox({
+      kind: "empty",
+      title: filtered ? "No records match these filters" : "No feedback records yet",
+      message: filtered
+        ? "Nothing in the database matched every active filter."
+        : "There are no imported or employee-reported records to display right now.",
+      nextStep: filtered
+        ? "Widen your date range or clear filters to see more feedback."
+        : "Add an informal note, import a CSV file, or select Reset demo data in the header.",
+      actions: filtered
+        ? [
+            el(
               "button",
               { type: "button", className: "btn btn-primary", onClick: onClear },
               "Clear filters"
-            )
-          : el("a", { className: "btn btn-primary", href: "#/capture" }, "Add a note"),
-        !filtered ? el("a", { className: "btn btn-secondary", href: "#/import" }, "Import a CSV") : null,
-      ]),
-    ])
+            ),
+          ]
+        : [
+            el("a", { className: "btn btn-primary", href: "#/capture" }, "Add a note"),
+            el("a", { className: "btn btn-secondary", href: "#/import" }, "Import a CSV"),
+          ],
+    })
   );
 }
 
-function renderErrorState(resultsSlot, err, onRetry) {
+function renderErrorState(resultsSlot, err, filters, onRetry, onClear) {
   clear(resultsSlot);
+  const isBadDateOrFilter = err && err.status === 400 && hasActiveFilters(filters);
+
   resultsSlot.appendChild(
-    el("section", { className: "state-box state-error", role: "alert" }, [
-      el("h2", { className: "state-title" }, "Could not load records"),
-      el("p", { className: "state-message" }, err.message || "The API returned an error."),
-      el("div", { className: "state-actions" }, [
+    createStateBox({
+      kind: "error",
+      title: "Could not load records",
+      message: getFriendlyErrorMessage(err, "The data service returned an error while loading records."),
+      nextStep: isBadDateOrFilter
+        ? "Check that dates use YYYY-MM-DD format, or clear your filters and retry."
+        : "Select Retry to request the records again.",
+      actions: [
         el(
           "button",
           { type: "button", className: "btn btn-primary", onClick: onRetry },
           "Retry"
         ),
-      ]),
-    ])
+        isBadDateOrFilter
+          ? el(
+              "button",
+              { type: "button", className: "btn btn-secondary", onClick: onClear },
+              "Clear filters"
+            )
+          : null,
+      ],
+    })
   );
 }
 
@@ -588,8 +599,12 @@ export async function render(container, params = {}) {
       return;
     }
 
+    const data = response && typeof response === "object" ? response : {};
+    const items = Array.isArray(data.items) ? data.items : [];
+    const total = Number(data.total) || 0;
+
     let discoveredNewSource = false;
-    for (const item of response.items || []) {
+    for (const item of items) {
       if (item && item.source && !explorerState.seenSources.has(item.source)) {
         explorerState.seenSources.add(item.source);
         discoveredNewSource = true;
@@ -599,9 +614,6 @@ export async function render(container, params = {}) {
       clear(filterSlot);
       filterSlot.appendChild(buildFilterBar(filters));
     }
-
-    const total = Number(response.total) || 0;
-    const items = Array.isArray(response.items) ? response.items : [];
 
     if (total === 0 || items.length === 0) {
       // If user requested a page past the end after filtering, jump back to page 1.
@@ -627,6 +639,12 @@ export async function render(container, params = {}) {
     if (err instanceof NetworkError) {
       throw err;
     }
-    renderErrorState(resultsSlot, err, () => render(container, params));
+    renderErrorState(
+      resultsSlot,
+      err,
+      filters,
+      () => render(container, params),
+      () => navigateWithState(Object.fromEntries(FILTER_KEYS.map((k) => [k, ""])), 1)
+    );
   }
 }

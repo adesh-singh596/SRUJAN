@@ -775,6 +775,10 @@ a:hover {
 }
 
 /* Skeleton Loaders */
+.loading-skeleton {
+  margin-bottom: var(--space-4);
+}
+
 .skeleton {
   background-color: var(--color-surface-muted);
   border-radius: var(--radius-sm);
@@ -786,8 +790,16 @@ a:hover {
   margin-bottom: var(--space-3);
 }
 
+.skeleton-line:last-child {
+  margin-bottom: 0;
+}
+
+.skeleton-line-short {
+  width: 65%;
+}
+
 .skeleton-block {
-  height: 5rem;
+  height: 4.5rem;
   margin-bottom: var(--space-4);
 }
 
@@ -799,6 +811,132 @@ a:hover {
   50% {
     opacity: 0.45;
   }
+}
+
+/* API Health Banner */
+.health-banner {
+  background-color: var(--status-error-bg);
+  color: var(--color-text);
+  border-bottom: 2px solid var(--status-error);
+}
+
+.health-banner-inner {
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: var(--space-3) var(--space-5);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  font-size: var(--text-sm);
+}
+
+.health-banner-text {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--space-2);
+  font-weight: 600;
+}
+
+.health-banner-icon {
+  color: var(--status-error);
+}
+
+.health-banner-url {
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  font-weight: 400;
+  color: var(--color-text-muted);
+  word-break: break-all;
+}
+
+/* In-page Confirmation Dialog */
+.confirm-backdrop {
+  position: fixed;
+  inset: 0;
+  background-color: var(--color-backdrop);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-4);
+  z-index: 1100;
+}
+
+.confirm-dialog {
+  width: min(28rem, 100%);
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border-strong);
+  border-top: 4px solid var(--color-primary);
+  border-radius: var(--radius-md);
+  padding: var(--space-6);
+}
+
+.confirm-dialog-title {
+  font-size: var(--text-xl);
+  font-weight: 700;
+  line-height: var(--leading-tight);
+  margin-bottom: var(--space-3);
+}
+
+.confirm-dialog-message {
+  font-size: var(--text-base);
+  color: var(--color-text-muted);
+  margin-bottom: var(--space-5);
+}
+
+.confirm-dialog-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: var(--space-3);
+}
+
+/* About this demo panel (Home) */
+.about-demo-panel {
+  margin-top: var(--space-8);
+  padding: var(--space-5) var(--space-6);
+  background-color: var(--color-surface-muted);
+  border: 1px solid var(--color-border);
+  border-left: 3px solid var(--color-border-strong);
+  border-radius: var(--radius-sm);
+}
+
+.about-demo-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-2);
+  padding-bottom: var(--space-3);
+  margin-bottom: var(--space-4);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.about-demo-title {
+  font-size: var(--text-lg);
+  font-weight: 700;
+  margin-bottom: 0;
+}
+
+.about-demo-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-5);
+}
+
+.about-demo-label {
+  font-size: var(--text-sm);
+  font-weight: 600;
+  color: var(--color-text);
+  margin-bottom: var(--space-1);
+}
+
+.about-demo-copy {
+  font-size: var(--text-sm);
+  color: var(--color-text-muted);
+  margin-bottom: 0;
 }
 
 /* Empty and Error States */
@@ -830,6 +968,23 @@ a:hover {
   font-size: var(--text-base);
   color: var(--color-text);
   margin-bottom: var(--space-3);
+}
+
+.state-next-step {
+  font-size: var(--text-sm);
+  color: var(--color-text-muted);
+  margin-bottom: var(--space-3);
+}
+
+.state-detail-list {
+  margin: 0 0 var(--space-4) 0;
+  padding-left: var(--space-5);
+  font-size: var(--text-sm);
+  color: var(--color-text);
+}
+
+.state-detail-list li {
+  margin-bottom: var(--space-1);
 }
 
 .state-meta {
@@ -1195,6 +1350,11 @@ a:hover {
 
 /* Responsive adjustments (1024px down to phone width) */
 @media (max-width: 860px) {
+  .about-demo-grid {
+    grid-template-columns: 1fr;
+    gap: var(--space-4);
+  }
+
   .import-stats-strip {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
@@ -1245,5 +1405,13 @@ a:hover {
 
   .header-inner {
     padding: var(--space-3) var(--space-4);
+  }
+
+  .health-banner-inner {
+    padding: var(--space-3) var(--space-4);
+  }
+
+  .about-demo-panel {
+    padding: var(--space-4);
   }
 }

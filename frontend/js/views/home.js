@@ -74,5 +74,42 @@ export function render(container) {
     trustBadge("employee_reported"),
   ]);
 
-  container.appendChild(el("div", {}, [hero, actions, legend]));
+  const aboutPanel = el(
+    "aside",
+    { className: "about-demo-panel", "aria-labelledby": "about-demo-heading" },
+    [
+      el("div", { className: "about-demo-header" }, [
+        el("h2", { id: "about-demo-heading", className: "about-demo-title" }, "About this demo"),
+        el("span", { className: "field-hint" }, "Tip: press Shift+R here to reset demo data."),
+      ]),
+      el("div", { className: "about-demo-grid" }, [
+        el("div", { className: "about-demo-item" }, [
+          el("h3", { className: "about-demo-label" }, "Synthetic data"),
+          el(
+            "p",
+            { className: "about-demo-copy" },
+            "All records are fictional demo data for QuickBite, a sample food-delivery app built for the SRUJAN exhibition. No real customer feedback is used."
+          ),
+        ]),
+        el("div", { className: "about-demo-item" }, [
+          el("h3", { className: "about-demo-label" }, "What trust levels mean"),
+          el(
+            "p",
+            { className: "about-demo-copy" },
+            "Official records come from imported support or review files. Employee-reported (unverified) notes come from informal conversations and stay separate from verified counts. Themes earn a Strong signal badge only with 3 or more independent reporters."
+          ),
+        ]),
+        el("div", { className: "about-demo-item" }, [
+          el("h3", { className: "about-demo-label" }, "Advisory actions"),
+          el(
+            "p",
+            { className: "about-demo-copy" },
+            "Any suggested actions are marked Advisory, needs human review. Uncertain labels are always shown honestly so teams know when confidence is low."
+          ),
+        ]),
+      ]),
+    ]
+  );
+
+  container.appendChild(el("div", {}, [hero, actions, legend, aboutPanel]));
 }
