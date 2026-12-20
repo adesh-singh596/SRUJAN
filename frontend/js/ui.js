@@ -3,6 +3,19 @@
  * Record text from the API must NEVER go into innerHTML; el() uses textContent only.
  */
 
+export const THEME_IDS = [
+  "app_features",
+  "app_performance",
+  "coupon_offers",
+  "customer_support",
+  "delivery_partner",
+  "food_quality",
+  "late_delivery",
+  "order_accuracy",
+  "payment_failure",
+  "refund_delay",
+];
+
 const THEME_LABELS = {
   app_features: "App features",
   app_performance: "App performance",
@@ -135,6 +148,20 @@ export function formatDate(utcString) {
     hour: "2-digit",
     minute: "2-digit",
   }).format(parsed);
+}
+
+/**
+ * Render a calm badge for a theme id, keeping "uncertain" clearly marked.
+ */
+export function themeBadge(themeId) {
+  const key = (themeId || "uncertain").toLowerCase();
+  const label = themeName(key);
+  const isUncertain = key === "uncertain";
+  return el(
+    "span",
+    { className: `badge ${isUncertain ? "badge-uncertain" : "badge-category"}` },
+    isUncertain ? `? ${label}` : label
+  );
 }
 
 /**

@@ -6,7 +6,7 @@ import { NetworkError, checkHealth, resetDemo } from "./api.js";
 import { API_BASE_URL, USE_MOCK } from "./config.js";
 import { clear, el, showToast } from "./ui.js";
 import { render as renderCapture } from "./views/capture.js";
-import { render as renderEvidence } from "./views/evidence.js";
+import { render as renderExplorer } from "./views/explorer.js";
 import { render as renderHome } from "./views/home.js";
 import { render as renderThemes } from "./views/themes.js";
 import { render as renderWalkthrough } from "./views/walkthrough.js";
@@ -35,35 +35,42 @@ const appState = {
 function parseHash() {
   const raw = window.location.hash || "#/";
   const cleaned = raw.startsWith("#") ? raw.slice(1) : raw;
-  const path = cleaned.startsWith("/") ? cleaned : `/${cleaned}`;
-  return path.replace(/\/+$/, "") || "/";
+  const qIndex = cleaned.indexOf("?");
+  const rawPath = qIndex === -1 ? cleaned : cleaned.slice(0, qIndex);
+  const rawQuery = qIndex === -1 ? "" : cleaned.slice(qIndex + 1);
+  const normalized = rawPath.startsWith("/") ? rawPath : `/${rawPath}`;
+  const path = normalized.replace(/\/+$/, "") || "/";
+  return {
+    path,
+    query: new URLSearchParams(rawQuery),
+  };
 }
 
-function resolveRoute(path) {
+function resolveRoute(path, query) {
   if (path === "/") {
-    return { render: renderHome, params: {} };
+    return { render: renderHome, params: { query } };
   }
   if (path === "/capture") {
-    return { render: renderCapture, params: { mode: "capture" } };
+    return { render: renderCapture, params: { mode: "capture", query } };
   }
   if (path === "/import") {
-    return { render: renderCapture, params: { mode: "import" } };
+    return { render: renderCapture, params: { mode: "import", query } };
   }
   if (path === "/themes") {
-    return { render: renderThemes, params: {} };
+    return { render: renderThemes, params: { query } };
   }
   if (path.startsWith("/themes/")) {
     const rawTheme = path.slice("/themes/".length);
     return {
       render: renderThemes,
-      params: { theme: decodeURIComponent(rawTheme) },
+      params: { theme: decodeURIComponent(rawTheme), query },
     };
   }
   if (path === "/records") {
-    return { render: renderEvidence, params: {} };
+    return { render: renderExplorer, params: { query } };
   }
   if (path === "/walkthrough") {
-    return { render: renderWalkthrough, params: {} };
+    return { render: renderWalkthrough, params: { query } };
   }
   return null;
 }
@@ -255,7 +262,8 @@ async function renderCurrentRoute() {
   const root = document.getElementById("view-root");
   if (!root) return;
 
-  appState.activePath = parseHash();
+  const { path, query } = parseHash();
+  appState.activePath = path;
   renderHeader();
 
   if (appState.apiStatus === "offline" && !USE_MOCK) {
@@ -263,9 +271,9 @@ async function renderCurrentRoute() {
     return;
   }
 
-  const route = resolveRoute(appState.activePath);
+  const route = resolveRoute(path, query);
   if (!route) {
-    renderNotFound(root, appState.activePath);
+    renderNotFound(root, path);
     return;
   }
 
